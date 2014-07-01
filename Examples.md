@@ -1,0 +1,1 @@
+Since the goal of AudioKit is to be a very programmer-friendly system, we intend to include most of the documentation as comments inside the code.  This page will serve as a jumping off point for each example, letting the student know where to start looking in the code.
