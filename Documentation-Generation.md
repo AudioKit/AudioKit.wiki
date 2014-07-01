@@ -1,6 +1,3 @@
-Documentation Instructions
-==========================
-
 We use appledoc to create Apple-style documentation and Quick Help from within Xcode.
 
 http://gentlebytes.com/appledoc/
