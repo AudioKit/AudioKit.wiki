@@ -16,4 +16,4 @@ and finally the MIDI classes are here too:
 * AKMidi
 * AKMidiListener
 
-Properties and Parameters may also be considered core classes, and they might move here in the future but for now they are in their own folders.
+[[Properties]] and [[Parameters]] may also be considered core classes, and they might move here in the future but for now they are in their own folders.
