@@ -1,6 +1,6 @@
 # RawDataTap
 
-FFT Calculation for any node
+Get the raw data for any node
 
 ``` swift
 open class RawDataTap: Toggleable
