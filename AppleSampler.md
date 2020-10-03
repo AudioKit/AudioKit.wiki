@@ -1,0 +1,246 @@
+# AppleSampler
+
+Sampler audio generation.
+
+``` swift
+open class AppleSampler: Node
+```
+
+1.  init the audio unit like this: var sampler = AppleSampler()
+2.  load a sound a file: sampler.loadWav("path/to/your/sound/file/in/app/bundle") (without wav extension)
+3.  connect to the engine: engine.output = sampler
+4.  start the engine engine.start()
+
+## Inheritance
+
+[`Node`](./Node)
+
+## Initializers
+
+### `init(file:)`
+
+Initialize the sampler node
+
+``` swift
+public init(file: String? = nil)
+```
+
+## Properties
+
+### `internalAU`
+
+Internal audio unit
+
+``` swift
+var internalAU: AUAudioUnit?
+```
+
+### `audioFiles`
+
+Audio files to use in the sampler
+
+``` swift
+var audioFiles: [AVAudioFile]
+```
+
+### `samplerUnit`
+
+Sampler AV Audio Unit
+
+``` swift
+var samplerUnit
+```
+
+### `tuning`
+
+Tuning amount in semitones, from -24.0 to 24.0, Default:​ 0.0
+Doesn't transpose by playing another note (and the accoring zone and layer)
+but bends the sound up and down like tuning.
+
+``` swift
+var tuning: AUValue
+```
+
+### `amplitude`
+
+Output Amplitude. Range:​ -90.0 -\> +12 db, Default:​ 0 db
+
+``` swift
+var amplitude: AUValue = 0
+```
+
+### `volume`
+
+Normalized Output Volume. Range:​ 0 -\> 1, Default:​ 1
+
+``` swift
+var volume: AUValue = 1
+```
+
+### `pan`
+
+Pan. Range:​ -1 -\> 1, Default:​ 0
+
+``` swift
+var pan: AUValue = 0
+```
+
+## Methods
+
+### `loadWav(_:)`
+
+Load a wav file
+
+``` swift
+public func loadWav(_ file: String) throws
+```
+
+#### Parameters
+
+  - file: Name of the file without an extension (assumed to be accessible from the bundle)
+
+### `loadEXS24(_:)`
+
+Load an EXS24 sample data file
+
+``` swift
+public func loadEXS24(_ file: String) throws
+```
+
+#### Parameters
+
+  - file: Name of the EXS24 file without the .exs extension
+
+### `loadAudioFile(_:)`
+
+Load an AVAudioFile
+
+``` swift
+public func loadAudioFile(_ file: AVAudioFile) throws
+```
+
+#### Parameters
+
+  - file: an AVAudioFile
+
+### `loadAudioFiles(_:)`
+
+Load an array of AVAudioFiles
+
+``` swift
+public func loadAudioFiles(_ files: [AVAudioFile]) throws
+```
+
+If a file name ends with a note name (ex: "violinC3.wav")
+The file will be set to this note
+Handy to set multi-sampled instruments or a drum kit...
+
+#### Parameters
+
+  - files: An array of AVAudioFiles
+
+### `loadPath(_:)`
+
+Load a file path. The sampler can be configured by loading
+instruments from different types of files such as an aupreset, a DLS or SF2 sound bank,
+an EXS24 instrument, a single audio file, or an array of audio files.
+
+``` swift
+public func loadPath(_ filePath: String) throws
+```
+
+#### Parameters
+
+  - filePath: Name of the file with the extension
+
+### `play(noteNumber:velocity:channel:)`
+
+Play a MIDI Note or trigger a sample
+
+``` swift
+public func play(noteNumber: MIDINoteNumber = 60, velocity: MIDIVelocity = 127, channel: MIDIChannel = 0) throws
+```
+
+NB: when using an audio file, noteNumber 60 will play back the file at normal
+speed, 72 will play back at double speed (1 octave higher), 48 will play back at
+half speed (1 octave lower) and so on
+
+#### Parameters
+
+  - noteNumber: MIDI Note Number to play
+  - velocity: MIDI Velocity
+  - channel: MIDI Channnel
+
+### `stop(noteNumber:channel:)`
+
+Stop a MIDI Note
+
+``` swift
+public func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0) throws
+```
+
+#### Parameters
+
+  - noteNumber: MIDI Note Number to stop
+  - channel: MIDI Channnel
+
+### `loadSoundFont(_:preset:bank:)`
+
+Load a Bank from a SoundFont SF2 sample data file
+
+``` swift
+public func loadSoundFont(_ file: String, preset: Int, bank: Int) throws
+```
+
+#### Parameters
+
+  - file: Name of the SoundFont SF2 file without the .sf2 extension
+  - preset: Number of the program to use
+  - bank: Number of the bank to use
+
+### `loadMelodicSoundFont(_:preset:)`
+
+Load a Melodic SoundFont SF2 sample data file
+
+``` swift
+public func loadMelodicSoundFont(_ file: String, preset: Int) throws
+```
+
+#### Parameters
+
+  - file: Name of the SoundFont SF2 file without the .sf2 extension
+  - preset: Number of the program to use
+
+### `loadPercussiveSoundFont(_:preset:)`
+
+Load a Percussive SoundFont SF2 sample data file
+
+``` swift
+public func loadPercussiveSoundFont(_ file: String, preset: Int = 0) throws
+```
+
+#### Parameters
+
+  - file: Name of the SoundFont SF2 file without the .sf2 extension
+  - preset: Number of the program to use
+
+### `setPitchbend(amount:channel:)`
+
+Set the pitch bend amount
+
+``` swift
+public func setPitchbend(amount: MIDIWord, channel: MIDIChannel)
+```
+
+#### Parameters
+
+  - amount: Value of the pitch bend
+  - channel: MIDI Channel ot apply the bend to
+
+### `resetSampler()`
+
+Reset the internal sampler
+
+``` swift
+public func resetSampler()
+```
