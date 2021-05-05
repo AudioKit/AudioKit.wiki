@@ -75,7 +75,7 @@ public func scheduleBuffer(_ buffer: AVAudioPCMBuffer, at when: AVAudioTime?, op
   - buffer: PCM Buffer
   - when: What time to schedule for
   - options: Options for looping
-  - completionHandler: Callbackk on completion
+  - completionHandler: Callback on completion
 
 ### `play()`
 
