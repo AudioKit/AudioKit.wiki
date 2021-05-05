@@ -132,10 +132,8 @@ public var isLooping: Bool = false
 
 ### `isSeeking`
 
-Indicates the player is in the midst of a seek operation
-
 ``` swift
-public internal(set) var isSeeking: Bool = false
+public var isSeeking: Bool = false
 ```
 
 ### `duration`
@@ -150,7 +148,7 @@ public var duration: TimeInterval
 
 Completion handler to be called when file or buffer is done playing.
 This also will be called when looping from disk,
-but no completion is called when looping seamlessly when buffered
+but no completion is called when looping seamlessly with a buffer
 
 ``` swift
 public var completionHandler: AVAudioNodeCompletionHandler?
