@@ -3,7 +3,7 @@
 Minimum of two operations
 
 ``` swift
-public func min(_ x: ComputedParameter, _ y: ComputedParameter) -> Operation
+public func min(_ x: ComputedParameter, _ y: ComputedParameter) -> Operation 
 ```
 
 ## Parameters
@@ -16,7 +16,7 @@ public func min(_ x: ComputedParameter, _ y: ComputedParameter) -> Operation
 Minimum of an operation and a parameter
 
 ``` swift
-public func min(_ operation: ComputedParameter, _ parameter: OperationParameter) -> Operation
+public func min(_ operation: ComputedParameter, _ parameter: OperationParameter) -> Operation 
 ```
 
 ## Parameters
@@ -29,7 +29,7 @@ public func min(_ operation: ComputedParameter, _ parameter: OperationParameter)
 Minimum of an operation and a parameter
 
 ``` swift
-public func min(_ parameter: OperationParameter, _ operation: ComputedParameter) -> Operation
+public func min(_ parameter: OperationParameter, _ operation: ComputedParameter) -> Operation 
 ```
 
 ## Parameters

@@ -3,12 +3,12 @@
 Get the raw data for any node
 
 ``` swift
-open class RawDataTap: Toggleable
+open class RawDataTap: BaseTap 
 ```
 
 ## Inheritance
 
-[`Toggleable`](./Toggleable)
+[`BaseTap`](./BaseTap)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,7 @@ public typealias Handler = ([Float]) -> Void
 Initialize the raw data tap
 
 ``` swift
-public init(_ input: Node, bufferSize: UInt32 = 4_096, handler: @escaping Handler)
+public init(_ input: Node, bufferSize: UInt32 = 1_024, handler: @escaping Handler = { _ in }) 
 ```
 
 #### Parameters
@@ -38,69 +38,33 @@ public init(_ input: Node, bufferSize: UInt32 = 4_096, handler: @escaping Handle
 
 ## Properties
 
-### `bufferSize`
-
-Size of buffer to
-
-``` swift
-var bufferSize: UInt32
-```
-
 ### `data`
 
 Array of Raw data
 
 ``` swift
-var data: [Float]
-```
-
-### `isStarted`
-
-Tells whether the node is processing (ie. started, playing, or active)
-
-``` swift
-var isStarted: Bool = false
-```
-
-### `bus`
-
-The bus to install the tap onto
-
-``` swift
-var bus: Int = 0
-```
-
-### `input`
-
-Input node to analyze
-
-``` swift
-var input: Node
+open var data: [Float]
 ```
 
 ## Methods
 
-### `start()`
+### `doHandleTapBlock(buffer:at:)`
 
-Enable the tap on input
+Overide this method to handle Tap in derived class
 
 ``` swift
-public func start()
+override open func doHandleTapBlock(buffer: AVAudioPCMBuffer, at time: AVAudioTime) 
 ```
+
+#### Parameters
+
+  - buffer: Buffer to analyze
+  - time: Unused in this case
 
 ### `stop()`
 
 Remove the tap on the input
 
 ``` swift
-public func stop()
-```
-
-### `dispose()`
-
-remove the tap and nil out the input reference
-this is important in regard to retain cycles on your input node
-
-``` swift
-public func dispose()
+override public func stop() 
 ```

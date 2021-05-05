@@ -7,7 +7,7 @@
 Internal audio unit for mandolin string
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class InternalAU: AudioUnitBase
 Create mandolin string DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -47,7 +47,7 @@ DSP reference
 Trigger a mandolin string note
 
 ``` swift
-public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity)
+public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity) 
 ```
 
 #### Parameters

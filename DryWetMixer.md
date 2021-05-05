@@ -3,12 +3,12 @@
 Balanceable Mix between two signals, usually used for a dry signal and wet signal
 
 ``` swift
-public class DryWetMixer: Node, AudioUnitContainer, Tappable, Toggleable
+public class DryWetMixer: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,7 @@ public typealias AudioUnitType = InternalAU
 Initialize this dry wet mixer node
 
 ``` swift
-public init(_ input1: Node, _ input2: Node, balance: AUValue = 0.5)
+public init(_ input1: Node, _ input2: Node, balance: AUValue = 0.5) 
 ```
 
 #### Parameters
@@ -41,7 +41,7 @@ public init(_ input1: Node, _ input2: Node, balance: AUValue = 0.5)
 Initializer with dry wet labels
 
 ``` swift
-public convenience init(dry: Node, wet: Node, balance: AUValue = 0.5)
+public convenience init(dry: Node, wet: Node, balance: AUValue = 0.5) 
 ```
 
 #### Parameters
@@ -57,7 +57,7 @@ public convenience init(dry: Node, wet: Node, balance: AUValue = 0.5)
 Unique four-letter identifier "dwmx"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -65,7 +65,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `balanceDef`
@@ -73,7 +73,7 @@ var internalAU: AudioUnitType?
 Specification details for balance
 
 ``` swift
-let balanceDef
+public static let balanceDef 
 ```
 
 ### `balance`
@@ -81,5 +81,5 @@ let balanceDef
 Balance between input signals
 
 ``` swift
-var balance: AUValue
+@Parameter public var balance: AUValue
 ```

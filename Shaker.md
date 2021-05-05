@@ -7,7 +7,7 @@
 STK Shaker
 
 ``` swift
-public class Shaker: Node, AudioUnitContainer, Tappable, Toggleable
+public class Shaker: Node, AudioUnitContainer, Toggleable 
 ```
 
 </dd>
@@ -15,7 +15,7 @@ public class Shaker: Node, AudioUnitContainer, Tappable, Toggleable
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -45,7 +45,7 @@ public typealias AudioUnitType = InternalAU
 Initialize the STK Shaker model
 
 ``` swift
-public init()
+public init() 
 ```
 
 </dd>
@@ -62,7 +62,7 @@ public init()
 Four letter unique description "shak"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 </dd>
@@ -77,7 +77,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 </dd>
@@ -92,7 +92,7 @@ var internalAU: AudioUnitType?
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted: Bool
+open var isStarted: Bool 
 ```
 
 </dd>
@@ -109,7 +109,7 @@ var isStarted: Bool
 Trigger the sound with an optional set of parameters
 
 ``` swift
-public func trigger(type: ShakerType, amplitude: Double = 0.5)
+public func trigger(type: ShakerType, amplitude: Double = 0.5) 
 ```
 
 #### Parameters

@@ -3,12 +3,12 @@
 Faust-based pitch shfiter
 
 ``` swift
-public class PitchShifter: Node, AudioUnitContainer, Tappable, Toggleable
+public class PitchShifter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this pitchshifter node
 
 ``` swift
-public init(_ input: Node, shift: AUValue = 0, windowSize: AUValue = 1_024, crossfade: AUValue = 512)
+public init(
+        _ input: Node,
+        shift: AUValue = 0,
+        windowSize: AUValue = 1_024,
+        crossfade: AUValue = 512
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, shift: AUValue = 0, windowSize: AUValue = 1_024, cros
 Unique four-letter identifier "pshf"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `shiftDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for shift
 
 ``` swift
-let shiftDef
+public static let shiftDef 
 ```
 
 ### `shift`
@@ -68,7 +73,7 @@ let shiftDef
 Pitch shift (in semitones)
 
 ``` swift
-var shift: AUValue
+@Parameter public var shift: AUValue
 ```
 
 ### `windowSizeDef`
@@ -76,7 +81,7 @@ var shift: AUValue
 Specification details for windowSize
 
 ``` swift
-let windowSizeDef
+public static let windowSizeDef 
 ```
 
 ### `windowSize`
@@ -84,7 +89,7 @@ let windowSizeDef
 Window size (in samples)
 
 ``` swift
-var windowSize: AUValue
+@Parameter public var windowSize: AUValue
 ```
 
 ### `crossfadeDef`
@@ -92,7 +97,7 @@ var windowSize: AUValue
 Specification details for crossfade
 
 ``` swift
-let crossfadeDef
+public static let crossfadeDef 
 ```
 
 ### `crossfade`
@@ -100,5 +105,5 @@ let crossfadeDef
 Crossfade (in samples)
 
 ``` swift
-var crossfade: AUValue
+@Parameter public var crossfade: AUValue
 ```

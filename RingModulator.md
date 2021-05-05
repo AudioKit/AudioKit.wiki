@@ -3,7 +3,7 @@
 AudioKit version of Apple's RingModulator Audio Unit
 
 ``` swift
-open class RingModulator: Node, Toggleable
+open class RingModulator: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,12 @@ open class RingModulator: Node, Toggleable
 Initialize the ring modulator node
 
 ``` swift
-public init(_ input: Node, ringModFreq1: AUValue = 100, ringModFreq2: AUValue = 100, ringModBalance: AUValue = 50, finalMix: AUValue = 50)
+public init(
+        _ input: Node,
+        ringModFreq1: AUValue = 100,
+        ringModFreq2: AUValue = 100,
+        ringModBalance: AUValue = 50,
+        finalMix: AUValue = 50) 
 ```
 
 #### Parameters
@@ -35,7 +40,7 @@ public init(_ input: Node, ringModFreq1: AUValue = 100, ringModFreq2: AUValue = 
 Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-var ringModFreq1: AUValue
+@Parameter public var ringModFreq1: AUValue
 ```
 
 ### `ringModFreq2`
@@ -43,7 +48,7 @@ var ringModFreq1: AUValue
 Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-var ringModFreq2: AUValue
+@Parameter public var ringModFreq2: AUValue
 ```
 
 ### `ringModBalance`
@@ -51,7 +56,7 @@ var ringModFreq2: AUValue
 Ring Mod Balance (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var ringModBalance: AUValue
+@Parameter public var ringModBalance: AUValue
 ```
 
 ### `finalMix`
@@ -59,7 +64,7 @@ var ringModBalance: AUValue
 Final Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var finalMix: AUValue
+@Parameter public var finalMix: AUValue
 ```
 
 ### `isStarted`
@@ -67,7 +72,7 @@ var finalMix: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -77,7 +82,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -85,5 +90,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

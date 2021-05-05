@@ -3,7 +3,7 @@
 Mix together two parameters
 
 ``` swift
-public func mixer(_ first: OperationParameter, _ second: OperationParameter, balance: OperationParameter = 0.5) -> Operation
+public func mixer(_ first: OperationParameter, _ second: OperationParameter, balance: OperationParameter = 0.5) -> Operation 
 ```
 
 ## Parameters

@@ -3,7 +3,7 @@
 AudioKit version of Apple's Decimator Audio Unit
 
 ``` swift
-open class Decimator: Node, Toggleable
+open class Decimator: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,11 @@ open class Decimator: Node, Toggleable
 Initialize the decimator node
 
 ``` swift
-public init(_ input: Node, decimation: AUValue = 50, rounding: AUValue = 0, finalMix: AUValue = 50)
+public init(
+        _ input: Node,
+        decimation: AUValue = 50,
+        rounding: AUValue = 0,
+        finalMix: AUValue = 50) 
 ```
 
 #### Parameters
@@ -34,7 +38,7 @@ public init(_ input: Node, decimation: AUValue = 50, rounding: AUValue = 0, fina
 Decimation (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var decimation: AUValue
+@Parameter public var decimation: AUValue
 ```
 
 ### `rounding`
@@ -42,7 +46,7 @@ var decimation: AUValue
 Rounding (Percent) ranges from 0 to 100 (Default:​ 0)
 
 ``` swift
-var rounding: AUValue
+@Parameter public var rounding: AUValue
 ```
 
 ### `finalMix`
@@ -50,7 +54,7 @@ var rounding: AUValue
 Final Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var finalMix: AUValue
+@Parameter public var finalMix: AUValue
 ```
 
 ### `isStarted`
@@ -58,7 +62,7 @@ var finalMix: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -68,7 +72,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -76,5 +80,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

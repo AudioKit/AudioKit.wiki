@@ -3,12 +3,12 @@
 Stereo delay-line with stereo (linked dual mono) and ping-pong modes
 
 ``` swift
-public class StereoDelay: Node, AudioUnitContainer, Tappable, Toggleable
+public class StereoDelay: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,14 @@ public typealias AudioUnitType = InternalAU
 Initialize this delay node
 
 ``` swift
-public init(_ input: Node, maximumDelayTime: AUValue = 2.0, time: AUValue = 0, feedback: AUValue = 0, dryWetMix: AUValue = 0.5, pingPong: Bool = false)
+public init(
+        _ input: Node,
+        maximumDelayTime: AUValue = 2.0,
+        time: AUValue = 0,
+        feedback: AUValue = 0,
+        dryWetMix: AUValue = 0.5,
+        pingPong: Bool = false
+    ) 
 ```
 
 #### Parameters
@@ -46,7 +53,7 @@ public init(_ input: Node, maximumDelayTime: AUValue = 2.0, time: AUValue = 0, f
 Unique four-letter identifier "sdly"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -54,7 +61,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `timeDef`
@@ -62,7 +69,7 @@ var internalAU: AudioUnitType?
 Specification details for time
 
 ``` swift
-let timeDef
+public static let timeDef 
 ```
 
 ### `time`
@@ -70,7 +77,7 @@ let timeDef
 Delay time (in seconds) This value must not exceed the maximum delay time.
 
 ``` swift
-var time: AUValue
+@Parameter public var time: AUValue
 ```
 
 ### `feedbackDef`
@@ -78,7 +85,7 @@ var time: AUValue
 Specification details for feedback
 
 ``` swift
-let feedbackDef
+public static let feedbackDef 
 ```
 
 ### `feedback`
@@ -86,7 +93,7 @@ let feedbackDef
 Feedback amount. Should be a value between 0-1.
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```
 
 ### `dryWetMixDef`
@@ -94,7 +101,7 @@ var feedback: AUValue
 Specification details for dry wet mix
 
 ``` swift
-let dryWetMixDef
+public static let dryWetMixDef 
 ```
 
 ### `dryWetMix`
@@ -102,7 +109,7 @@ let dryWetMixDef
 Dry/wet mix. Should be a value between 0-1.
 
 ``` swift
-var dryWetMix: AUValue
+@Parameter public var dryWetMix: AUValue
 ```
 
 ### `pingPongDef`
@@ -110,7 +117,7 @@ var dryWetMix: AUValue
 Specification details for ping pong mode
 
 ``` swift
-let pingPongDef
+public static let pingPongDef 
 ```
 
 ### `pingPong`
@@ -118,5 +125,5 @@ let pingPongDef
 Ping-pong mode:​ true or false (stereo mode)
 
 ``` swift
-var pingPong: AUValue
+@Parameter public var pingPong: AUValue
 ```

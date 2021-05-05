@@ -7,7 +7,7 @@ they are expected to call succeed() which will prevent timeout from
 happening.
 
 ``` swift
-@objc open class MIDITimeout: NSObject
+@objc open class MIDITimeout: NSObject 
 ```
 
 ## Inheritance
@@ -31,7 +31,10 @@ public typealias ActionClosureType = () -> Void
 Initialize timeout
 
 ``` swift
-public init(timeoutInterval time: TimeInterval, onMainThread: Bool = true, success: @escaping ActionClosureType, timeout: @escaping ActionClosureType)
+public init(timeoutInterval time: TimeInterval,
+                onMainThread: Bool = true,
+                success: @escaping ActionClosureType,
+                timeout: @escaping ActionClosureType) 
 ```
 
 #### Parameters
@@ -48,7 +51,7 @@ public init(timeoutInterval time: TimeInterval, onMainThread: Bool = true, succe
 Perform timeout
 
 ``` swift
-public func perform(_ block: () -> Void)
+public func perform(_ block: () -> Void) 
 ```
 
 #### Parameters
@@ -60,5 +63,5 @@ public func perform(_ block: () -> Void)
 Shorter name for calling success on main thread
 
 ``` swift
-public func succeed()
+public func succeed() 
 ```

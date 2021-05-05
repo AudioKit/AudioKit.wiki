@@ -3,7 +3,7 @@
 Time Signature
 
 ``` swift
-public struct TimeSignature: CustomStringConvertible, Equatable
+public struct TimeSignature: CustomStringConvertible, Equatable 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct TimeSignature: CustomStringConvertible, Equatable
 Initialize the time signature
 
 ``` swift
-public init(topValue: UInt8 = 4, bottomValue: TimeSignatureBottomValue = .four)
+public init(topValue: UInt8 = 4, bottomValue: TimeSignatureBottomValue = .four) 
 ```
 
 #### Parameters
@@ -32,7 +32,7 @@ public init(topValue: UInt8 = 4, bottomValue: TimeSignatureBottomValue = .four)
 Numerator of the time signature
 
 ``` swift
-var topValue: UInt8 = 4
+public var topValue: UInt8 = 4
 ```
 
 ### `bottomValue`
@@ -40,7 +40,7 @@ var topValue: UInt8 = 4
 Denominator of the time signature
 
 ``` swift
-var bottomValue: TimeSignatureBottomValue = .four
+public var bottomValue: TimeSignatureBottomValue = .four
 ```
 
 ### `readableTimeSignature`
@@ -48,7 +48,7 @@ var bottomValue: TimeSignatureBottomValue = .four
 Time signature tuple
 
 ``` swift
-var readableTimeSignature: (Int, Int)
+public var readableTimeSignature: (Int, Int) 
 ```
 
 ### `description`
@@ -56,5 +56,5 @@ var readableTimeSignature: (Int, Int)
 Pretty printout
 
 ``` swift
-var description: String
+public var description: String 
 ```

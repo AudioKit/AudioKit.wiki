@@ -3,7 +3,7 @@
 Bare bones implementation of Polyphonic protocol
 
 ``` swift
-open class PolyphonicNode: Node, Polyphonic
+open class PolyphonicNode: Node, Polyphonic 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ open class PolyphonicNode: Node, Polyphonic
 Global tuning table used by PolyphonicNode (Node classes adopting Polyphonic protocol)
 
 ``` swift
-var tuningTable
+@objc public static var tuningTable 
 ```
 
 ### `midiInstrument`
@@ -25,7 +25,7 @@ var tuningTable
 MIDI Instrument
 
 ``` swift
-var midiInstrument: AVAudioUnitMIDIInstrument?
+open var midiInstrument: AVAudioUnitMIDIInstrument?
 ```
 
 ## Methods
@@ -35,7 +35,10 @@ var midiInstrument: AVAudioUnitMIDIInstrument?
 Play a sound corresponding to a MIDI note with frequency
 
 ``` swift
-open func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, frequency: AUValue, channel: MIDIChannel = 0)
+open func play(noteNumber: MIDINoteNumber,
+                   velocity: MIDIVelocity,
+                   frequency: AUValue,
+                   channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -49,7 +52,7 @@ open func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, frequency: AU
 Play a sound corresponding to a MIDI note
 
 ``` swift
-open func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0)
+open func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -57,14 +60,34 @@ open func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDI
   - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
 
-### `stop(noteNumber:)`
+### `stop(noteNumber:channel:)`
 
 Stop a sound corresponding to a MIDI note
 
 ``` swift
-open func stop(noteNumber: MIDINoteNumber)
+open func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
 
   - noteNumber: MIDI Note Number
+
+### `scheduleMIDIEvent(event:offset:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Schedule an event with an offset
+
+``` swift
+public func scheduleMIDIEvent(event: MIDIEvent, offset: UInt64) 
+```
+
+#### Parameters
+
+  - event: MIDI Event to schedule
+  - offset: Time in samples
+
+</dd>
+</dl>

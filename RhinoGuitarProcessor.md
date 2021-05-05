@@ -3,12 +3,12 @@
 Guitar head and cab simulator.
 
 ``` swift
-public class RhinoGuitarProcessor: Node, AudioUnitContainer, Tappable, Toggleable
+public class RhinoGuitarProcessor: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,15 @@ public typealias AudioUnitType = InternalAU
 Initialize this Rhino head and cab simulator node
 
 ``` swift
-public init(_ input: Node, preGain: AUValue = 5.0, postGain: AUValue = 0.7, lowGain: AUValue = 0.0, midGain: AUValue = 0.0, highGain: AUValue = 0.0, distortion: AUValue = 1.0)
+public init(
+        _ input: Node,
+        preGain: AUValue = 5.0,
+        postGain: AUValue = 0.7,
+        lowGain: AUValue = 0.0,
+        midGain: AUValue = 0.0,
+        highGain: AUValue = 0.0,
+        distortion: AUValue = 1.0
+    ) 
 ```
 
 #### Parameters
@@ -47,7 +55,7 @@ public init(_ input: Node, preGain: AUValue = 5.0, postGain: AUValue = 0.7, lowG
 Unique four-letter identifier "rhgp"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -55,7 +63,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `preGainDef`
@@ -63,7 +71,7 @@ var internalAU: AudioUnitType?
 Specification details for pre gain
 
 ``` swift
-let preGainDef
+public static let preGainDef 
 ```
 
 ### `preGain`
@@ -71,7 +79,7 @@ let preGainDef
 Gain applied before processing.
 
 ``` swift
-var preGain: AUValue
+@Parameter public var preGain: AUValue
 ```
 
 ### `postGainDef`
@@ -79,7 +87,7 @@ var preGain: AUValue
 Specification details for post gain
 
 ``` swift
-let postGainDef
+public static let postGainDef 
 ```
 
 ### `postGain`
@@ -87,7 +95,7 @@ let postGainDef
 Gain applied after processing.
 
 ``` swift
-var postGain: AUValue
+@Parameter public var postGain: AUValue
 ```
 
 ### `lowGainDef`
@@ -95,7 +103,7 @@ var postGain: AUValue
 Specification details for low gain
 
 ``` swift
-let lowGainDef
+public static let lowGainDef 
 ```
 
 ### `lowGain`
@@ -103,7 +111,7 @@ let lowGainDef
 Amount of Low frequencies.
 
 ``` swift
-var lowGain: AUValue
+@Parameter public var lowGain: AUValue
 ```
 
 ### `midGainDef`
@@ -111,7 +119,7 @@ var lowGain: AUValue
 Specification details for mid gain
 
 ``` swift
-let midGainDef
+public static let midGainDef 
 ```
 
 ### `midGain`
@@ -119,7 +127,7 @@ let midGainDef
 Amount of Middle frequencies.
 
 ``` swift
-var midGain: AUValue
+@Parameter public var midGain: AUValue
 ```
 
 ### `highGainDef`
@@ -127,7 +135,7 @@ var midGain: AUValue
 Specification details for high gain
 
 ``` swift
-let highGainDef
+public static let highGainDef 
 ```
 
 ### `highGain`
@@ -135,7 +143,7 @@ let highGainDef
 Amount of High frequencies.
 
 ``` swift
-var highGain: AUValue
+@Parameter public var highGain: AUValue
 ```
 
 ### `distortionDef`
@@ -143,7 +151,7 @@ var highGain: AUValue
 Specification details for distortion
 
 ``` swift
-let distortionDef
+public static let distortionDef 
 ```
 
 ### `distortion`
@@ -151,5 +159,5 @@ let distortionDef
 Distortion Amount
 
 ``` swift
-var distortion: AUValue
+@Parameter public var distortion: AUValue
 ```

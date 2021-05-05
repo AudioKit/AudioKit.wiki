@@ -3,7 +3,7 @@
 An Operation is a computed parameter that can be passed to other operations in the same operation node
 
 ``` swift
-open class Operation: ComputedParameter
+open class Operation: ComputedParameter 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ open class Operation: ComputedParameter
 Initialize the operation as a constant value
 
 ``` swift
-public init(_ value: Double)
+public init(_ value: Double) 
 ```
 
 #### Parameters
@@ -29,7 +29,7 @@ public init(_ value: Double)
 Initialize the operation with a Sporth string
 
 ``` swift
-public init(_ operationString: String)
+public init(_ operationString: String) 
 ```
 
 #### Parameters
@@ -41,7 +41,7 @@ public init(_ operationString: String)
 Initialize the operation
 
 ``` swift
-public init(module: String, setup: String = "", inputs: OperationParameter)
+public init(module: String, setup: String = "", inputs: OperationParameter...) 
 ```
 
 #### Parameters
@@ -57,7 +57,7 @@ public init(module: String, setup: String = "", inputs: OperationParameter)
 Redefining description to return the operation string
 
 ``` swift
-var description: String
+open var description: String 
 ```
 
 ### `leftInput`
@@ -65,7 +65,7 @@ var description: String
 Left input to any stereo operation
 
 ``` swift
-var leftInput
+public static var leftInput 
 ```
 
 ### `rightInput`
@@ -73,7 +73,7 @@ var leftInput
 Right input to any stereo operation
 
 ``` swift
-var rightInput
+public static var rightInput 
 ```
 
 ### `trigger`
@@ -81,7 +81,7 @@ var rightInput
 Dummy trigger
 
 ``` swift
-var trigger
+public static var trigger 
 ```
 
 ### `parameters`
@@ -89,7 +89,8 @@ var trigger
 An= array of 14 parameters which may be sent to operations
 
 ``` swift
-var parameters: [Operation] = [Operation("(0 p) "),
+public static var parameters: [Operation] =
+        [Operation("(0 p) "),
          Operation("(1 p) "),
          Operation("(2 p) "),
          Operation("(3 p) "),
@@ -112,7 +113,7 @@ var parameters: [Operation] = [Operation("(0 p) "),
 Brownian noise generator
 
 ``` swift
-public static func brownianNoise(amplitude: OperationParameter = 1.0) -> Operation
+public static func brownianNoise(amplitude: OperationParameter = 1.0) -> Operation 
 ```
 
 #### Parameters
@@ -124,7 +125,7 @@ public static func brownianNoise(amplitude: OperationParameter = 1.0) -> Operati
 Faust-based pink noise generator
 
 ``` swift
-public static func pinkNoise(amplitude: OperationParameter = 1.0) -> Operation
+public static func pinkNoise(amplitude: OperationParameter = 1.0) -> Operation 
 ```
 
 #### Parameters
@@ -136,7 +137,7 @@ public static func pinkNoise(amplitude: OperationParameter = 1.0) -> Operation
 White noise generator
 
 ``` swift
-public static func whiteNoise(amplitude: OperationParameter = 1.0) -> Operation
+public static func whiteNoise(amplitude: OperationParameter = 1.0) -> Operation 
 ```
 
 #### Parameters
@@ -148,7 +149,13 @@ public static func whiteNoise(amplitude: OperationParameter = 1.0) -> Operation
 Classic FM Synthesis audio generation.
 
 ``` swift
-public static func fmOscillator(baseFrequency: OperationParameter = 440, carrierMultiplier: OperationParameter = 1.0, modulatingMultiplier: OperationParameter = 1.0, modulationIndex: OperationParameter = 1.0, amplitude: OperationParameter = 0.5) -> Operation
+public static func fmOscillator(
+        baseFrequency: OperationParameter = 440,
+        carrierMultiplier: OperationParameter = 1.0,
+        modulatingMultiplier: OperationParameter = 1.0,
+        modulationIndex: OperationParameter = 1.0,
+        amplitude: OperationParameter = 0.5
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -164,7 +171,11 @@ public static func fmOscillator(baseFrequency: OperationParameter = 440, carrier
 Morphing Oscillator
 
 ``` swift
-public static func morphingOscillator(frequency: OperationParameter = 440, amplitude: OperationParameter = 1, index: OperationParameter = 0) -> Operation
+public static func morphingOscillator(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 1,
+        index: OperationParameter = 0
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -179,7 +190,10 @@ Produces a normalized sawtooth wave between the values of 0 and 1. Phasors
 are often used when building table-lookup oscillators.
 
 ``` swift
-public static func phasor(frequency: OperationParameter = 1, phase: Double = 0) -> Operation
+public static func phasor(
+        frequency: OperationParameter = 1,
+        phase: Double = 0
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -193,7 +207,11 @@ Simple sawtooth oscillator, not-band limited, can be used for LFO or wave,
 but sawtoothWave is probably better for audio.
 
 ``` swift
-public static func sawtooth(frequency: OperationParameter = 440, amplitude: OperationParameter = 0.5, phase: OperationParameter = 0) -> Operation
+public static func sawtooth(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 0.5,
+        phase: OperationParameter = 0
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -206,7 +224,11 @@ public static func sawtooth(frequency: OperationParameter = 440, amplitude: Oper
 Simple reverse sawtooth oscillator, not-band limited, can be used for LFO or wave.
 
 ``` swift
-public static func reverseSawtooth(frequency: OperationParameter = 440, amplitude: OperationParameter = 0.5, phase: OperationParameter = 0) -> Operation
+public static func reverseSawtooth(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 0.5,
+        phase: OperationParameter = 0
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -220,7 +242,10 @@ Bandlimited sawtooth oscillator This is a bandlimited sawtooth oscillator
 ported from the "sawtooth" function from the Faust programming language.
 
 ``` swift
-public static func sawtoothWave(frequency: OperationParameter = 440, amplitude: OperationParameter = 0.5) -> Operation
+public static func sawtoothWave(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 0.5
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -233,7 +258,10 @@ public static func sawtoothWave(frequency: OperationParameter = 440, amplitude: 
 Standard Sine Wave
 
 ``` swift
-public static func sineWave(frequency: OperationParameter = 440, amplitude: OperationParameter = 1) -> Operation
+public static func sineWave(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 1
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -247,7 +275,11 @@ Simple square oscillator, not-band limited, can be used for LFO or wave,
 but squareWave is probably better for audio.
 
 ``` swift
-public static func square(frequency: OperationParameter = 440, amplitude: OperationParameter = 0.5, phase: OperationParameter = 0) -> Operation
+public static func square(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 0.5,
+        phase: OperationParameter = 0
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -261,7 +293,11 @@ This is a bandlimited square oscillator ported from the "square" function
 from the Faust programming language.
 
 ``` swift
-public static func squareWave(frequency: OperationParameter = 440, amplitude: OperationParameter = 1.0, pulseWidth: OperationParameter = 0.5) -> Operation
+public static func squareWave(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 1.0,
+        pulseWidth: OperationParameter = 0.5
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -276,7 +312,11 @@ Simple triangle oscillator, not-band limited, can be used for LFO or wave,
 but triangleWave is probably better for audio.
 
 ``` swift
-public static func triangle(frequency: OperationParameter = 440, amplitude: OperationParameter = 0.5, phase: OperationParameter = 0) -> Operation
+public static func triangle(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 0.5,
+        phase: OperationParameter = 0
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -290,7 +330,10 @@ This is a bandlimited triangle oscillator
 ported from the "triangle" function from the Faust programming language.
 
 ``` swift
-public static func triangleWave(frequency: OperationParameter = 440, amplitude: OperationParameter = 0.5) -> Operation
+public static func triangleWave(
+        frequency: OperationParameter = 440,
+        amplitude: OperationParameter = 0.5
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -303,7 +346,12 @@ public static func triangleWave(frequency: OperationParameter = 440, amplitude: 
 Karplus-Strong plucked string instrument.
 
 ``` swift
-public static func pluckedString(trigger: Operation, frequency: OperationParameter = 110, amplitude: OperationParameter = 0.5, lowestFrequency: Double = 110) -> Operation
+public static func pluckedString(
+        trigger: Operation,
+        frequency: OperationParameter = 110,
+        amplitude: OperationParameter = 0.5,
+        lowestFrequency: Double = 110
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -318,8 +366,16 @@ public static func pluckedString(trigger: Operation, frequency: OperationParamet
 Karplus-Strong plucked string instrument.
 
 ``` swift
-public static func vocalTract(frequency: OperationParameter = 160.0, tonguePosition: OperationParameter = 0.5, tongueDiameter: OperationParameter = 1.0, tenseness: OperationParameter = 0.6, nasality: OperationParameter = 0.0) -> Operation
+public static func vocalTract(
+        frequency: OperationParameter = 160.0,
+        tonguePosition: OperationParameter = 0.5,
+        tongueDiameter: OperationParameter = 1.0,
+        tenseness: OperationParameter = 0.6,
+        nasality: OperationParameter = 0.0) -> Operation 
 ```
+
+NOTE:  This node is CPU intensitve and will drop packet if your buffer size is
+too short. It requires at least 64 samples on an iPhone X, for example.
 
 #### Parameters
 
@@ -335,7 +391,11 @@ A signal with random fluctuations
 This is useful for emulating jitter found in analogue equipment.
 
 ``` swift
-public static func jitter(amplitude: OperationParameter = 0.5, minimumFrequency: OperationParameter = 0.5, maximumFrequency: OperationParameter = 4) -> Operation
+public static func jitter(
+        amplitude: OperationParameter = 0.5,
+        minimumFrequency: OperationParameter = 0.5,
+        maximumFrequency: OperationParameter = 4
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -349,7 +409,11 @@ public static func jitter(amplitude: OperationParameter = 0.5, minimumFrequency:
 Scaled noise sent through a classic sample and hold module.
 
 ``` swift
-public static func randomNumberPulse(minimum: OperationParameter = 0, maximum: OperationParameter = 1, updateFrequency: OperationParameter = 10) -> Operation
+public static func randomNumberPulse(
+        minimum: OperationParameter = 0,
+        maximum: OperationParameter = 1,
+        updateFrequency: OperationParameter = 10
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -363,7 +427,11 @@ public static func randomNumberPulse(minimum: OperationParameter = 0, maximum: O
 Line segments with vertices at random points
 
 ``` swift
-public static func randomVertexPulse(minimum: OperationParameter = 0, maximum: OperationParameter = 1, updateFrequency: OperationParameter = 3) -> Operation
+public static func randomVertexPulse(
+        minimum: OperationParameter = 0,
+        maximum: OperationParameter = 1,
+        updateFrequency: OperationParameter = 3
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -377,7 +445,7 @@ public static func randomVertexPulse(minimum: OperationParameter = 0, maximum: O
 Addition/Summation of operations
 
 ``` swift
-public func plus(_ parameter: OperationParameter) -> Operation
+public func plus(_ parameter: OperationParameter) -> Operation 
 ```
 
 #### Parameters
@@ -389,7 +457,7 @@ public func plus(_ parameter: OperationParameter) -> Operation
 Offsetting by way of addition
 
 ``` swift
-public func offsetBy(_ parameter: OperationParameter) -> Operation
+public func offsetBy(_ parameter: OperationParameter) -> Operation 
 ```
 
 #### Parameters
@@ -401,7 +469,7 @@ public func offsetBy(_ parameter: OperationParameter) -> Operation
 Keep track of the number of times a trigger has fired
 
 ``` swift
-public func count(maximum: OperationParameter = 1_000_000, looping: Bool = true) -> Operation
+public func count(maximum: OperationParameter = 1_000_000, looping: Bool = true) -> Operation 
 ```
 
 #### Parameters
@@ -414,7 +482,7 @@ public func count(maximum: OperationParameter = 1_000_000, looping: Bool = true)
 Division of parameters
 
 ``` swift
-public func dividedBy(_ denominator: OperationParameter) -> Operation
+public func dividedBy(_ denominator: OperationParameter) -> Operation 
 ```
 
 #### Parameters
@@ -426,7 +494,10 @@ public func dividedBy(_ denominator: OperationParameter) -> Operation
 Increment a signal by a default value of 1
 
 ``` swift
-public func increment(on trigger: OperationParameter, by step: OperationParameter = 1.0, minimum: OperationParameter = 0.0, maximum: OperationParameter = 1_000_000) -> Operation
+public func increment(on trigger: OperationParameter,
+                          by step: OperationParameter = 1.0,
+                          minimum: OperationParameter = 0.0,
+                          maximum: OperationParameter = 1_000_000) -> Operation 
 ```
 
 #### Parameters
@@ -441,7 +512,7 @@ public func increment(on trigger: OperationParameter, by step: OperationParamete
 Multiplication of parameters
 
 ``` swift
-public func times(_ parameter: OperationParameter) -> Operation
+public func times(_ parameter: OperationParameter) -> Operation 
 ```
 
 #### Parameters
@@ -453,7 +524,7 @@ public func times(_ parameter: OperationParameter) -> Operation
 Offsetting by way of multiplication
 
 ``` swift
-public func scaledBy(_ parameter: OperationParameter) -> Operation
+public func scaledBy(_ parameter: OperationParameter) -> Operation 
 ```
 
 #### Parameters
@@ -465,7 +536,7 @@ public func scaledBy(_ parameter: OperationParameter) -> Operation
 Save a value into the parameters array for using outside of the operation
 
 ``` swift
-public func save(parameterIndex: Int) -> Operation
+public func save(parameterIndex: Int) -> Operation 
 ```
 
 #### Parameters
@@ -477,7 +548,10 @@ public func save(parameterIndex: Int) -> Operation
 This scales from -1 to 1 to a range defined by a minimum and maximum point in the input and output domain.
 
 ``` swift
-public func scale(minimum: OperationParameter = 0, maximum: OperationParameter = 1) -> Operation
+public func scale(
+        minimum: OperationParameter = 0,
+        maximum: OperationParameter = 1
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -490,7 +564,12 @@ public func scale(minimum: OperationParameter = 0, maximum: OperationParameter =
 Line Segment to change values over time
 
 ``` swift
-public static func lineSegment(trigger: Operation, start: OperationParameter, end: OperationParameter, duration: OperationParameter) -> Operation
+public static func lineSegment(
+        trigger: Operation,
+        start: OperationParameter,
+        end: OperationParameter,
+        duration: OperationParameter
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -504,7 +583,12 @@ public static func lineSegment(trigger: Operation, start: OperationParameter, en
 Exponential Segment to change values over time
 
 ``` swift
-public static func exponentialSegment(trigger: Operation, start: OperationParameter, end: OperationParameter, duration: OperationParameter) -> Operation
+public static func exponentialSegment(
+        trigger: Operation,
+        start: OperationParameter,
+        end: OperationParameter,
+        duration: OperationParameter
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -518,7 +602,7 @@ public static func exponentialSegment(trigger: Operation, start: OperationParame
 Subtraction of parameters
 
 ``` swift
-public func minus(_ subtrahend: OperationParameter) -> Operation
+public func minus(_ subtrahend: OperationParameter) -> Operation 
 ```
 
 #### Parameters
@@ -530,7 +614,13 @@ public func minus(_ subtrahend: OperationParameter) -> Operation
 Gate based linear AHD envelope generator
 
 ``` swift
-public func gatedADSREnvelope(gate: OperationParameter, attack: OperationParameter = 0.1, decay: OperationParameter = 0.0, sustain: OperationParameter = 1, release: OperationParameter = 0.2) -> Operation
+public func gatedADSREnvelope(
+        gate: OperationParameter,
+        attack: OperationParameter = 0.1,
+        decay: OperationParameter = 0.0,
+        sustain: OperationParameter = 1,
+        release: OperationParameter = 0.2
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -546,7 +636,7 @@ Metro produces a series of 1-sample ticks at a regular rate. Typically, this
 is used alongside trigger-driven modules.
 
 ``` swift
-public static func metronome(frequency: OperationParameter = 2.0) -> Operation
+public static func metronome(frequency: OperationParameter = 2.0) -> Operation 
 ```
 
 #### Parameters
@@ -558,7 +648,7 @@ public static func metronome(frequency: OperationParameter = 2.0) -> Operation
 Produce a set of triggers spaced apart by time.
 
 ``` swift
-public static func periodicTrigger(period: OperationParameter = 1.0) -> Operation
+public static func periodicTrigger(period: OperationParameter = 1.0) -> Operation 
 ```
 
 #### Parameters
@@ -572,7 +662,7 @@ Useful for smoothing out low-resolution signals and applying glissando to
 filters.
 
 ``` swift
-public func portamento(halfDuration: OperationParameter = 0.02) -> Operation
+public func portamento(halfDuration: OperationParameter = 0.02) -> Operation 
 ```
 
 #### Parameters
@@ -585,7 +675,12 @@ public func portamento(halfDuration: OperationParameter = 0.02) -> Operation
 Trigger based linear AHD envelope generator
 
 ``` swift
-public func triggeredWithEnvelope(trigger: OperationParameter, attack: OperationParameter = 0.1, hold: OperationParameter = 0.3, release: OperationParameter = 0.2) -> Operation
+public func triggeredWithEnvelope(
+        trigger: OperationParameter,
+        attack: OperationParameter = 0.1,
+        hold: OperationParameter = 0.3,
+        release: OperationParameter = 0.2
+        ) -> Operation 
 ```
 
 #### Parameters
@@ -600,7 +695,7 @@ public func triggeredWithEnvelope(trigger: OperationParameter, attack: Operation
 Convert the operation to a mono operation
 
 ``` swift
-public func toMono() -> Operation
+public func toMono() -> Operation 
 ```
 
 ### `abs()`
@@ -608,7 +703,7 @@ public func toMono() -> Operation
 Performs absolute value on the operation
 
 ``` swift
-public func abs() -> Operation
+public func abs() -> Operation 
 ```
 
 ### `floor()`
@@ -616,7 +711,7 @@ public func abs() -> Operation
 Performs floor calculation on the operation
 
 ``` swift
-public func floor() -> Operation
+public func floor() -> Operation 
 ```
 
 ### `fract()`
@@ -624,7 +719,7 @@ public func floor() -> Operation
 Returns the fractional part of the operation (as opposed to the integer part)
 
 ``` swift
-public func fract() -> Operation
+public func fract() -> Operation 
 ```
 
 ### `log()`
@@ -632,7 +727,7 @@ public func fract() -> Operation
 Performs natural logarithm on the operation
 
 ``` swift
-public func log() -> Operation
+public func log() -> Operation 
 ```
 
 ### `log10()`
@@ -640,7 +735,7 @@ public func log() -> Operation
 Performs Base 10 logarithm on the operation
 
 ``` swift
-public func log10() -> Operation
+public func log10() -> Operation 
 ```
 
 ### `round()`
@@ -648,7 +743,7 @@ public func log10() -> Operation
 Rounds the operation to the nearest integer
 
 ``` swift
-public func round() -> Operation
+public func round() -> Operation 
 ```
 
 ### `midiNoteToFrequency()`
@@ -656,5 +751,5 @@ public func round() -> Operation
 Returns a frequency for a given MIDI note number
 
 ``` swift
-public func midiNoteToFrequency() -> Operation
+public func midiNoteToFrequency() -> Operation 
 ```

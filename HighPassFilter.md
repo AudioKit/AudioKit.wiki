@@ -3,7 +3,7 @@
 AudioKit version of Apple's HighPassFilter Audio Unit
 
 ``` swift
-open class HighPassFilter: Node, Toggleable
+open class HighPassFilter: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,10 @@ open class HighPassFilter: Node, Toggleable
 Initialize the high pass filter node
 
 ``` swift
-public init(_ input: Node, cutoffFrequency: AUValue = 6900, resonance: AUValue = 0)
+public init(
+        _ input: Node,
+        cutoffFrequency: AUValue = 6900,
+        resonance: AUValue = 0) 
 ```
 
 #### Parameters
@@ -33,7 +36,7 @@ public init(_ input: Node, cutoffFrequency: AUValue = 6900, resonance: AUValue =
 Cutoff Frequency (Hz) ranges from 10 to 22050 (Default:​ 6900)
 
 ``` swift
-var cutoffFrequency: AUValue
+@Parameter public var cutoffFrequency: AUValue
 ```
 
 ### `resonance`
@@ -41,7 +44,7 @@ var cutoffFrequency: AUValue
 Resonance (dB) ranges from -20 to 40 (Default:​ 0)
 
 ``` swift
-var resonance: AUValue
+@Parameter public var resonance: AUValue
 ```
 
 ### `isStarted`
@@ -49,7 +52,7 @@ var resonance: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -59,7 +62,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -67,5 +70,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

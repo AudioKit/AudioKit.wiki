@@ -3,7 +3,7 @@
 Apple MIDI Event
 
 ``` swift
-public struct AppleMIDIEvent
+public struct AppleMIDIEvent 
 ```
 
 ## Properties
@@ -13,7 +13,7 @@ public struct AppleMIDIEvent
 Start time
 
 ``` swift
-var time: MusicTimeStamp
+public var time: MusicTimeStamp
 ```
 
 ### `type`
@@ -21,7 +21,7 @@ var time: MusicTimeStamp
 Event type
 
 ``` swift
-var type: MusicEventType
+public var type: MusicEventType
 ```
 
 ### `data`
@@ -29,7 +29,7 @@ var type: MusicEventType
 Data contained in the event
 
 ``` swift
-var data: UnsafeRawPointer?
+public var data: UnsafeRawPointer?
 ```
 
 ### `dataSize`
@@ -37,5 +37,5 @@ var data: UnsafeRawPointer?
 Size of data
 
 ``` swift
-var dataSize: UInt32
+public var dataSize: UInt32
 ```

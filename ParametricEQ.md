@@ -3,7 +3,7 @@
 AudioKit version of Apple's ParametricEQ Audio Unit
 
 ``` swift
-open class ParametricEQ: Node, Toggleable
+open class ParametricEQ: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,11 @@ open class ParametricEQ: Node, Toggleable
 Initialize the parametric eq node
 
 ``` swift
-public init(_ input: Node, centerFreq: AUValue = 2000, q: AUValue = 1.0, gain: AUValue = 0)
+public init(
+        _ input: Node,
+        centerFreq: AUValue = 2000,
+        q: AUValue = 1.0,
+        gain: AUValue = 0) 
 ```
 
 #### Parameters
@@ -34,7 +38,7 @@ public init(_ input: Node, centerFreq: AUValue = 2000, q: AUValue = 1.0, gain: A
 Center Freq (Hz) ranges from 20 to 22050 (Default:​ 2000)
 
 ``` swift
-var centerFreq: AUValue
+@Parameter public var centerFreq: AUValue
 ```
 
 ### `q`
@@ -42,7 +46,7 @@ var centerFreq: AUValue
 Q (Hz) ranges from 0.1 to 20 (Default:​ 1.0)
 
 ``` swift
-var q: AUValue
+@Parameter public var q: AUValue
 ```
 
 ### `gain`
@@ -50,7 +54,7 @@ var q: AUValue
 Gain (dB) ranges from -20 to 20 (Default:​ 0)
 
 ``` swift
-var gain: AUValue
+@Parameter public var gain: AUValue
 ```
 
 ### `isStarted`
@@ -58,7 +62,7 @@ var gain: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -68,7 +72,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -76,5 +80,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

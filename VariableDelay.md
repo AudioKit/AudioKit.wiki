@@ -3,12 +3,12 @@
 A delay line with cubic interpolation.
 
 ``` swift
-public class VariableDelay: Node, AudioUnitContainer, Tappable, Toggleable
+public class VariableDelay: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this delay node
 
 ``` swift
-public init(_ input: Node, time: AUValue = 0, feedback: AUValue = 0, maximumTime: AUValue = 5)
+public init(
+        _ input: Node,
+        time: AUValue = 0,
+        feedback: AUValue = 0,
+        maximumTime: AUValue = 5
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, time: AUValue = 0, feedback: AUValue = 0, maximumTime
 Unique four-letter identifier "vdla"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `timeDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for time
 
 ``` swift
-let timeDef
+public static let timeDef 
 ```
 
 ### `time`
@@ -68,7 +73,7 @@ let timeDef
 Delay time (in seconds) This value must not exceed the maximum delay time.
 
 ``` swift
-var time: AUValue
+@Parameter public var time: AUValue
 ```
 
 ### `feedbackDef`
@@ -76,7 +81,7 @@ var time: AUValue
 Specification details for feedback
 
 ``` swift
-let feedbackDef
+public static let feedbackDef 
 ```
 
 ### `feedback`
@@ -84,5 +89,5 @@ let feedbackDef
 Feedback amount. Should be a value between 0-1.
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```

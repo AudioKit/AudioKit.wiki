@@ -7,7 +7,7 @@
 Internal audio unti for shaker
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class InternalAU: AudioUnitBase
 Create shaker DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -47,7 +47,7 @@ DSP Reference
 Trigger the shaker
 
 ``` swift
-public func trigger(type: AUValue, amplitude: AUValue)
+public func trigger(type: AUValue, amplitude: AUValue) 
 ```
 
 #### Parameters

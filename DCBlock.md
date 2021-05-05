@@ -4,12 +4,12 @@ Implements the DC blocking filter Y\[i\] = X\[i\] - X\[i-1\] + (igain \* Y\[i-1\
 Based on work by Perry Cook.
 
 ``` swift
-public class DCBlock: Node, AudioUnitContainer, Tappable, Toggleable
+public class DCBlock: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,9 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node)
+public init(
+        _ input: Node
+        ) 
 ```
 
 #### Parameters
@@ -42,7 +44,7 @@ public init(_ input: Node)
 Unique four-letter identifier "dcbk"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -50,5 +52,5 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```

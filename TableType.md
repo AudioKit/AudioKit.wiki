@@ -3,12 +3,8 @@
 Supported default table types
 
 ``` swift
-public enum TableType
+public enum TableType 
 ```
-
-## Inheritance
-
-`CaseIterable`, `Codable`, `Int`
 
 ## Enumeration Cases
 
@@ -90,6 +86,14 @@ Reversed sawtooth waveform from 0-1
 
 ``` swift
 case positiveReverseSawtooth
+```
+
+### `harmonic`
+
+Sine root + harmonics, with harmonic amplitudes as percentages of root amplitude
+
+``` swift
+case harmonic([Float])
 ```
 
 ### `zero`

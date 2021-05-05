@@ -3,7 +3,7 @@
 AudioKit version of Apple's VariSpeed Audio Unit
 
 ``` swift
-public class VariSpeed: Node, Toggleable
+public class VariSpeed: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class VariSpeed: Node, Toggleable
 Initialize the varispeed node
 
 ``` swift
-public init(_ input: Node, rate: AUValue = 1.0)
+public init(_ input: Node, rate: AUValue = 1.0) 
 ```
 
 #### Parameters
@@ -32,7 +32,7 @@ public init(_ input: Node, rate: AUValue = 1.0)
 Rate (rate) ranges form 0.25 to 4.0 (Default:​ 1.0)
 
 ``` swift
-var rate: AUValue = 1.0
+public var rate: AUValue = 1.0 
 ```
 
 ### `isStarted`
@@ -40,7 +40,7 @@ var rate: AUValue = 1.0
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted: Bool
+public var isStarted: Bool 
 ```
 
 ## Methods
@@ -50,7 +50,7 @@ var isStarted: Bool
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -58,5 +58,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

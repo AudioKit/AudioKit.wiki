@@ -3,7 +3,7 @@
 Synth Audio Unit - should be converted to an InternalAU
 
 ``` swift
-public class SynthAudioUnit: AudioUnitBase
+public class SynthAudioUnit: AudioUnitBase 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class SynthAudioUnit: AudioUnitBase
 Create the synth DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -29,7 +29,9 @@ DSP Reference
 Play a note
 
 ``` swift
-public func playNote(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, frequency: Float)
+public func playNote(noteNumber: MIDINoteNumber,
+                         velocity: MIDIVelocity,
+                         frequency: Float) 
 ```
 
 #### Parameters
@@ -43,7 +45,7 @@ public func playNote(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, frequen
 Stop a note
 
 ``` swift
-public func stopNote(noteNumber: MIDINoteNumber, immediate: Bool)
+public func stopNote(noteNumber: MIDINoteNumber, immediate: Bool) 
 ```
 
 #### Parameters
@@ -56,7 +58,7 @@ public func stopNote(noteNumber: MIDINoteNumber, immediate: Bool)
 Set the sustain pedal position
 
 ``` swift
-public func sustainPedal(down: Bool)
+public func sustainPedal(down: Bool) 
 ```
 
 #### Parameters

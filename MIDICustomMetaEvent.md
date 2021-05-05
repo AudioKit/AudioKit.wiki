@@ -3,7 +3,7 @@
 MIDI Custom Meta Event
 
 ``` swift
-public struct MIDICustomMetaEvent: MIDIMessage
+public struct MIDICustomMetaEvent: MIDIMessage 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct MIDICustomMetaEvent: MIDIMessage
 Initialize with data
 
 ``` swift
-public init?(data: [MIDIByte])
+public init?(data: [MIDIByte]) 
 ```
 
 #### Parameters
@@ -31,7 +31,7 @@ public init?(data: [MIDIByte])
 Position data - used for events parsed from a MIDI file
 
 ``` swift
-var positionInBeats: Double?
+public var positionInBeats: Double?
 ```
 
 ### `data`
@@ -39,7 +39,7 @@ var positionInBeats: Double?
 Event data
 
 ``` swift
-let data: [MIDIByte]
+public let data: [MIDIByte]
 ```
 
 ### `type`
@@ -47,7 +47,7 @@ let data: [MIDIByte]
 Event type
 
 ``` swift
-let type: MIDICustomMetaEventType
+public let type: MIDICustomMetaEventType
 ```
 
 ### `length`
@@ -55,7 +55,7 @@ let type: MIDICustomMetaEventType
 Event length
 
 ``` swift
-let length: Int
+public let length: Int
 ```
 
 ### `description`
@@ -63,7 +63,7 @@ let length: Int
 Printable string
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `name`
@@ -71,5 +71,5 @@ var description: String
 Event name as retrieve from the data suffix
 
 ``` swift
-var name: String?
+public var name: String? 
 ```

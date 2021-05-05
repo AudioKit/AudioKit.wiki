@@ -3,7 +3,7 @@
 Protocol for responding to play and stop of MIDI notes
 
 ``` swift
-public protocol Polyphonic
+public protocol Polyphonic 
 ```
 
 ## Requirements
@@ -21,6 +21,7 @@ func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, frequency: AUValue
   - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
   - frequency: Play this frequency
+  - channel: MIDI Channel
 
 ### play(noteNumber:​velocity:​channel:​)
 
@@ -34,15 +35,17 @@ func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChann
 
   - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
+  - channel: MIDI Channel
 
-### stop(noteNumber:​)
+### stop(noteNumber:​channel:​)
 
 Stop a sound corresponding to a MIDI note
 
 ``` swift
-func stop(noteNumber: MIDINoteNumber)
+func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel)
 ```
 
 #### Parameters
 
   - noteNumber: MIDI Note Number
+  - channel: MIDI Channel

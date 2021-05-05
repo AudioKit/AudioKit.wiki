@@ -7,7 +7,7 @@
 Internal audio unit type for tubular bells
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class InternalAU: AudioUnitBase
 Create the tubular bells DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -47,7 +47,7 @@ DSP Reference
 Trigger a tubular bells note
 
 ``` swift
-public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity)
+public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity) 
 ```
 
 #### Parameters

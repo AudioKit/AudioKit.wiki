@@ -4,12 +4,12 @@ This module will perform partitioned convolution on an input signal using an
 ftable as an impulse response.
 
 ``` swift
-public class Convolution: Node, AudioUnitContainer, Tappable, Toggleable
+public class Convolution: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,10 @@ public typealias AudioUnitType = InternalAU
 Initialize this convolution node
 
 ``` swift
-public init(_ input: Node, impulseResponseFileURL: URL, partitionLength: Int = 2_048)
+public init(_ input: Node,
+                impulseResponseFileURL: URL,
+                partitionLength: Int = 2_048
+    ) 
 ```
 
 #### Parameters
@@ -42,7 +45,7 @@ public init(_ input: Node, impulseResponseFileURL: URL, partitionLength: Int = 2
 Unique four-letter identifier "conv"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -50,5 +53,5 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```

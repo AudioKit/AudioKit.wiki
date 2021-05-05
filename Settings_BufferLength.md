@@ -5,12 +5,22 @@ from Shortest:​ 2 power 5 samples (32 samples = 0.7 ms @ 44100 kz)
 to Longest:​ 2 power 12 samples (4096 samples = 92.9 ms @ 44100 Hz)
 
 ``` swift
-public enum BufferLength
+public enum BufferLength: Int, CaseIterable 
 ```
 
 ## Inheritance
 
-`Int`
+`CaseIterable`, `Int`
+
+## Initializers
+
+### `init?(bufferSizeInSamples:)`
+
+Initialize the buffer length with a specific size in samples
+
+``` swift
+public init?(bufferSizeInSamples: UInt) 
+```
 
 ## Enumeration Cases
 
@@ -19,7 +29,7 @@ public enum BufferLength
 Shortest:​ 32 samples = 0.7 ms @ 44100 kz
 
 ``` swift
-case shortest
+case shortest = 5
 ```
 
 ### `veryShort`
@@ -27,7 +37,7 @@ case shortest
 Very Short:​ 64 samples
 
 ``` swift
-case veryShort
+case veryShort = 6
 ```
 
 ### `short`
@@ -35,7 +45,7 @@ case veryShort
 Short:​ 128 samples
 
 ``` swift
-case short
+case short = 7
 ```
 
 ### `medium`
@@ -43,7 +53,7 @@ case short
 Medium:​ 256 samples
 
 ``` swift
-case medium
+case medium = 8
 ```
 
 ### `long`
@@ -51,7 +61,7 @@ case medium
 Long:​ 512 samples
 
 ``` swift
-case long
+case long = 9
 ```
 
 ### `veryLong`
@@ -59,7 +69,7 @@ case long
 Very Long:​ 1024 samples
 
 ``` swift
-case veryLong
+case veryLong = 10
 ```
 
 ### `huge`
@@ -67,7 +77,7 @@ case veryLong
 Huge:​ 2048 samples
 
 ``` swift
-case huge
+case huge = 11
 ```
 
 ### `longest`
@@ -75,7 +85,7 @@ case huge
 Longest:​ 4096 samples = 92.9 ms @ 44100 Hz
 
 ``` swift
-case longest
+case longest = 12
 ```
 
 ## Properties
@@ -85,7 +95,7 @@ case longest
 The buffer Length expressed as number of samples
 
 ``` swift
-var samplesCount: AVAudioFrameCount
+public var samplesCount: AVAudioFrameCount 
 ```
 
 ### `duration`
@@ -93,5 +103,5 @@ var samplesCount: AVAudioFrameCount
 The buffer Length expressed as a duration in seconds
 
 ``` swift
-var duration: Double
+public var duration: Double 
 ```

@@ -3,12 +3,12 @@
 Table-lookup panning with linear interpolation
 
 ``` swift
-public class AutoPanner: Node, AudioUnitContainer, Tappable, Toggleable
+public class AutoPanner: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this auto panner node
 
 ``` swift
-public init(_ input: Node, frequency: AUValue = 10, depth: AUValue = 1.0, waveform: Table = Table(.positiveSine))
+public init(
+        _ input: Node,
+        frequency: AUValue = 10,
+        depth: AUValue = 1.0,
+        waveform: Table = Table(.positiveSine)
+    ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, frequency: AUValue = 10, depth: AUValue = 1.0, wavefo
 Four letter unique description "apan"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -68,7 +73,7 @@ let frequencyDef
 Frequency (Hz)
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `depthDef`
@@ -76,7 +81,7 @@ var frequency: AUValue
 Specification details for depth
 
 ``` swift
-let depthDef
+public static let depthDef 
 ```
 
 ### `depth`
@@ -84,5 +89,5 @@ let depthDef
 Depth
 
 ``` swift
-var depth: AUValue
+@Parameter public var depth: AUValue
 ```

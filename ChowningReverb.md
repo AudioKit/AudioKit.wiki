@@ -5,7 +5,7 @@ According to the source code, the specifications for this implementation were
 found on an old SAIL DART backup tape.
 
 ``` swift
-public class ChowningReverb: Node, AudioUnitContainer, Tappable, Toggleable
+public class ChowningReverb: Node, AudioUnitContainer, Toggleable 
 ```
 
 This class is derived from the CLM JCRev function, which is based on the use of
@@ -15,7 +15,7 @@ parallel at the output.
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -34,7 +34,9 @@ public typealias AudioUnitType = InternalAU
 Initialize this reverb node
 
 ``` swift
-public init(_ input: Node)
+public init(
+        _ input: Node
+        ) 
 ```
 
 #### Parameters
@@ -48,7 +50,7 @@ public init(_ input: Node)
 Unique four-letter identifier "jcrv"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -56,5 +58,5 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```

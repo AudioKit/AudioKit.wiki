@@ -4,12 +4,12 @@
 modeling scattering junction of 8 lossless waveguides of equal characteristic impedance.
 
 ``` swift
-public class CostelloReverb: Node, AudioUnitContainer, Tappable, Toggleable
+public class CostelloReverb: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this reverb node
 
 ``` swift
-public init(_ input: Node, feedback: AUValue = 0.6, cutoffFrequency: AUValue = 4_000.0)
+public init(
+        _ input: Node,
+        feedback: AUValue = 0.6,
+        cutoffFrequency: AUValue = 4_000.0
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +48,7 @@ public init(_ input: Node, feedback: AUValue = 0.6, cutoffFrequency: AUValue = 4
 Unique four-letter identifier "rvsc"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +56,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `feedbackDef`
@@ -60,7 +64,7 @@ var internalAU: AudioUnitType?
 Specification details for feedback
 
 ``` swift
-let feedbackDef
+public static let feedbackDef 
 ```
 
 ### `feedback`
@@ -68,7 +72,7 @@ let feedbackDef
 Feedback level in the range 0 to 1. 0.6 gives a good small 'live' room sound, 0.8 a small hall, and 0.9 a large hall. A setting of exactly 1 means infinite length, while higher values will make the opcode unstable.
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```
 
 ### `cutoffFrequencyDef`
@@ -76,7 +80,7 @@ var feedback: AUValue
 Specification details for cutoffFrequency
 
 ``` swift
-let cutoffFrequencyDef
+public static let cutoffFrequencyDef 
 ```
 
 ### `cutoffFrequency`
@@ -84,5 +88,5 @@ let cutoffFrequencyDef
 Low-pass cutoff frequency.
 
 ``` swift
-var cutoffFrequency: AUValue
+@Parameter public var cutoffFrequency: AUValue
 ```

@@ -3,7 +3,7 @@
 Performs natural logarithm on the operation
 
 ``` swift
-public func log(_ operation: Operation) -> Operation
+public func log(_ operation: Operation) -> Operation 
 ```
 
 ## Parameters

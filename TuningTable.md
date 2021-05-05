@@ -3,7 +3,7 @@
 TuningTable provides high-level methods to create musically useful tuning tables
 
 ``` swift
-public class TuningTable: TuningTableBase
+public class TuningTable: TuningTableBase 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class TuningTable: TuningTableBase
 Initialization for standard default 12 tone equal temperament
 
 ``` swift
-override public init()
+override public init() 
 ```
 
 ## Properties
@@ -27,7 +27,7 @@ override public init()
 an octave-based array of linear frequencies, processed to spread across all midi note numbers
 
 ``` swift
-var masterSet
+public private(set) var masterSet 
 ```
 
 ### `middleCNoteNumber`
@@ -35,7 +35,7 @@ var masterSet
 Note number for standard reference note
 
 ``` swift
-var middleCNoteNumber: MIDINoteNumber = 60
+public var middleCNoteNumber: MIDINoteNumber = 60 
 ```
 
 ### `middleCFrequency`
@@ -44,7 +44,7 @@ Frequency of standard reference note
 equivalent to noteToHz:​ return 440. \* exp2((60 - 69)/12.)
 
 ``` swift
-var middleCFrequency: Frequency = 261.625_565_300_6
+public var middleCFrequency: Frequency = 261.625_565_300_6 
 ```
 
 ### `middleCOctave`
@@ -53,7 +53,7 @@ Octave number for standard reference note.  Can be negative
 ..., -2, -1, 0, 1, 2, ...
 
 ``` swift
-var middleCOctave: Int = 0
+public var middleCOctave: Int = 0 
 ```
 
 ### `etNNPitchBendRangeDown`
@@ -63,7 +63,7 @@ etNNPitchBendRangeDown and etNNPitchBendRangeUp must cover a spread that is
 greater than the maximum distance between two notes in your octave.
 
 ``` swift
-var etNNPitchBendRangeDown: Cents = -50
+public var etNNPitchBendRangeDown: Cents = -50 
 ```
 
 ### `etNNPitchBendRangeUp`
@@ -73,7 +73,7 @@ etNNPitchBendRangeDown and etNNPitchBendRangeUp must cover a spread that is
 greater than the maximum distance between two notes in your octave.
 
 ``` swift
-var etNNPitchBendRangeUp: Cents = 50
+public var etNNPitchBendRangeUp: Cents = 50 
 ```
 
 ### `npo`
@@ -81,7 +81,7 @@ var etNNPitchBendRangeUp: Cents = 50
 Notes Per Octave:​ The count of the masterSet array
 
 ``` swift
-var npo: Int
+override public var npo: Int 
 ```
 
 ## Methods
@@ -92,7 +92,9 @@ Creates a "Nested 2-interval pattern", or "Moment of Symmetry"
 From Erv Wilson.  See http:​//anaphoria.com/wilsonintroMOS.html
 
 ``` swift
-public func momentOfSymmetry(generator gInput: Double = 7.0 / 12.0, level lInput: Int = 5, murchana mInput: Int = 0) -> Int
+public func momentOfSymmetry(generator gInput: Double = 7.0 / 12.0,
+                                 level lInput: Int = 5,
+                                 murchana mInput: Int = 0) -> Int 
 ```
 
 #### Parameters
@@ -111,7 +113,7 @@ Create a hexany from 4 frequencies (4 choose 2)
 From Erv Wilson.  See http:​//anaphoria.com/dal.pdf and http:​//anaphoria.com/hexany.pdf
 
 ``` swift
-@discardableResult public func hexany(_ A: Frequency, _ B: Frequency, _ C: Frequency, _ D: Frequency) -> Int
+@discardableResult public func hexany(_ A: Frequency, _ B: Frequency, _ C: Frequency, _ D: Frequency) -> Int 
 ```
 
 #### Parameters
@@ -126,7 +128,10 @@ From Erv Wilson.  See http:​//anaphoria.com/dal.pdf and http:​//anaphoria.co
 Create a major tetrany from 4 frequencies (4 choose 1)
 
 ``` swift
-@discardableResult public func majorTetrany(_ A: Frequency, _ B: Frequency, _ C: Frequency, _ D: Frequency) -> Int
+@discardableResult public func majorTetrany(_ A: Frequency,
+                                                _ B: Frequency,
+                                                _ C: Frequency,
+                                                _ D: Frequency) -> Int 
 ```
 
 #### Parameters
@@ -141,7 +146,10 @@ Create a major tetrany from 4 frequencies (4 choose 1)
 Create a hexany from 4 frequencies (4 choose 3)
 
 ``` swift
-@discardableResult public func minorTetrany(_ A: Frequency, _ B: Frequency, _ C: Frequency, _ D: Frequency) -> Int
+@discardableResult public func minorTetrany(_ A: Frequency,
+                                                _ B: Frequency,
+                                                _ C: Frequency,
+                                                _ D: Frequency) -> Int 
 ```
 
 #### Parameters
@@ -156,7 +164,7 @@ Create a hexany from 4 frequencies (4 choose 3)
 Default tuning table is 12ET.
 
 ``` swift
-public func defaultTuning() -> Int
+public func defaultTuning() -> Int 
 ```
 
 ### `twelveToneEqualTemperament()`
@@ -164,7 +172,7 @@ public func defaultTuning() -> Int
 Create 12-tone equal temperament
 
 ``` swift
-public func twelveToneEqualTemperament() -> Int
+public func twelveToneEqualTemperament() -> Int 
 ```
 
 ### `thirtyOneEqualTemperament()`
@@ -172,7 +180,7 @@ public func twelveToneEqualTemperament() -> Int
 Create 31-tone equal temperament
 
 ``` swift
-public func thirtyOneEqualTemperament() -> Int
+public func thirtyOneEqualTemperament() -> Int 
 ```
 
 ### `equalTemperament(notesPerOctave:)`
@@ -180,7 +188,7 @@ public func thirtyOneEqualTemperament() -> Int
 Create an equal temperament with notesPerOctave
 
 ``` swift
-public func equalTemperament(notesPerOctave npo: Int) -> Int
+public func equalTemperament(notesPerOctave npo: Int) -> Int 
 ```
 
   - parameter notesPerOctave divides the octave equally by this many steps
@@ -192,7 +200,7 @@ Set tuning to 22 Indian Scale.
 From Erv Wilson.  See http:​//anaphoria.com/Khiasmos.pdf
 
 ``` swift
-@discardableResult public func khiasmos22Indian() -> Int
+@discardableResult public func khiasmos22Indian() -> Int 
 ```
 
 ### `presetPersian17NorthIndian00_17()`
@@ -200,7 +208,7 @@ From Erv Wilson.  See http:​//anaphoria.com/Khiasmos.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian00_17() -> Int
+@discardableResult public func presetPersian17NorthIndian00_17() -> Int 
 ```
 
 ### `presetPersian17NorthIndian01Kalyan()`
@@ -208,7 +216,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian01Kalyan() -> Int
+@discardableResult public func presetPersian17NorthIndian01Kalyan() -> Int 
 ```
 
 ### `presetPersian17NorthIndian02Bilawal()`
@@ -216,7 +224,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian02Bilawal() -> Int
+@discardableResult public func presetPersian17NorthIndian02Bilawal() -> Int 
 ```
 
 ### `presetPersian17NorthIndian03Khamaj()`
@@ -224,7 +232,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian03Khamaj() -> Int
+@discardableResult public func presetPersian17NorthIndian03Khamaj() -> Int 
 ```
 
 ### `presetPersian17NorthIndian04KafiOld()`
@@ -232,7 +240,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian04KafiOld() -> Int
+@discardableResult public func presetPersian17NorthIndian04KafiOld() -> Int 
 ```
 
 ### `presetPersian17NorthIndian05Kafi()`
@@ -240,7 +248,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian05Kafi() -> Int
+@discardableResult public func presetPersian17NorthIndian05Kafi() -> Int 
 ```
 
 ### `presetPersian17NorthIndian06Asawari()`
@@ -248,7 +256,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian06Asawari() -> Int
+@discardableResult public func presetPersian17NorthIndian06Asawari() -> Int 
 ```
 
 ### `presetPersian17NorthIndian07Bhairavi()`
@@ -256,7 +264,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian07Bhairavi() -> Int
+@discardableResult public func presetPersian17NorthIndian07Bhairavi() -> Int 
 ```
 
 ### `presetPersian17NorthIndian08Marwa()`
@@ -264,7 +272,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian08Marwa() -> Int
+@discardableResult public func presetPersian17NorthIndian08Marwa() -> Int 
 ```
 
 ### `presetPersian17NorthIndian09Purvi()`
@@ -272,7 +280,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian09Purvi() -> Int
+@discardableResult public func presetPersian17NorthIndian09Purvi() -> Int 
 ```
 
 ### `presetPersian17NorthIndian10Lalit2()`
@@ -280,7 +288,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian10Lalit2() -> Int
+@discardableResult public func presetPersian17NorthIndian10Lalit2() -> Int 
 ```
 
 ### `presetPersian17NorthIndian11Todi()`
@@ -288,7 +296,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian11Todi() -> Int
+@discardableResult public func presetPersian17NorthIndian11Todi() -> Int 
 ```
 
 ### `presetPersian17NorthIndian12Lalit()`
@@ -296,7 +304,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian12Lalit() -> Int
+@discardableResult public func presetPersian17NorthIndian12Lalit() -> Int 
 ```
 
 ### `presetPersian17NorthIndian13NoName()`
@@ -304,7 +312,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian13NoName() -> Int
+@discardableResult public func presetPersian17NorthIndian13NoName() -> Int 
 ```
 
 ### `presetPersian17NorthIndian14AnandBhairav()`
@@ -312,7 +320,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian14AnandBhairav() -> Int
+@discardableResult public func presetPersian17NorthIndian14AnandBhairav() -> Int 
 ```
 
 ### `presetPersian17NorthIndian15Bhairav()`
@@ -320,7 +328,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian15Bhairav() -> Int
+@discardableResult public func presetPersian17NorthIndian15Bhairav() -> Int 
 ```
 
 ### `presetPersian17NorthIndian16JogiyaTodi()`
@@ -328,7 +336,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian16JogiyaTodi() -> Int
+@discardableResult public func presetPersian17NorthIndian16JogiyaTodi() -> Int 
 ```
 
 ### `presetPersian17NorthIndian17Madhubanti()`
@@ -336,7 +344,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian17Madhubanti() -> Int
+@discardableResult public func presetPersian17NorthIndian17Madhubanti() -> Int 
 ```
 
 ### `presetPersian17NorthIndian18NatBhairav()`
@@ -344,7 +352,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian18NatBhairav() -> Int
+@discardableResult public func presetPersian17NorthIndian18NatBhairav() -> Int 
 ```
 
 ### `presetPersian17NorthIndian19AhirBhairav()`
@@ -352,7 +360,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian19AhirBhairav() -> Int
+@discardableResult public func presetPersian17NorthIndian19AhirBhairav() -> Int 
 ```
 
 ### `presetPersian17NorthIndian20ChandraKanada()`
@@ -360,7 +368,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian20ChandraKanada() -> Int
+@discardableResult public func presetPersian17NorthIndian20ChandraKanada() -> Int 
 ```
 
 ### `presetPersian17NorthIndian21BasantMukhari()`
@@ -368,7 +376,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian21BasantMukhari() -> Int
+@discardableResult public func presetPersian17NorthIndian21BasantMukhari() -> Int 
 ```
 
 ### `presetPersian17NorthIndian22Champakali()`
@@ -376,7 +384,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian22Champakali() -> Int
+@discardableResult public func presetPersian17NorthIndian22Champakali() -> Int 
 ```
 
 ### `presetPersian17NorthIndian23Patdeep()`
@@ -384,7 +392,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian23Patdeep() -> Int
+@discardableResult public func presetPersian17NorthIndian23Patdeep() -> Int 
 ```
 
 ### `presetPersian17NorthIndian24MohanKauns()`
@@ -392,7 +400,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian24MohanKauns() -> Int
+@discardableResult public func presetPersian17NorthIndian24MohanKauns() -> Int 
 ```
 
 ### `presetPersian17NorthIndian25Parameswari()`
@@ -400,7 +408,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetPersian17NorthIndian25Parameswari() -> Int
+@discardableResult public func presetPersian17NorthIndian25Parameswari() -> Int 
 ```
 
 ### `presetRecurrenceRelation01()`
@@ -408,7 +416,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-@discardableResult public func presetRecurrenceRelation01() -> Int
+@discardableResult public func presetRecurrenceRelation01() -> Int 
 ```
 
 ### `scalaFile(_:)`
@@ -416,7 +424,7 @@ From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 Use a Scala file to write the tuning table. Returns notes per octave or nil when file couldn't be read.
 
 ``` swift
-public func scalaFile(_ filePath: String) -> Int?
+public func scalaFile(_ filePath: String) -> Int? 
 ```
 
 ### `frequencies(fromScalaString:)`
@@ -424,7 +432,7 @@ public func scalaFile(_ filePath: String) -> Int?
 Get frequencies from a Scala string
 
 ``` swift
-public func frequencies(fromScalaString rawStr: String?) -> [Frequency]?
+public func frequencies(fromScalaString rawStr: String?) -> [Frequency]? 
 ```
 
 ### `presetHighlandBagPipes()`
@@ -432,7 +440,7 @@ public func frequencies(fromScalaString rawStr: String?) -> [Frequency]?
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-public func presetHighlandBagPipes() -> Int
+public func presetHighlandBagPipes() -> Int 
 ```
 
 ### `presetDiaphonicTetrachord()`
@@ -440,7 +448,7 @@ public func presetHighlandBagPipes() -> Int
 From Erv Wilson.  See http:​//anaphoria.com/genus.pdf
 
 ``` swift
-public func presetDiaphonicTetrachord() -> Int
+public func presetDiaphonicTetrachord() -> Int 
 ```
 
 ### `etNNPitchBend(NN:)`
@@ -450,7 +458,7 @@ of the equivalent 12ET MIDINoteNumber plus Pitch Bend
 Returns nil if the tuning table's MIDINoteNumber cannot be mapped to 12ET
 
 ``` swift
-public func etNNPitchBend(NN nn: MIDINoteNumber) -> TuningTableETNN?
+public func etNNPitchBend(NN nn: MIDINoteNumber) -> TuningTableETNN? 
 ```
 
 #### Parameters
@@ -464,7 +472,7 @@ TuningTableETNN of the equivalent 12ET MIDINoteNumber plus Pitch Bend
 Returns nil if the tuning table's MIDINoteNumber cannot be mapped to 12ET
 
 ``` swift
-public func delta12ET(NN nn: MIDINoteNumber) -> TuningTableDelta12ET?
+public func delta12ET(NN nn: MIDINoteNumber) -> TuningTableDelta12ET? 
 ```
 
 #### Parameters
@@ -476,7 +484,7 @@ public func delta12ET(NN nn: MIDINoteNumber) -> TuningTableDelta12ET?
 Create the tuning using the input masterSet
 
 ``` swift
-@discardableResult public func tuningTable(fromFrequencies inputMasterSet: [Frequency]) -> Int
+@discardableResult public func tuningTable(fromFrequencies inputMasterSet: [Frequency]) -> Int 
 ```
 
 #### Parameters
@@ -488,7 +496,7 @@ Create the tuning using the input masterSet
 Create the tuning based on deviations from 12ET by an array of cents
 
 ``` swift
-public func tuning12ETDeviation(centsArray: [Cents])
+public func tuning12ETDeviation(centsArray: [Cents]) 
 ```
 
 #### Parameters
@@ -500,5 +508,5 @@ public func tuning12ETDeviation(centsArray: [Cents])
 Renders and returns the masterSet values as an array of cents
 
 ``` swift
-public func masterSetInCents() -> [Cents]
+public func masterSetInCents() -> [Cents] 
 ```

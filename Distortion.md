@@ -3,7 +3,7 @@
 AudioKit version of Apple's Distortion Audio Unit
 
 ``` swift
-open class Distortion: Node, Toggleable
+open class Distortion: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,24 @@ open class Distortion: Node, Toggleable
 Initialize the distortion node
 
 ``` swift
-public init(_ input: Node, delay: AUValue = 0.1, decay: AUValue = 1.0, delayMix: AUValue = 50, decimation: AUValue = 50, rounding: AUValue = 0, decimationMix: AUValue = 50, linearTerm: AUValue = 50, squaredTerm: AUValue = 50, cubicTerm: AUValue = 50, polynomialMix: AUValue = 50, ringModFreq1: AUValue = 100, ringModFreq2: AUValue = 100, ringModBalance: AUValue = 50, ringModMix: AUValue = 0, softClipGain: AUValue = -6, finalMix: AUValue = 50)
+public init(
+        _ input: Node,
+        delay: AUValue = 0.1,
+        decay: AUValue = 1.0,
+        delayMix: AUValue = 50,
+        decimation: AUValue = 50,
+        rounding: AUValue = 0,
+        decimationMix: AUValue = 50,
+        linearTerm: AUValue = 50,
+        squaredTerm: AUValue = 50,
+        cubicTerm: AUValue = 50,
+        polynomialMix: AUValue = 50,
+        ringModFreq1: AUValue = 100,
+        ringModFreq2: AUValue = 100,
+        ringModBalance: AUValue = 50,
+        ringModMix: AUValue = 0,
+        softClipGain: AUValue = -6,
+        finalMix: AUValue = 50) 
 ```
 
 #### Parameters
@@ -47,7 +64,7 @@ public init(_ input: Node, delay: AUValue = 0.1, decay: AUValue = 1.0, delayMix:
 Delay (Milliseconds) ranges from 0.1 to 500 (Default:​ 0.1)
 
 ``` swift
-var delay: AUValue
+@Parameter public var delay: AUValue
 ```
 
 ### `decay`
@@ -55,7 +72,7 @@ var delay: AUValue
 Decay (Rate) ranges from 0.1 to 50 (Default:​ 1.0)
 
 ``` swift
-var decay: AUValue
+@Parameter public var decay: AUValue
 ```
 
 ### `delayMix`
@@ -63,7 +80,7 @@ var decay: AUValue
 Delay Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var delayMix: AUValue
+@Parameter public var delayMix: AUValue
 ```
 
 ### `decimation`
@@ -71,7 +88,7 @@ var delayMix: AUValue
 Decimation (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var decimation: AUValue
+@Parameter public var decimation: AUValue
 ```
 
 ### `rounding`
@@ -79,7 +96,7 @@ var decimation: AUValue
 Rounding (Percent) ranges from 0 to 100 (Default:​ 0)
 
 ``` swift
-var rounding: AUValue
+@Parameter public var rounding: AUValue
 ```
 
 ### `decimationMix`
@@ -87,7 +104,7 @@ var rounding: AUValue
 Decimation Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var decimationMix: AUValue
+@Parameter public var decimationMix: AUValue
 ```
 
 ### `linearTerm`
@@ -95,7 +112,7 @@ var decimationMix: AUValue
 Linear Term (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var linearTerm: AUValue
+@Parameter public var linearTerm: AUValue
 ```
 
 ### `squaredTerm`
@@ -103,7 +120,7 @@ var linearTerm: AUValue
 Squared Term (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var squaredTerm: AUValue
+@Parameter public var squaredTerm: AUValue
 ```
 
 ### `cubicTerm`
@@ -111,7 +128,7 @@ var squaredTerm: AUValue
 Cubic Term (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var cubicTerm: AUValue
+@Parameter public var cubicTerm: AUValue
 ```
 
 ### `polynomialMix`
@@ -119,7 +136,7 @@ var cubicTerm: AUValue
 Polynomial Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var polynomialMix: AUValue
+@Parameter public var polynomialMix: AUValue
 ```
 
 ### `ringModFreq1`
@@ -127,7 +144,7 @@ var polynomialMix: AUValue
 Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-var ringModFreq1: AUValue
+@Parameter public var ringModFreq1: AUValue
 ```
 
 ### `ringModFreq2`
@@ -135,7 +152,7 @@ var ringModFreq1: AUValue
 Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-var ringModFreq2: AUValue
+@Parameter public var ringModFreq2: AUValue
 ```
 
 ### `ringModBalance`
@@ -143,7 +160,7 @@ var ringModFreq2: AUValue
 Ring Mod Balance (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var ringModBalance: AUValue
+@Parameter public var ringModBalance: AUValue
 ```
 
 ### `ringModMix`
@@ -151,7 +168,7 @@ var ringModBalance: AUValue
 Ring Mod Mix (Percent) ranges from 0 to 100 (Default:​ 0)
 
 ``` swift
-var ringModMix: AUValue
+@Parameter public var ringModMix: AUValue
 ```
 
 ### `softClipGain`
@@ -159,7 +176,7 @@ var ringModMix: AUValue
 Soft Clip Gain (dB) ranges from -80 to 20 (Default:​ -6)
 
 ``` swift
-var softClipGain: AUValue
+@Parameter public var softClipGain: AUValue
 ```
 
 ### `finalMix`
@@ -167,7 +184,7 @@ var softClipGain: AUValue
 Final Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-var finalMix: AUValue
+@Parameter public var finalMix: AUValue
 ```
 
 ### `isStarted`
@@ -175,7 +192,7 @@ var finalMix: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -185,7 +202,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -193,5 +210,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

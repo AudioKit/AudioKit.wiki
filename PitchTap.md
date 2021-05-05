@@ -4,12 +4,12 @@ Tap to do pitch tracking on any node.
 start() will add the tap, and stop() will remove it.
 
 ``` swift
-public class PitchTap: Toggleable
+public class PitchTap: BaseTap 
 ```
 
 ## Inheritance
 
-[`Toggleable`](./Toggleable)
+[`BaseTap`](./BaseTap)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,7 @@ public typealias Handler = ([Float], [Float]) -> Void
 Initialize the pitch tap
 
 ``` swift
-public init(_ input: Node, bufferSize: UInt32 = 4_096, handler: @escaping Handler)
+public init(_ input: Node, bufferSize: UInt32 = 4_096, handler: @escaping Handler) 
 ```
 
 #### Parameters
@@ -39,44 +39,12 @@ public init(_ input: Node, bufferSize: UInt32 = 4_096, handler: @escaping Handle
 
 ## Properties
 
-### `bufferSize`
-
-Size of buffer to analyze
-
-``` swift
-var bufferSize: UInt32
-```
-
-### `isStarted`
-
-Tells whether the node is processing (ie. started, playing, or active)
-
-``` swift
-var isStarted: Bool = false
-```
-
-### `bus`
-
-The bus to install the tap onto
-
-``` swift
-var bus: Int = 0
-```
-
-### `input`
-
-Input node to analyze
-
-``` swift
-var input: Node
-```
-
 ### `amplitude`
 
 Detected amplitude (average of left and right channels)
 
 ``` swift
-var amplitude: Float
+public var amplitude: Float 
 ```
 
 ### `leftPitch`
@@ -84,7 +52,7 @@ var amplitude: Float
 Detected frequency of left channel
 
 ``` swift
-var leftPitch: Float
+public var leftPitch: Float 
 ```
 
 ### `rightPitch`
@@ -92,32 +60,28 @@ var leftPitch: Float
 Detected frequency of right channel
 
 ``` swift
-var rightPitch: Float
+public var rightPitch: Float 
 ```
 
 ## Methods
 
-### `start()`
-
-Enable the tap on input
-
-``` swift
-public func start()
-```
-
 ### `stop()`
 
-Remove the tap on the input
+Stop detecting pitch
 
 ``` swift
-public func stop()
+override public func stop() 
 ```
 
-### `dispose()`
+### `doHandleTapBlock(buffer:at:)`
 
-remove the tap and nil out the input reference
-this is important in regard to retain cycles on your input node
+Overide this method to handle Tap in derived class
 
 ``` swift
-public func dispose()
+override public func doHandleTapBlock(buffer: AVAudioPCMBuffer, at time: AVAudioTime) 
 ```
+
+#### Parameters
+
+  - buffer: Buffer to analyze
+  - time: Unused in this case

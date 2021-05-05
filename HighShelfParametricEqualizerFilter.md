@@ -3,12 +3,12 @@
 This is an implementation of Zoelzer's parametric equalizer filter.
 
 ``` swift
-public class HighShelfParametricEqualizerFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class HighShelfParametricEqualizerFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this equalizer node
 
 ``` swift
-public init(_ input: Node, centerFrequency: AUValue = 1_000, gain: AUValue = 1.0, q: AUValue = 0.707)
+public init(
+        _ input: Node,
+        centerFrequency: AUValue = 1_000,
+        gain: AUValue = 1.0,
+        q: AUValue = 0.707
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, centerFrequency: AUValue = 1_000, gain: AUValue = 1.0
 Unique four-letter identifier "peq2"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `centerFrequencyDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for centerFrequency
 
 ``` swift
-let centerFrequencyDef
+public static let centerFrequencyDef 
 ```
 
 ### `centerFrequency`
@@ -68,7 +73,7 @@ let centerFrequencyDef
 Corner frequency.
 
 ``` swift
-var centerFrequency: AUValue
+@Parameter public var centerFrequency: AUValue
 ```
 
 ### `gainDef`
@@ -76,7 +81,7 @@ var centerFrequency: AUValue
 Specification details for gain
 
 ``` swift
-let gainDef
+public static let gainDef 
 ```
 
 ### `gain`
@@ -84,7 +89,7 @@ let gainDef
 Amount at which the corner frequency value shall be changed. A value of 1 is a flat response.
 
 ``` swift
-var gain: AUValue
+@Parameter public var gain: AUValue
 ```
 
 ### `qDef`
@@ -92,7 +97,7 @@ var gain: AUValue
 Specification details for q
 
 ``` swift
-let qDef
+public static let qDef 
 ```
 
 ### `q`
@@ -100,5 +105,5 @@ let qDef
 Q of the filter. sqrt(0.5) is no resonance.
 
 ``` swift
-var q: AUValue
+@Parameter public var q: AUValue
 ```

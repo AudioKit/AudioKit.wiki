@@ -3,7 +3,7 @@
 Local maximum containing the time, frame position and  amplitude
 
 ``` swift
-public struct Peak
+public struct Peak 
 ```
 
 ## Initializers
@@ -13,7 +13,7 @@ public struct Peak
 Initialize the peak, to be able to use outside of AudioKit
 
 ``` swift
-public init()
+public init() 
 ```
 
 ## Properties
@@ -23,7 +23,7 @@ public init()
 Time of the peak
 
 ``` swift
-var time: Double = 0
+public var time: Double = 0
 ```
 
 ### `framePosition`
@@ -31,7 +31,7 @@ var time: Double = 0
 Frame position of the peak
 
 ``` swift
-var framePosition: Int = 0
+public var framePosition: Int = 0
 ```
 
 ### `amplitude`
@@ -39,5 +39,5 @@ var framePosition: Int = 0
 Peak amplitude
 
 ``` swift
-var amplitude: Float = 1
+public var amplitude: Float = 1
 ```

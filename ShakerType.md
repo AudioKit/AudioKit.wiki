@@ -7,7 +7,7 @@
 Type of shaker to use
 
 ``` swift
-public enum ShakerType
+public enum ShakerType: MIDIByte 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public enum ShakerType
 Maraca
 
 ``` swift
-case maraca
+case maraca = 0
 ```
 
 </dd>
@@ -43,7 +43,7 @@ case maraca
 Cabasa
 
 ``` swift
-case cabasa
+case cabasa = 1
 ```
 
 </dd>
@@ -58,7 +58,7 @@ case cabasa
 Sekere
 
 ``` swift
-case sekere
+case sekere = 2
 ```
 
 </dd>
@@ -73,7 +73,7 @@ case sekere
 Tambourine
 
 ``` swift
-case tambourine
+case tambourine = 3
 ```
 
 </dd>
@@ -88,7 +88,7 @@ case tambourine
 Sleigh Bells
 
 ``` swift
-case sleighBells
+case sleighBells = 4
 ```
 
 </dd>
@@ -103,7 +103,7 @@ case sleighBells
 Bamboo Chimes
 
 ``` swift
-case bambooChimes
+case bambooChimes = 5
 ```
 
 </dd>
@@ -118,7 +118,7 @@ case bambooChimes
 Using sand paper
 
 ``` swift
-case sandPaper
+case sandPaper = 6
 ```
 
 </dd>
@@ -133,7 +133,7 @@ case sandPaper
 Soda Can
 
 ``` swift
-case sodaCan
+case sodaCan = 7
 ```
 
 </dd>
@@ -148,7 +148,7 @@ case sodaCan
 Sticks falling
 
 ``` swift
-case sticks
+case sticks = 8
 ```
 
 </dd>
@@ -163,7 +163,7 @@ case sticks
 Crunching sound
 
 ``` swift
-case crunch
+case crunch = 9
 ```
 
 </dd>
@@ -178,7 +178,7 @@ case crunch
 Big rocks hitting each other
 
 ``` swift
-case bigRocks
+case bigRocks = 10
 ```
 
 </dd>
@@ -193,7 +193,7 @@ case bigRocks
 Little rocks hitting each other
 
 ``` swift
-case littleRocks
+case littleRocks = 11
 ```
 
 </dd>
@@ -208,7 +208,7 @@ case littleRocks
 NeXT Mug
 
 ``` swift
-case nextMug
+case nextMug = 12
 ```
 
 </dd>
@@ -223,7 +223,7 @@ case nextMug
 A penny rattling around a mug
 
 ``` swift
-case pennyInMug
+case pennyInMug = 13
 ```
 
 </dd>
@@ -238,7 +238,7 @@ case pennyInMug
 A nickle rattling around a mug
 
 ``` swift
-case nickleInMug
+case nickleInMug = 14
 ```
 
 </dd>
@@ -253,7 +253,7 @@ case nickleInMug
 A dime rattling around a mug
 
 ``` swift
-case dimeInMug
+case dimeInMug = 15
 ```
 
 </dd>
@@ -268,7 +268,7 @@ case dimeInMug
 A quarter rattling around a mug
 
 ``` swift
-case quarterInMug
+case quarterInMug = 16
 ```
 
 </dd>
@@ -283,7 +283,7 @@ case quarterInMug
 A Franc rattling around a mug
 
 ``` swift
-case francInMug
+case francInMug = 17
 ```
 
 </dd>
@@ -298,7 +298,7 @@ case francInMug
 A Peso rattling around a mug
 
 ``` swift
-case pesoInMug
+case pesoInMug = 18
 ```
 
 </dd>
@@ -313,7 +313,7 @@ case pesoInMug
 Guiro
 
 ``` swift
-case guiro
+case guiro = 19
 ```
 
 </dd>
@@ -328,7 +328,7 @@ case guiro
 Wrench
 
 ``` swift
-case wrench
+case wrench = 20
 ```
 
 </dd>
@@ -343,7 +343,7 @@ case wrench
 Water Droplets
 
 ``` swift
-case waterDrops
+case waterDrops = 21
 ```
 
 </dd>
@@ -358,7 +358,7 @@ case waterDrops
 Tuned Bamboo Chimes
 
 ``` swift
-case tunedBambooChimes
+case tunedBambooChimes = 22
 ```
 
 </dd>

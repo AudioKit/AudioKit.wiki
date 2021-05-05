@@ -3,12 +3,12 @@
 Analogue model of the Korg 35 Lowpass Filter
 
 ``` swift
-public class KorgLowPassFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class KorgLowPassFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, cutoffFrequency: AUValue = 1_000.0, resonance: AUValue = 1.0, saturation: AUValue = 0.0)
+public init(
+        _ input: Node,
+        cutoffFrequency: AUValue = 1_000.0,
+        resonance: AUValue = 1.0,
+        saturation: AUValue = 0.0
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, cutoffFrequency: AUValue = 1_000.0, resonance: AUValu
 Unique four-letter identifier "klpf"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `cutoffFrequencyDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for cutoffFrequency
 
 ``` swift
-let cutoffFrequencyDef
+public static let cutoffFrequencyDef 
 ```
 
 ### `cutoffFrequency`
@@ -68,7 +73,7 @@ let cutoffFrequencyDef
 Filter cutoff
 
 ``` swift
-var cutoffFrequency: AUValue
+@Parameter public var cutoffFrequency: AUValue
 ```
 
 ### `resonanceDef`
@@ -76,7 +81,7 @@ var cutoffFrequency: AUValue
 Specification details for resonance
 
 ``` swift
-let resonanceDef
+public static let resonanceDef 
 ```
 
 ### `resonance`
@@ -84,7 +89,7 @@ let resonanceDef
 Filter resonance (should be between 0-2)
 
 ``` swift
-var resonance: AUValue
+@Parameter public var resonance: AUValue
 ```
 
 ### `saturationDef`
@@ -92,7 +97,7 @@ var resonance: AUValue
 Specification details for saturation
 
 ``` swift
-let saturationDef
+public static let saturationDef 
 ```
 
 ### `saturation`
@@ -100,5 +105,5 @@ let saturationDef
 Filter saturation.
 
 ``` swift
-var saturation: AUValue
+@Parameter public var saturation: AUValue
 ```

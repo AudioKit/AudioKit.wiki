@@ -3,12 +3,12 @@
 An automatic wah effect, ported from Guitarix via Faust.
 
 ``` swift
-public class AutoWah: Node, AudioUnitContainer, Tappable, Toggleable
+public class AutoWah: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this autoWah node
 
 ``` swift
-public init(_ input: Node, wah: AUValue = 0.0, mix: AUValue = 1.0, amplitude: AUValue = 0.1)
+public init(
+        _ input: Node,
+        wah: AUValue = 0.0,
+        mix: AUValue = 1.0,
+        amplitude: AUValue = 0.1
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, wah: AUValue = 0.0, mix: AUValue = 1.0, amplitude: AU
 Unique four-letter identifier "awah"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `wahDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for wah
 
 ``` swift
-let wahDef
+public static let wahDef 
 ```
 
 ### `wah`
@@ -68,7 +73,7 @@ let wahDef
 Wah Amount
 
 ``` swift
-var wah: AUValue
+@Parameter public var wah: AUValue
 ```
 
 ### `mixDef`
@@ -76,7 +81,7 @@ var wah: AUValue
 Specification details for mix
 
 ``` swift
-let mixDef
+public static let mixDef 
 ```
 
 ### `mix`
@@ -84,7 +89,7 @@ let mixDef
 Dry/Wet Mix
 
 ``` swift
-var mix: AUValue
+@Parameter public var mix: AUValue
 ```
 
 ### `amplitudeDef`
@@ -92,7 +97,7 @@ var mix: AUValue
 Specification details for amplitude
 
 ``` swift
-let amplitudeDef
+public static let amplitudeDef 
 ```
 
 ### `amplitude`
@@ -100,5 +105,5 @@ let amplitudeDef
 Overall level
 
 ``` swift
-var amplitude: AUValue
+@Parameter public var amplitude: AUValue
 ```

@@ -7,15 +7,36 @@
 MIDI Listener protocol
 
 ``` swift
-public protocol MIDIListener
+public protocol MIDIListener 
 ```
+
+</dd>
+</dl>
+
+## Default Implementations
+
+### `isEqualTo(_:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Equality test
+
+``` swift
+func isEqualTo(_ listener: MIDIListener) -> Bool 
+```
+
+#### Parameters
+
+  - listener: Another listener
 
 </dd>
 </dl>
 
 ## Requirements
 
-### receivedMIDINoteOn(noteNumber:​velocity:​channel:​portID:​offset:​)
+### receivedMIDINoteOn(noteNumber:​velocity:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -24,7 +45,11 @@ public protocol MIDIListener
 Receive the MIDI note on event
 
 ``` swift
-func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDINoteOn(noteNumber: MIDINoteNumber,
+                            velocity: MIDIVelocity,
+                            channel: MIDIChannel,
+                            portID: MIDIUniqueID?,
+                            timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -33,12 +58,12 @@ func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, chan
   - velocity: MIDI Velocity (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDINoteOff(noteNumber:​velocity:​channel:​portID:​offset:​)
+### receivedMIDINoteOff(noteNumber:​velocity:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -47,7 +72,11 @@ func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, chan
 Receive the MIDI note off event
 
 ``` swift
-func receivedMIDINoteOff(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDINoteOff(noteNumber: MIDINoteNumber,
+                             velocity: MIDIVelocity,
+                             channel: MIDIChannel,
+                             portID: MIDIUniqueID?,
+                             timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -56,12 +85,12 @@ func receivedMIDINoteOff(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, cha
   - velocity: MIDI Velocity (0-127) usually speed of release, often 0.
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDIController(\_:​value:​channel:​portID:​offset:​)
+### receivedMIDIController(\_:​value:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -70,7 +99,11 @@ func receivedMIDINoteOff(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, cha
 Receive a generic controller value
 
 ``` swift
-func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDIController(_ controller: MIDIByte,
+                                value: MIDIByte,
+                                channel: MIDIChannel,
+                                portID: MIDIUniqueID?,
+                                timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -79,12 +112,12 @@ func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, channel: MI
   - value: Value of this controller
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDIAftertouch(noteNumber:​pressure:​channel:​portID:​offset:​)
+### receivedMIDIAftertouch(noteNumber:​pressure:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -93,7 +126,11 @@ func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, channel: MI
 Receive single note based aftertouch event
 
 ``` swift
-func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDIAftertouch(noteNumber: MIDINoteNumber,
+                                pressure: MIDIByte,
+                                channel: MIDIChannel,
+                                portID: MIDIUniqueID?,
+                                timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -102,12 +139,12 @@ func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByte, chan
   - pressure: Pressure applied to the note (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDIAftertouch(\_:​channel:​portID:​offset:​)
+### receivedMIDIAftertouch(\_:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -116,7 +153,10 @@ func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByte, chan
 Receive global aftertouch
 
 ``` swift
-func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDIAftertouch(_ pressure: MIDIByte,
+                                channel: MIDIChannel,
+                                portID: MIDIUniqueID?,
+                                timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -124,12 +164,12 @@ func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, portID: 
   - pressure: Pressure applied (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDIPitchWheel(\_:​channel:​portID:​offset:​)
+### receivedMIDIPitchWheel(\_:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -138,7 +178,10 @@ func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, portID: 
 Receive pitch wheel value
 
 ``` swift
-func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord,
+                                channel: MIDIChannel,
+                                portID: MIDIUniqueID?,
+                                timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -146,12 +189,12 @@ func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDIChannel, p
   - pitchWheelValue: MIDI Pitch Wheel Value (0-16383)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDIProgramChange(\_:​channel:​portID:​offset:​)
+### receivedMIDIProgramChange(\_:​channel:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -160,7 +203,10 @@ func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDIChannel, p
 Receive program change
 
 ``` swift
-func receivedMIDIProgramChange(_ program: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDIProgramChange(_ program: MIDIByte,
+                                   channel: MIDIChannel,
+                                   portID: MIDIUniqueID?,
+                                   timeStamp: MIDITimeStamp?)
 ```
 
 #### Parameters
@@ -168,12 +214,12 @@ func receivedMIDIProgramChange(_ program: MIDIByte, channel: MIDIChannel, portID
   - program: MIDI Program Value (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### receivedMIDISystemCommand(\_:​portID:​offset:​)
+### receivedMIDISystemCommand(\_:​portID:​timeStamp:​)
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -182,14 +228,16 @@ func receivedMIDIProgramChange(_ program: MIDIByte, channel: MIDIChannel, portID
 Receive a MIDI system command (such as clock, SysEx, etc)
 
 ``` swift
-func receivedMIDISystemCommand(_ data: [MIDIByte], portID: MIDIUniqueID?, offset: MIDITimeStamp)
+func receivedMIDISystemCommand(_ data: [MIDIByte],
+                                   portID: MIDIUniqueID?,
+                                   timeStamp: MIDITimeStamp?)
 ```
 
   - data:       Array of integers
 
   - portID:     MIDI Unique Port ID
 
-  - offset:     the offset in samples that this event occurs in the buffer
+  - offset:     MIDI Event TimeStamp
 
 </dd>
 </dl>

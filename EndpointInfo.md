@@ -7,7 +7,7 @@
 Information about a MIDI Endpoint
 
 ``` swift
-public struct EndpointInfo: Hashable, Codable
+public struct EndpointInfo: Hashable, Codable 
 ```
 
 </dd>
@@ -28,7 +28,15 @@ public struct EndpointInfo: Hashable, Codable
 Initialize this endpoint
 
 ``` swift
-public init(name: String, displayName: String, model: String, manufacturer: String, image: String, driverOwner: String, midiUniqueID: MIDIUniqueID, midiEndpointRef: MIDIEndpointRef, midiPortRef: MIDIPortRef? = nil)
+public init(name: String,
+                displayName: String,
+                model: String,
+                manufacturer: String,
+                image: String,
+                driverOwner: String,
+                midiUniqueID: MIDIUniqueID,
+                midiEndpointRef: MIDIEndpointRef,
+                midiPortRef: MIDIPortRef? = nil ) 
 ```
 
 #### Parameters
@@ -57,7 +65,7 @@ public init(name: String, displayName: String, model: String, manufacturer: Stri
 Unique name
 
 ``` swift
-var name = ""
+public var name = ""
 ```
 
 </dd>
@@ -72,7 +80,7 @@ var name = ""
 Dispaly name
 
 ``` swift
-var displayName = ""
+public var displayName = ""
 ```
 
 </dd>
@@ -87,7 +95,7 @@ var displayName = ""
 Model information
 
 ``` swift
-var model = ""
+public var model = ""
 ```
 
 </dd>
@@ -102,7 +110,7 @@ var model = ""
 Manufacturer
 
 ``` swift
-var manufacturer = ""
+public var manufacturer = ""
 ```
 
 </dd>
@@ -117,7 +125,7 @@ var manufacturer = ""
 Image?
 
 ``` swift
-var image = ""
+public var image = ""
 ```
 
 </dd>
@@ -132,7 +140,7 @@ var image = ""
 Driver Owner
 
 ``` swift
-var driverOwner = ""
+public var driverOwner = ""
 ```
 
 </dd>
@@ -147,7 +155,7 @@ var driverOwner = ""
 MIDIUniqueID
 
 ``` swift
-var midiUniqueID: MIDIUniqueID
+public var midiUniqueID: MIDIUniqueID
 ```
 
 </dd>
@@ -162,7 +170,7 @@ var midiUniqueID: MIDIUniqueID
 MIDIEndpointRef
 
 ``` swift
-var midiEndpointRef: MIDIEndpointRef
+public var midiEndpointRef: MIDIEndpointRef
 ```
 
 </dd>
@@ -177,28 +185,13 @@ var midiEndpointRef: MIDIEndpointRef
 MIDIPortRef (this will be set|unset when input|output open|close)
 
 ``` swift
-var midiPortRef: MIDIPortRef?
+public var midiPortRef: MIDIPortRef?
 ```
 
 </dd>
 </dl>
 
 ## Methods
-
-### `==(lhs:rhs:)`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
-Equatable
-
-``` swift
-public static func ==(lhs: EndpointInfo, rhs: EndpointInfo) -> Bool
-```
-
-</dd>
-</dl>
 
 ### `hash(into:)`
 
@@ -209,12 +202,29 @@ public static func ==(lhs: EndpointInfo, rhs: EndpointInfo) -> Bool
 Conform to hashable
 
 ``` swift
-public func hash(into hasher: inout Hasher)
+public func hash(into hasher: inout Hasher) 
 ```
 
 #### Parameters
 
   - hasher: Hasher to use
+
+</dd>
+</dl>
+
+## Operators
+
+### `==`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Equatable
+
+``` swift
+public static func == (lhs: EndpointInfo, rhs: EndpointInfo) -> Bool 
+```
 
 </dd>
 </dl>

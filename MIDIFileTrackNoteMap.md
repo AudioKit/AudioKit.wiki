@@ -7,7 +7,7 @@
 Get the MIDI events which occur inside a MIDI track in a MIDI file
 
 ``` swift
-public class MIDIFileTrackNoteMap
+public class MIDIFileTrackNoteMap 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ public class MIDIFileTrackNoteMap
 Initialize track map
 
 ``` swift
-public init(midiFile: MIDIFile, trackNumber: Int)
+public init(midiFile: MIDIFile, trackNumber: Int) 
 ```
 
 #### Parameters
@@ -46,7 +46,7 @@ public init(midiFile: MIDIFile, trackNumber: Int)
 MIDI File Track
 
 ``` swift
-let midiTrack: MIDIFileTrack!
+public let midiTrack: MIDIFileTrack!
 ```
 
 </dd>
@@ -61,7 +61,7 @@ let midiTrack: MIDIFileTrack!
 MIDI File
 
 ``` swift
-let midiFile: MIDIFile!
+public let midiFile: MIDIFile!
 ```
 
 </dd>
@@ -76,7 +76,7 @@ let midiFile: MIDIFile!
 Track number
 
 ``` swift
-let trackNumber: Int!
+public let trackNumber: Int!
 ```
 
 </dd>
@@ -91,7 +91,7 @@ let trackNumber: Int!
 Low Note
 
 ``` swift
-var loNote: Int
+public var loNote: Int 
 ```
 
 </dd>
@@ -106,7 +106,7 @@ var loNote: Int
 High note
 
 ``` swift
-var hiNote: Int
+public var hiNote: Int 
 ```
 
 </dd>
@@ -121,7 +121,7 @@ var hiNote: Int
 Note Range
 
 ``` swift
-var noteRange: Int
+public var noteRange: Int 
 ```
 
 </dd>
@@ -136,7 +136,7 @@ var noteRange: Int
 End of track
 
 ``` swift
-var endOfTrack: Double
+public var endOfTrack: Double 
 ```
 
 </dd>
@@ -151,7 +151,7 @@ var endOfTrack: Double
 A list of all the note events in the MIDI file for tracking purposes
 
 ``` swift
-var noteList: [MIDINoteDuration]
+public var noteList: [MIDINoteDuration] 
 ```
 
 </dd>

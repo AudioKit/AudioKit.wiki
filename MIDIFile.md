@@ -7,7 +7,7 @@
 MIDI File
 
 ``` swift
-public struct MIDIFile
+public struct MIDIFile 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ public struct MIDIFile
 Initialize with a URL
 
 ``` swift
-public init(url: URL)
+public init(url: URL) 
 ```
 
 #### Parameters
@@ -43,7 +43,7 @@ public init(url: URL)
 Initialize with a path
 
 ``` swift
-public init(path: String)
+public init(path: String) 
 ```
 
 #### Parameters
@@ -64,7 +64,7 @@ public init(path: String)
 File name
 
 ``` swift
-var filename: String
+public var filename: String
 ```
 
 </dd>
@@ -79,7 +79,7 @@ var filename: String
 Array of track chunks
 
 ``` swift
-var trackChunks: [MIDIFileTrackChunk]
+public var trackChunks: [MIDIFileTrackChunk] 
 ```
 
 </dd>
@@ -94,7 +94,7 @@ var trackChunks: [MIDIFileTrackChunk]
 Optional tempo track
 
 ``` swift
-var tempoTrack: MIDIFileTempoTrack?
+public var tempoTrack: MIDIFileTempoTrack? 
 ```
 
 </dd>
@@ -109,7 +109,7 @@ var tempoTrack: MIDIFileTempoTrack?
 Array of MIDI File tracks
 
 ``` swift
-var tracks: [MIDIFileTrack]
+public var tracks: [MIDIFileTrack] 
 ```
 
 </dd>
@@ -124,7 +124,7 @@ var tracks: [MIDIFileTrack]
 Format integer
 
 ``` swift
-var format: Int
+public var format: Int 
 ```
 
 </dd>
@@ -139,7 +139,7 @@ var format: Int
 Track count
 
 ``` swift
-var numberOfTracks: Int
+public var numberOfTracks: Int 
 ```
 
 </dd>
@@ -154,7 +154,7 @@ var numberOfTracks: Int
 MIDI Time format
 
 ``` swift
-var timeFormat: MIDITimeFormat?
+public var timeFormat: MIDITimeFormat? 
 ```
 
 </dd>
@@ -169,7 +169,7 @@ var timeFormat: MIDITimeFormat?
 Number of ticks per beat
 
 ``` swift
-var ticksPerBeat: Int?
+public var ticksPerBeat: Int? 
 ```
 
 </dd>
@@ -184,7 +184,7 @@ var ticksPerBeat: Int?
 Number of frames per second
 
 ``` swift
-var framesPerSecond: Int?
+public var framesPerSecond: Int? 
 ```
 
 </dd>
@@ -199,7 +199,7 @@ var framesPerSecond: Int?
 Number of ticks per frame
 
 ``` swift
-var ticksPerFrame: Int?
+public var ticksPerFrame: Int? 
 ```
 
 </dd>
@@ -214,7 +214,7 @@ var ticksPerFrame: Int?
 Time division to use
 
 ``` swift
-var timeDivision: UInt16
+public var timeDivision: UInt16 
 ```
 
 </dd>

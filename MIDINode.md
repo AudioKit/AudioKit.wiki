@@ -8,7 +8,7 @@ A version of Instrument specifically targeted to instruments that
 should be triggerable via MIDI or sequenced with the sequencer.
 
 ``` swift
-open class MIDINode: Node, MIDIListener
+open class MIDINode: Node, MIDIListener, NamedNode 
 ```
 
 </dd>
@@ -16,7 +16,7 @@ open class MIDINode: Node, MIDIListener
 
 ## Inheritance
 
-[`Node`](./Node), [`MIDIListener`](./MIDIListener)
+[`Node`](./Node), [`MIDIListener`](./MIDIListener), [`NamedNode`](./NamedNode)
 
 ## Initializers
 
@@ -29,7 +29,7 @@ open class MIDINode: Node, MIDIListener
 Initialize the MIDI node
 
 ``` swift
-public init(node: PolyphonicNode, midiOutputName: String? = nil)
+public init(node: PolyphonicNode, midiOutputName: String? = nil) 
 ```
 
 #### Parameters
@@ -51,7 +51,7 @@ public init(node: PolyphonicNode, midiOutputName: String? = nil)
 MIDI Input
 
 ``` swift
-var midiIn
+open var midiIn 
 ```
 
 </dd>
@@ -66,7 +66,7 @@ var midiIn
 Name of the instrument
 
 ``` swift
-var name = "MIDINode"
+open var name = "(unset)"
 ```
 
 </dd>
@@ -83,7 +83,8 @@ var name = "MIDINode"
 Enable MIDI input from a given MIDI client
 
 ``` swift
-public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client, name: String = "Unnamed")
+public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client,
+                           name: String? = nil) 
 ```
 
 #### Parameters
@@ -94,7 +95,7 @@ public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client,
 </dd>
 </dl>
 
-### `receivedMIDINoteOn(noteNumber:velocity:channel:portID:offset:)`
+### `receivedMIDINoteOn(noteNumber:velocity:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -103,7 +104,11 @@ public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client,
 Receive the MIDI note on event
 
 ``` swift
-public func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDINoteOn(noteNumber: MIDINoteNumber,
+                                   velocity: MIDIVelocity,
+                                   channel: MIDIChannel,
+                                   portID: MIDIUniqueID? = nil,
+                                   timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -112,12 +117,12 @@ public func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocit
   - velocity: MIDI Velocity (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDINoteOff(noteNumber:velocity:channel:portID:offset:)`
+### `receivedMIDINoteOff(noteNumber:velocity:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -126,7 +131,11 @@ public func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocit
 Receive the MIDI note off event
 
 ``` swift
-public func receivedMIDINoteOff(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDINoteOff(noteNumber: MIDINoteNumber,
+                                    velocity: MIDIVelocity,
+                                    channel: MIDIChannel,
+                                    portID: MIDIUniqueID? = nil,
+                                    timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -135,12 +144,12 @@ public func receivedMIDINoteOff(noteNumber: MIDINoteNumber, velocity: MIDIVeloci
   - velocity: MIDI Velocity (0-127) usually speed of release, often 0.
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIController(_:value:channel:portID:offset:)`
+### `receivedMIDIController(_:value:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -149,7 +158,11 @@ public func receivedMIDINoteOff(noteNumber: MIDINoteNumber, velocity: MIDIVeloci
 Receive a generic controller value
 
 ``` swift
-public func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDIController(_ controller: MIDIByte,
+                                       value: MIDIByte,
+                                       channel: MIDIChannel,
+                                       portID: MIDIUniqueID? = nil,
+                                       timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -158,12 +171,12 @@ public func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, chan
   - value: Value of this controller
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIAftertouch(noteNumber:pressure:channel:portID:offset:)`
+### `receivedMIDIAftertouch(noteNumber:pressure:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -172,7 +185,11 @@ public func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, chan
 Receive single note based aftertouch event
 
 ``` swift
-public func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDIAftertouch(noteNumber: MIDINoteNumber,
+                                       pressure: MIDIByte,
+                                       channel: MIDIChannel,
+                                       portID: MIDIUniqueID? = nil,
+                                       timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -181,12 +198,12 @@ public func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByt
   - pressure: Pressure applied to the note (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIAftertouch(_:channel:portID:offset:)`
+### `receivedMIDIAftertouch(_:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -195,7 +212,10 @@ public func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByt
 Receive global aftertouch
 
 ``` swift
-public func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDIAftertouch(_ pressure: MIDIByte,
+                                       channel: MIDIChannel,
+                                       portID: MIDIUniqueID? = nil,
+                                       timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -203,12 +223,12 @@ public func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, p
   - pressure: Pressure applied (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIPitchWheel(_:channel:portID:offset:)`
+### `receivedMIDIPitchWheel(_:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -217,7 +237,10 @@ public func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, p
 Receive pitch wheel value
 
 ``` swift
-public func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord,
+                                       channel: MIDIChannel,
+                                       portID: MIDIUniqueID? = nil,
+                                       timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -225,12 +248,12 @@ public func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDICha
   - pitchWheelValue: MIDI Pitch Wheel Value (0-16383)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIProgramChange(_:channel:portID:offset:)`
+### `receivedMIDIProgramChange(_:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -239,7 +262,10 @@ public func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDICha
 Receive program change
 
 ``` swift
-public func receivedMIDIProgramChange(_ program: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDIProgramChange(_ program: MIDIByte,
+                                          channel: MIDIChannel,
+                                          portID: MIDIUniqueID? = nil,
+                                          timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -247,12 +273,12 @@ public func receivedMIDIProgramChange(_ program: MIDIByte, channel: MIDIChannel,
   - program: MIDI Program Value (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDISystemCommand(_:portID:offset:)`
+### `receivedMIDISystemCommand(_:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -261,14 +287,16 @@ public func receivedMIDIProgramChange(_ program: MIDIByte, channel: MIDIChannel,
 Receive a MIDI system command (such as clock, SysEx, etc)
 
 ``` swift
-public func receivedMIDISystemCommand(_ data: [MIDIByte], portID: MIDIUniqueID?, offset: MIDITimeStamp)
+public func receivedMIDISystemCommand(_ data: [MIDIByte],
+                                          portID: MIDIUniqueID? = nil,
+                                          timeStamp: MIDITimeStamp? = nil) 
 ```
 
   - data:       Array of integers
 
   - portID:     MIDI Unique Port ID
 
-  - offset:     the offset in samples that this event occurs in the buffer
+  - offset:     MIDI Event TimeStamp
 
 </dd>
 </dl>
@@ -282,7 +310,7 @@ public func receivedMIDISystemCommand(_ data: [MIDIByte], portID: MIDIUniqueID?,
 MIDI Setup has changed
 
 ``` swift
-public func receivedMIDISetupChange()
+public func receivedMIDISetupChange() 
 ```
 
 </dd>
@@ -297,7 +325,7 @@ public func receivedMIDISetupChange()
 MIDI Object Property has changed
 
 ``` swift
-public func receivedMIDIPropertyChange(propertyChangeInfo: MIDIObjectPropertyChangeNotification)
+public func receivedMIDIPropertyChange(propertyChangeInfo: MIDIObjectPropertyChangeNotification) 
 ```
 
 </dd>
@@ -312,7 +340,7 @@ public func receivedMIDIPropertyChange(propertyChangeInfo: MIDIObjectPropertyCha
 Generic MIDI Notification
 
 ``` swift
-public func receivedMIDINotification(notification: MIDINotification)
+public func receivedMIDINotification(notification: MIDINotification) 
 ```
 
 </dd>
@@ -327,7 +355,7 @@ public func receivedMIDINotification(notification: MIDINotification)
 OMNI State Change - override in subclass
 
 ``` swift
-public func omniStateChange()
+public func omniStateChange() 
 ```
 
 </dd>

@@ -4,12 +4,12 @@ A modal resonance filter used for modal synthesis. Plucked and bell sounds can b
 using  passing an impulse through a combination of modal filters.
 
 ``` swift
-public class ModalResonanceFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class ModalResonanceFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, frequency: AUValue = 500.0, qualityFactor: AUValue = 50.0)
+public init(
+        _ input: Node,
+        frequency: AUValue = 500.0,
+        qualityFactor: AUValue = 50.0
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +48,7 @@ public init(_ input: Node, frequency: AUValue = 500.0, qualityFactor: AUValue = 
 Unique four-letter identifier "modf"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +56,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -60,7 +64,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -68,7 +72,7 @@ let frequencyDef
 Resonant frequency of the filter.
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `qualityFactorDef`
@@ -76,7 +80,7 @@ var frequency: AUValue
 Specification details for qualityFactor
 
 ``` swift
-let qualityFactorDef
+public static let qualityFactorDef 
 ```
 
 ### `qualityFactor`
@@ -84,5 +88,5 @@ let qualityFactorDef
 Quality factor of the filter. Roughly equal to Q/frequency.
 
 ``` swift
-var qualityFactor: AUValue
+@Parameter public var qualityFactor: AUValue
 ```

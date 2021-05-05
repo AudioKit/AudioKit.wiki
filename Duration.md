@@ -3,7 +3,7 @@
 Container for the notion of time in sequencing
 
 ``` swift
-public struct Duration: CustomStringConvertible, Comparable
+public struct Duration: CustomStringConvertible, Comparable 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct Duration: CustomStringConvertible, Comparable
 Initialize with samples
 
 ``` swift
-public init(samples: Int, sampleRate: Double = Settings.sampleRate, tempo: BPM = 60)
+public init(samples: Int, sampleRate: Double = Settings.sampleRate, tempo: BPM = 60) 
 ```
 
 #### Parameters
@@ -30,7 +30,7 @@ public init(samples: Int, sampleRate: Double = Settings.sampleRate, tempo: BPM =
 Initialize from a beat perspective
 
 ``` swift
-public init(beats: Double, tempo: BPM = 60)
+public init(beats: Double, tempo: BPM = 60) 
 ```
 
 #### Parameters
@@ -43,7 +43,7 @@ public init(beats: Double, tempo: BPM = 60)
 Initialize from a normal time perspective
 
 ``` swift
-public init(seconds: Double, sampleRate: Double = Settings.sampleRate, tempo: BPM = 60)
+public init(seconds: Double, sampleRate: Double = Settings.sampleRate, tempo: BPM = 60) 
 ```
 
 #### Parameters
@@ -58,7 +58,7 @@ public init(seconds: Double, sampleRate: Double = Settings.sampleRate, tempo: BP
 Duration in beats
 
 ``` swift
-var beats: Double
+public var beats: Double
 ```
 
 ### `sampleRate`
@@ -66,7 +66,7 @@ var beats: Double
 Samples per second
 
 ``` swift
-var sampleRate: Double = Settings.sampleRate
+public var sampleRate: Double = Settings.sampleRate
 ```
 
 ### `tempo`
@@ -74,7 +74,7 @@ var sampleRate: Double = Settings.sampleRate
 Tempo in BPM (beats per minute)
 
 ``` swift
-var tempo: BPM = 60.0
+public var tempo: BPM = 60.0
 ```
 
 ### `samples`
@@ -82,7 +82,7 @@ var tempo: BPM = 60.0
 While samples is the most accurate, they blow up too fast, so using beat as standard
 
 ``` swift
-var samples: Int
+public var samples: Int 
 ```
 
 ### `seconds`
@@ -90,7 +90,7 @@ var samples: Int
 Regular time measurement
 
 ``` swift
-var seconds: Double
+public var seconds: Double 
 ```
 
 ### `minutes`
@@ -98,7 +98,7 @@ var seconds: Double
 Useful for math using tempo in BPM (beats per minute)
 
 ``` swift
-var minutes: Double
+public var minutes: Double 
 ```
 
 ### `musicTimeStamp`
@@ -106,7 +106,7 @@ var minutes: Double
 Music time stamp for the duration in beats
 
 ``` swift
-var musicTimeStamp: MusicTimeStamp
+public var musicTimeStamp: MusicTimeStamp 
 ```
 
 ### `description`
@@ -114,17 +114,17 @@ var musicTimeStamp: MusicTimeStamp
 Pretty printout
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
-## Methods
+## Operators
 
-### `+=(lhs:rhs:)`
+### `+=`
 
 Add to a duration
 
 ``` swift
-public static func +=(lhs: inout Duration, rhs: Duration)
+public static func += (lhs: inout Duration, rhs: Duration) 
 ```
 
 #### Parameters
@@ -132,12 +132,12 @@ public static func +=(lhs: inout Duration, rhs: Duration)
   - lhs: Starting duration
   - rhs: Amount to add
 
-### `-=(lhs:rhs:)`
+### `-=`
 
 Subtract from a duration
 
 ``` swift
-public static func -=(lhs: inout Duration, rhs: Duration)
+public static func -= (lhs: inout Duration, rhs: Duration) 
 ```
 
 #### Parameters
@@ -145,12 +145,12 @@ public static func -=(lhs: inout Duration, rhs: Duration)
   - lhs: Starting duration
   - rhs: Amount to subtract
 
-### `==(lhs:rhs:)`
+### `==`
 
 Duration equality
 
 ``` swift
-public static func ==(lhs: Duration, rhs: Duration) -> Bool
+public static func == (lhs: Duration, rhs: Duration) -> Bool 
 ```
 
 #### Parameters
@@ -158,12 +158,12 @@ public static func ==(lhs: Duration, rhs: Duration) -> Bool
   - lhs: One duration
   - rhs: Another duration
 
-### `<(lhs:rhs:)`
+### `<`
 
 Duration less than
 
 ``` swift
-public static func <(lhs: Duration, rhs: Duration) -> Bool
+public static func < (lhs: Duration, rhs: Duration) -> Bool 
 ```
 
 #### Parameters
@@ -171,12 +171,12 @@ public static func <(lhs: Duration, rhs: Duration) -> Bool
   - lhs: One duration
   - rhs: Another duration
 
-### `+(lhs:rhs:)`
+### `+`
 
 Adding durations
 
 ``` swift
-public static func +(lhs: Duration, rhs: Duration) -> Duration
+public static func + (lhs: Duration, rhs: Duration) -> Duration 
 ```
 
 #### Parameters
@@ -184,12 +184,12 @@ public static func +(lhs: Duration, rhs: Duration) -> Duration
   - lhs: One duration
   - rhs: Another duration
 
-### `-(lhs:rhs:)`
+### `-`
 
 Subtracting durations
 
 ``` swift
-public static func -(lhs: Duration, rhs: Duration) -> Duration
+public static func - (lhs: Duration, rhs: Duration) -> Duration 
 ```
 
 #### Parameters
@@ -197,12 +197,12 @@ public static func -(lhs: Duration, rhs: Duration) -> Duration
   - lhs: One duration
   - rhs: Another duration
 
-### `%(lhs:rhs:)`
+### `%`
 
 Modulus of the duration's beats
 
 ``` swift
-public static func %(lhs: Duration, rhs: Duration) -> Duration
+public static func % (lhs: Duration, rhs: Duration) -> Duration 
 ```
 
 #### Parameters

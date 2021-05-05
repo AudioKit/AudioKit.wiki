@@ -3,7 +3,7 @@
 Potential MIDI Status messages
 
 ``` swift
-public enum MIDIStatusType
+public enum MIDIStatusType: Int 
 ```
 
   - NoteOff:
@@ -39,7 +39,7 @@ public enum MIDIStatusType
 Note off is something resembling a keyboard key release
 
 ``` swift
-case noteOff
+case noteOff = 8
 ```
 
 ### `noteOn`
@@ -47,7 +47,7 @@ case noteOff
 Note on is triggered when a new note is created, or a keyboard key press
 
 ``` swift
-case noteOn
+case noteOn = 9
 ```
 
 ### `polyphonicAftertouch`
@@ -56,7 +56,7 @@ Polyphonic aftertouch is a rare MIDI control on controllers in which
 every key has separate touch sensing
 
 ``` swift
-case polyphonicAftertouch
+case polyphonicAftertouch = 10
 ```
 
 ### `controllerChange`
@@ -65,7 +65,7 @@ Controller changes represent a wide range of control types including volume,
 expression, modulation and a host of unnamed controllers with numbers
 
 ``` swift
-case controllerChange
+case controllerChange = 11
 ```
 
 ### `programChange`
@@ -73,7 +73,7 @@ case controllerChange
 Program change messages are associated with changing the basic character of the sound preset
 
 ``` swift
-case programChange
+case programChange = 12
 ```
 
 ### `channelAftertouch`
@@ -82,7 +82,7 @@ A single aftertouch for all notes on a given channel
 (most common aftertouch type in keyboards)
 
 ``` swift
-case channelAftertouch
+case channelAftertouch = 13
 ```
 
 ### `pitchWheel`
@@ -91,7 +91,7 @@ A pitch wheel is a common keyboard control that allow for a pitch to be
 bent up or down a given number of semitones
 
 ``` swift
-case pitchWheel
+case pitchWheel = 14
 ```
 
 ## Properties
@@ -101,7 +101,7 @@ case pitchWheel
 Length of status in bytes
 
 ``` swift
-var length: Int
+public var length: Int 
 ```
 
 ### `description`
@@ -109,7 +109,7 @@ var length: Int
 Printable string
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ## Methods
@@ -119,7 +119,7 @@ var description: String
 Status type from a byte
 
 ``` swift
-public static func from(byte: MIDIByte) -> MIDIStatusType?
+public static func from(byte: MIDIByte) -> MIDIStatusType? 
 ```
 
 #### Parameters

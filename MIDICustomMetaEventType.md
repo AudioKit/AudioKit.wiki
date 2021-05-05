@@ -3,7 +3,7 @@
 MIDI Custom Meta Event Type
 
 ``` swift
-public enum MIDICustomMetaEventType
+public enum MIDICustomMetaEventType: MIDIByte 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public enum MIDICustomMetaEventType
 Sequence Number
 
 ``` swift
-case sequenceNumber
+case sequenceNumber = 0x00
 ```
 
 ### `textEvent`
@@ -25,7 +25,7 @@ case sequenceNumber
 Text Event
 
 ``` swift
-case textEvent
+case textEvent = 0x01
 ```
 
 ### `copyright`
@@ -33,7 +33,7 @@ case textEvent
 Copyright
 
 ``` swift
-case copyright
+case copyright = 0x02
 ```
 
 ### `trackName`
@@ -41,7 +41,7 @@ case copyright
 Track Name
 
 ``` swift
-case trackName
+case trackName = 0x03
 ```
 
 ### `instrumentName`
@@ -49,7 +49,7 @@ case trackName
 Instrument Name
 
 ``` swift
-case instrumentName
+case instrumentName = 0x04
 ```
 
 ### `lyric`
@@ -57,7 +57,7 @@ case instrumentName
 Lyric
 
 ``` swift
-case lyric
+case lyric = 0x05
 ```
 
 ### `marker`
@@ -65,7 +65,7 @@ case lyric
 Marker
 
 ``` swift
-case marker
+case marker = 0x06
 ```
 
 ### `cuePoint`
@@ -73,7 +73,7 @@ case marker
 Cue Point
 
 ``` swift
-case cuePoint
+case cuePoint = 0x07
 ```
 
 ### `programName`
@@ -81,7 +81,7 @@ case cuePoint
 Program Name
 
 ``` swift
-case programName
+case programName = 0x08
 ```
 
 ### `devicePortName`
@@ -89,7 +89,7 @@ case programName
 Device Port Name
 
 ``` swift
-case devicePortName
+case devicePortName = 0x09
 ```
 
 ### `metaEvent10`
@@ -97,7 +97,7 @@ case devicePortName
 Meta Event 10
 
 ``` swift
-case metaEvent10
+case metaEvent10 = 0x0A
 ```
 
 ### `metaEvent12`
@@ -105,7 +105,7 @@ case metaEvent10
 Meta Event 12
 
 ``` swift
-case metaEvent12
+case metaEvent12 = 0x0C
 ```
 
 ### `channelPrefix`
@@ -113,7 +113,7 @@ case metaEvent12
 Channel Prefix
 
 ``` swift
-case channelPrefix
+case channelPrefix = 0x20
 ```
 
 ### `midiPort`
@@ -121,7 +121,7 @@ case channelPrefix
 MIDI Port
 
 ``` swift
-case midiPort
+case midiPort = 0x21
 ```
 
 ### `endOfTrack`
@@ -129,7 +129,7 @@ case midiPort
 End of Track
 
 ``` swift
-case endOfTrack
+case endOfTrack = 0x2F
 ```
 
 ### `setTempo`
@@ -137,7 +137,7 @@ case endOfTrack
 Set Tempo
 
 ``` swift
-case setTempo
+case setTempo = 0x51
 ```
 
 ### `smtpeOffset`
@@ -145,7 +145,7 @@ case setTempo
 SMTPE Offset
 
 ``` swift
-case smtpeOffset
+case smtpeOffset = 0x54
 ```
 
 ### `timeSignature`
@@ -153,7 +153,7 @@ case smtpeOffset
 Time Signature
 
 ``` swift
-case timeSignature
+case timeSignature = 0x58
 ```
 
 ### `keySignature`
@@ -161,7 +161,7 @@ case timeSignature
 Key Signature
 
 ``` swift
-case keySignature
+case keySignature = 0x59
 ```
 
 ### `sequencerSpecificMetaEvent`
@@ -169,7 +169,7 @@ case keySignature
 Sequencer Specific Meta Event
 
 ``` swift
-case sequencerSpecificMetaEvent
+case sequencerSpecificMetaEvent = 0x7F
 ```
 
 ## Properties
@@ -179,5 +179,5 @@ case sequencerSpecificMetaEvent
 Custom event pretty name
 
 ``` swift
-var description: String
+public var description: String 
 ```

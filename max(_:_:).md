@@ -3,7 +3,7 @@
 Maximum of two operations
 
 ``` swift
-public func max(_ x: ComputedParameter, _ y: ComputedParameter) -> Operation
+public func max(_ x: ComputedParameter, _ y: ComputedParameter) -> Operation 
 ```
 
 ## Parameters
@@ -16,7 +16,7 @@ public func max(_ x: ComputedParameter, _ y: ComputedParameter) -> Operation
 Maximum of an operation and a parameter
 
 ``` swift
-public func max(_ operation: ComputedParameter, _ parameter: OperationParameter) -> Operation
+public func max(_ operation: ComputedParameter, _ parameter: OperationParameter) -> Operation 
 ```
 
 ## Parameters
@@ -29,7 +29,7 @@ public func max(_ operation: ComputedParameter, _ parameter: OperationParameter)
 Maximum of an operation and a parameter
 
 ``` swift
-public func max(_ parameter: OperationParameter, _ operation: ComputedParameter) -> Operation
+public func max(_ parameter: OperationParameter, _ operation: ComputedParameter) -> Operation 
 ```
 
 ## Parameters

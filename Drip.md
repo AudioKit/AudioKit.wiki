@@ -4,12 +4,12 @@ Physical model of the sound of dripping water.
 When triggered, it will produce a droplet of water.
 
 ``` swift
-public class Drip: Node, AudioUnitContainer, Tappable, Toggleable
+public class Drip: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,15 @@ public typealias AudioUnitType = InternalAU
 Initialize this drip node
 
 ``` swift
-public init(intensity: AUValue = 10, dampingFactor: AUValue = 0.2, energyReturn: AUValue = 0, mainResonantFrequency: AUValue = 450, firstResonantFrequency: AUValue = 600, secondResonantFrequency: AUValue = 750, amplitude: AUValue = 0.3)
+public init(
+        intensity: AUValue = 10,
+        dampingFactor: AUValue = 0.2,
+        energyReturn: AUValue = 0,
+        mainResonantFrequency: AUValue = 450,
+        firstResonantFrequency: AUValue = 600,
+        secondResonantFrequency: AUValue = 750,
+        amplitude: AUValue = 0.3
+    ) 
 ```
 
 #### Parameters
@@ -48,7 +56,7 @@ public init(intensity: AUValue = 10, dampingFactor: AUValue = 0.2, energyReturn:
 Unique four-letter identifier "drip"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -56,7 +64,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `intensityDef`
@@ -64,7 +72,7 @@ var internalAU: AudioUnitType?
 Specification details for intensity
 
 ``` swift
-let intensityDef
+public static let intensityDef 
 ```
 
 ### `intensity`
@@ -72,7 +80,7 @@ let intensityDef
 The intensity of the dripping sound.
 
 ``` swift
-var intensity: AUValue
+@Parameter public var intensity: AUValue
 ```
 
 ### `dampingFactorDef`
@@ -80,7 +88,7 @@ var intensity: AUValue
 Specification details for dampingFactor
 
 ``` swift
-let dampingFactorDef
+public static let dampingFactorDef 
 ```
 
 ### `dampingFactor`
@@ -88,7 +96,7 @@ let dampingFactorDef
 The damping factor. Maximum value is 2.0.
 
 ``` swift
-var dampingFactor: AUValue
+@Parameter public var dampingFactor: AUValue
 ```
 
 ### `energyReturnDef`
@@ -96,7 +104,7 @@ var dampingFactor: AUValue
 Specification details for energyReturn
 
 ``` swift
-let energyReturnDef
+public static let energyReturnDef 
 ```
 
 ### `energyReturn`
@@ -104,7 +112,7 @@ let energyReturnDef
 The amount of energy to add back into the system.
 
 ``` swift
-var energyReturn: AUValue
+@Parameter public var energyReturn: AUValue
 ```
 
 ### `mainResonantFrequencyDef`
@@ -112,7 +120,7 @@ var energyReturn: AUValue
 Specification details for mainResonantFrequency
 
 ``` swift
-let mainResonantFrequencyDef
+public static let mainResonantFrequencyDef 
 ```
 
 ### `mainResonantFrequency`
@@ -120,7 +128,7 @@ let mainResonantFrequencyDef
 Main resonant frequency.
 
 ``` swift
-var mainResonantFrequency: AUValue
+@Parameter public var mainResonantFrequency: AUValue
 ```
 
 ### `firstResonantFrequencyDef`
@@ -128,7 +136,7 @@ var mainResonantFrequency: AUValue
 Specification details for firstResonantFrequency
 
 ``` swift
-let firstResonantFrequencyDef
+public static let firstResonantFrequencyDef 
 ```
 
 ### `firstResonantFrequency`
@@ -136,7 +144,7 @@ let firstResonantFrequencyDef
 The first resonant frequency.
 
 ``` swift
-var firstResonantFrequency: AUValue
+@Parameter public var firstResonantFrequency: AUValue
 ```
 
 ### `secondResonantFrequencyDef`
@@ -144,7 +152,7 @@ var firstResonantFrequency: AUValue
 Specification details for secondResonantFrequency
 
 ``` swift
-let secondResonantFrequencyDef
+public static let secondResonantFrequencyDef 
 ```
 
 ### `secondResonantFrequency`
@@ -152,7 +160,7 @@ let secondResonantFrequencyDef
 The second resonant frequency.
 
 ``` swift
-var secondResonantFrequency: AUValue
+@Parameter public var secondResonantFrequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -160,7 +168,7 @@ var secondResonantFrequency: AUValue
 Specification details for amplitude
 
 ``` swift
-let amplitudeDef
+public static let amplitudeDef 
 ```
 
 ### `amplitude`
@@ -168,7 +176,7 @@ let amplitudeDef
 Amplitude.
 
 ``` swift
-var amplitude: AUValue
+@Parameter public var amplitude: AUValue
 ```
 
 ## Methods
@@ -178,5 +186,5 @@ var amplitude: AUValue
 Trigger the sound with an optional set of parameters
 
 ``` swift
-public func trigger()
+public func trigger() 
 ```

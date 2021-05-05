@@ -3,12 +3,12 @@
 Stereo Fader.
 
 ``` swift
-public class Fader: Node, AudioUnitContainer, Tappable, Toggleable
+public class Fader: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,7 @@ public typealias AudioUnitType = InternalAU
 Initialize this fader node
 
 ``` swift
-public init(_ input: Node, gain: AUValue = 1)
+public init(_ input: Node, gain: AUValue = 1) 
 ```
 
 #### Parameters
@@ -42,7 +42,7 @@ public init(_ input: Node, gain: AUValue = 1)
 Unique four-letter identifier "fder"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -50,7 +50,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `gain`
@@ -58,7 +58,7 @@ var internalAU: AudioUnitType?
 Amplification Factor, from 0 ... 4
 
 ``` swift
-var gain: AUValue = 1
+open var gain: AUValue = 1 
 ```
 
 ### `gainRange`
@@ -66,7 +66,7 @@ var gain: AUValue = 1
 Allow gain to be any non-negative number
 
 ``` swift
-let gainRange: ClosedRange<AUValue> = 0.0 ... Float.greatestFiniteMagnitude
+public static let gainRange: ClosedRange<AUValue> = 0.0 ... Float.greatestFiniteMagnitude
 ```
 
 ### `leftGainDef`
@@ -74,7 +74,7 @@ let gainRange: ClosedRange<AUValue> = 0.0 ... Float.greatestFiniteMagnitude
 Specification details for left gain
 
 ``` swift
-let leftGainDef
+public static let leftGainDef 
 ```
 
 ### `leftGain`
@@ -82,7 +82,7 @@ let leftGainDef
 Left Channel Amplification Factor
 
 ``` swift
-var leftGain: AUValue
+@Parameter public var leftGain: AUValue
 ```
 
 ### `rightGainDef`
@@ -90,7 +90,7 @@ var leftGain: AUValue
 Specification details for right gain
 
 ``` swift
-let rightGainDef
+public static let rightGainDef 
 ```
 
 ### `rightGain`
@@ -98,7 +98,7 @@ let rightGainDef
 Right Channel Amplification Factor
 
 ``` swift
-var rightGain: AUValue
+@Parameter public var rightGain: AUValue
 ```
 
 ### `dB`
@@ -106,7 +106,7 @@ var rightGain: AUValue
 Amplification Factor in db
 
 ``` swift
-var dB: AUValue
+public var dB: AUValue 
 ```
 
 ### `flipStereoDef`
@@ -114,7 +114,7 @@ var dB: AUValue
 Whether or not to flip left and right channels
 
 ``` swift
-let flipStereoDef
+public static let flipStereoDef 
 ```
 
 ### `flipStereo`
@@ -122,7 +122,7 @@ let flipStereoDef
 Flip left and right signal
 
 ``` swift
-var flipStereo: Bool
+@Parameter public var flipStereo: Bool
 ```
 
 ### `mixToMonoDef`
@@ -130,7 +130,7 @@ var flipStereo: Bool
 Specification for whether to mix the stereo signal down to mono
 
 ``` swift
-let mixToMonoDef
+public static let mixToMonoDef 
 ```
 
 ### `mixToMono`
@@ -138,7 +138,7 @@ let mixToMonoDef
 Make the output on left and right both be the same combination of incoming left and mixed equally
 
 ``` swift
-var mixToMono: Bool
+@Parameter public var mixToMono: Bool
 ```
 
 ## Methods
@@ -148,7 +148,7 @@ var mixToMono: Bool
 Gain automation helper
 
 ``` swift
-public func automateGain(events: [AutomationEvent], startTime: AVAudioTime? = nil)
+public func automateGain(events: [AutomationEvent], startTime: AVAudioTime? = nil) 
 ```
 
 #### Parameters
@@ -161,5 +161,5 @@ public func automateGain(events: [AutomationEvent], startTime: AVAudioTime? = ni
 Stop automation
 
 ``` swift
-public func stopAutomation()
+public func stopAutomation() 
 ```

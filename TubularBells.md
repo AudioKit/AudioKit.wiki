@@ -7,7 +7,7 @@
 STK TubularBells
 
 ``` swift
-public class TubularBells: Node, AudioUnitContainer, Tappable, Toggleable
+public class TubularBells: Node, AudioUnitContainer, Toggleable 
 ```
 
 </dd>
@@ -15,7 +15,7 @@ public class TubularBells: Node, AudioUnitContainer, Tappable, Toggleable
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -45,7 +45,7 @@ public typealias AudioUnitType = InternalAU
 Initialize the STK Tubular Bells model
 
 ``` swift
-public init()
+public init() 
 ```
 
 #### Parameters
@@ -67,7 +67,7 @@ public init()
 Unique four-letter identifier "tbel"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 </dd>
@@ -82,7 +82,7 @@ let ComponentDescription
 Internal audio unit type
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 </dd>
@@ -99,7 +99,7 @@ var internalAU: AudioUnitType?
 Trigger the sound with a set of parameters
 
 ``` swift
-public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity = 127)
+public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity = 127) 
 ```
 
 #### Parameters

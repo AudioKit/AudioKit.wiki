@@ -3,7 +3,7 @@
 Internal audio unit for dry wet mixer
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class InternalAU: AudioUnitBase
 Get an array of the parameter definitions
 
 ``` swift
-public override func getParameterDefs() -> [NodeParameterDef]
+public override func getParameterDefs() -> [NodeParameterDef] 
 ```
 
 #### Returns
@@ -29,7 +29,7 @@ Array of parameter definitions
 Create dry wet mixer DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns

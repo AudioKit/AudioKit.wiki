@@ -3,7 +3,7 @@
 Sampler
 
 ``` swift
-public class Sampler: PolyphonicNode, AudioUnitContainer
+public class Sampler: PolyphonicNode, AudioUnitContainer 
 ```
 
 ## Inheritance
@@ -30,12 +30,20 @@ public typealias FileWithSampleDescriptor = (sampleDescriptor: SampleDescriptor,
 
 ## Initializers
 
+### `init()`
+
+Initialize without any descriptors
+
+``` swift
+public init() 
+```
+
 ### `init(sampleDescriptor:file:)`
 
 Initialize this sampler node for one file. There are many parameters, change them after initialization
 
 ``` swift
-public init(sampleDescriptor: SampleDescriptor, file: AVAudioFile)
+public convenience init(sampleDescriptor: SampleDescriptor, file: AVAudioFile) 
 ```
 
 #### Parameters
@@ -48,7 +56,7 @@ public init(sampleDescriptor: SampleDescriptor, file: AVAudioFile)
 Initialize this sampler node with many files. There are many parameters, change them after initialization
 
 ``` swift
-public init(filesWithSampleDescriptors: [FileWithSampleDescriptor])
+public convenience init(filesWithSampleDescriptors: [FileWithSampleDescriptor]) 
 ```
 
 #### Parameters
@@ -60,7 +68,7 @@ public init(filesWithSampleDescriptors: [FileWithSampleDescriptor])
 Initialize this sampler node with an SFZ style file. There are many parameters, change them after initialization
 
 ``` swift
-public init(sfzURL: URL)
+public convenience init(sfzURL: URL) 
 ```
 
 #### Parameters
@@ -72,7 +80,7 @@ public init(sfzURL: URL)
 Initialize this sampler node with SFZ path and file name. There are many parameters, change them after initialization
 
 ``` swift
-public init(sfzPath: String, sfzFileName: String)
+public convenience init(sfzPath: String, sfzFileName: String) 
 ```
 
 #### Parameters
@@ -87,7 +95,7 @@ public init(sfzPath: String, sfzFileName: String)
 Unique four-letter identifier "samp"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -95,7 +103,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public var internalAU: AudioUnitType?
 ```
 
 ### `masterVolume`
@@ -103,7 +111,7 @@ var internalAU: AudioUnitType?
 Master volume (fraction)
 
 ``` swift
-var masterVolume: AUValue = 1.0
+open var masterVolume: AUValue = 1.0 
 ```
 
 ### `pitchBend`
@@ -111,7 +119,7 @@ var masterVolume: AUValue = 1.0
 Pitch offset (semitones)
 
 ``` swift
-var pitchBend: AUValue = 0.0
+open var pitchBend: AUValue = 0.0 
 ```
 
 ### `vibratoDepth`
@@ -119,7 +127,7 @@ var pitchBend: AUValue = 0.0
 Vibrato amount (semitones)
 
 ``` swift
-var vibratoDepth: AUValue = 0.0
+open var vibratoDepth: AUValue = 0.0 
 ```
 
 ### `vibratoFrequency`
@@ -127,7 +135,7 @@ var vibratoDepth: AUValue = 0.0
 Vibrato speed (hz)
 
 ``` swift
-var vibratoFrequency: AUValue = 5.0
+open var vibratoFrequency: AUValue = 5.0 
 ```
 
 ### `voiceVibratoDepth`
@@ -135,7 +143,7 @@ var vibratoFrequency: AUValue = 5.0
 Voice Vibrato amount (semitones)
 
 ``` swift
-var voiceVibratoDepth: AUValue = 0.0
+open var voiceVibratoDepth: AUValue = 0.0 
 ```
 
 ### `voiceVibratoFrequency`
@@ -143,7 +151,7 @@ var voiceVibratoDepth: AUValue = 0.0
 VoiceVibrato speed (hz)
 
 ``` swift
-var voiceVibratoFrequency: AUValue = 5.0
+open var voiceVibratoFrequency: AUValue = 5.0 
 ```
 
 ### `filterCutoff`
@@ -151,7 +159,7 @@ var voiceVibratoFrequency: AUValue = 5.0
 Filter cutoff (harmonic ratio)
 
 ``` swift
-var filterCutoff: AUValue = 4.0
+open var filterCutoff: AUValue = 4.0 
 ```
 
 ### `filterStrength`
@@ -159,7 +167,7 @@ var filterCutoff: AUValue = 4.0
 Filter EG strength (harmonic ratio)
 
 ``` swift
-var filterStrength: AUValue = 20.0
+open var filterStrength: AUValue = 20.0 
 ```
 
 ### `filterResonance`
@@ -167,7 +175,7 @@ var filterStrength: AUValue = 20.0
 Filter resonance (dB)
 
 ``` swift
-var filterResonance: AUValue = 0.0
+open var filterResonance: AUValue = 0.0 
 ```
 
 ### `glideRate`
@@ -175,7 +183,7 @@ var filterResonance: AUValue = 0.0
 Glide rate (seconds per octave)
 
 ``` swift
-var glideRate: AUValue = 0.0
+open var glideRate: AUValue = 0.0 
 ```
 
 ### `attackDuration`
@@ -183,7 +191,7 @@ var glideRate: AUValue = 0.0
 Amplitude attack duration (seconds)
 
 ``` swift
-var attackDuration: AUValue = 0.0
+open var attackDuration: AUValue = 0.0 
 ```
 
 ### `holdDuration`
@@ -191,7 +199,7 @@ var attackDuration: AUValue = 0.0
 Amplitude hold duration (seconds)
 
 ``` swift
-var holdDuration: AUValue = 0.0
+open var holdDuration: AUValue = 0.0 
 ```
 
 ### `decayDuration`
@@ -199,7 +207,7 @@ var holdDuration: AUValue = 0.0
 Amplitude Decay duration (seconds)
 
 ``` swift
-var decayDuration: AUValue = 0.0
+open var decayDuration: AUValue = 0.0 
 ```
 
 ### `sustainLevel`
@@ -207,7 +215,7 @@ var decayDuration: AUValue = 0.0
 Amplitude sustain level (fraction)
 
 ``` swift
-var sustainLevel: AUValue = 1.0
+open var sustainLevel: AUValue = 1.0 
 ```
 
 ### `releaseHoldDuration`
@@ -215,7 +223,7 @@ var sustainLevel: AUValue = 1.0
 Amplitude Release Hold duration (seconds)
 
 ``` swift
-var releaseHoldDuration: AUValue = 0.0
+open var releaseHoldDuration: AUValue = 0.0 
 ```
 
 ### `releaseDuration`
@@ -223,7 +231,7 @@ var releaseHoldDuration: AUValue = 0.0
 Amplitude Release duration (seconds)
 
 ``` swift
-var releaseDuration: AUValue = 0.0
+open var releaseDuration: AUValue = 0.0 
 ```
 
 ### `filterAttackDuration`
@@ -231,7 +239,7 @@ var releaseDuration: AUValue = 0.0
 Filter attack duration (seconds)
 
 ``` swift
-var filterAttackDuration: AUValue = 0.0
+open var filterAttackDuration: AUValue = 0.0 
 ```
 
 ### `filterDecayDuration`
@@ -239,7 +247,7 @@ var filterAttackDuration: AUValue = 0.0
 Filter Decay duration (seconds)
 
 ``` swift
-var filterDecayDuration: AUValue = 0.0
+open var filterDecayDuration: AUValue = 0.0 
 ```
 
 ### `filterSustainLevel`
@@ -247,7 +255,7 @@ var filterDecayDuration: AUValue = 0.0
 Filter sustain level (fraction)
 
 ``` swift
-var filterSustainLevel: AUValue = 1.0
+open var filterSustainLevel: AUValue = 1.0 
 ```
 
 ### `filterReleaseDuration`
@@ -255,7 +263,7 @@ var filterSustainLevel: AUValue = 1.0
 Filter Release duration (seconds)
 
 ``` swift
-var filterReleaseDuration: AUValue = 0.0
+open var filterReleaseDuration: AUValue = 0.0 
 ```
 
 ### `pitchAttackDuration`
@@ -263,7 +271,7 @@ var filterReleaseDuration: AUValue = 0.0
 Pitch attack duration (seconds)
 
 ``` swift
-var pitchAttackDuration: AUValue = 0.0
+open var pitchAttackDuration: AUValue = 0.0 
 ```
 
 ### `pitchDecayDuration`
@@ -271,7 +279,7 @@ var pitchAttackDuration: AUValue = 0.0
 Pitch Decay duration (seconds)
 
 ``` swift
-var pitchDecayDuration: AUValue = 0.0
+open var pitchDecayDuration: AUValue = 0.0 
 ```
 
 ### `pitchSustainLevel`
@@ -279,7 +287,7 @@ var pitchDecayDuration: AUValue = 0.0
 Pitch sustain level (fraction)
 
 ``` swift
-var pitchSustainLevel: AUValue = 1.0
+open var pitchSustainLevel: AUValue = 1.0 
 ```
 
 ### `pitchReleaseDuration`
@@ -287,7 +295,7 @@ var pitchSustainLevel: AUValue = 1.0
 Pitch Release duration (seconds)
 
 ``` swift
-var pitchReleaseDuration: AUValue = 0.0
+open var pitchReleaseDuration: AUValue = 0.0 
 ```
 
 ### `pitchADSRSemitones`
@@ -295,7 +303,7 @@ var pitchReleaseDuration: AUValue = 0.0
 Pitch EG Amount duration (semitones)
 
 ``` swift
-var pitchADSRSemitones: AUValue = 0.0
+open var pitchADSRSemitones: AUValue = 0.0 
 ```
 
 ### `restartVoiceLFO`
@@ -303,7 +311,7 @@ var pitchADSRSemitones: AUValue = 0.0
 Voice LFO restart (boolean, 0.0 for false or 1.0 for true) - resets the phase of each voice lfo on keydown
 
 ``` swift
-var restartVoiceLFO: Bool = false
+public var restartVoiceLFO: Bool = false 
 ```
 
 ### `filterEnable`
@@ -311,7 +319,7 @@ var restartVoiceLFO: Bool = false
 Filter Enable (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-var filterEnable: Bool = false
+open var filterEnable: Bool = false 
 ```
 
 ### `loopThruRelease`
@@ -319,7 +327,7 @@ var filterEnable: Bool = false
 Loop Thru Release (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-var loopThruRelease: Bool = false
+open var loopThruRelease: Bool = false 
 ```
 
 ### `isMonophonic`
@@ -327,7 +335,7 @@ var loopThruRelease: Bool = false
 isMonophonic (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-var isMonophonic: Bool = false
+open var isMonophonic: Bool = false 
 ```
 
 ### `isLegato`
@@ -335,7 +343,7 @@ var isMonophonic: Bool = false
 isLegato (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-var isLegato: Bool = false
+open var isLegato: Bool = false 
 ```
 
 ### `keyTrackingFraction`
@@ -343,7 +351,7 @@ var isLegato: Bool = false
 keyTrackingFraction (-2.0 to +2.0, normal range 0.0 to 1.0)
 
 ``` swift
-var keyTrackingFraction: AUValue = 1.0
+open var keyTrackingFraction: AUValue = 1.0 
 ```
 
 ### `filterEnvelopeVelocityScaling`
@@ -351,17 +359,29 @@ var keyTrackingFraction: AUValue = 1.0
 filterEnvelopeVelocityScaling (fraction 0.0 to 1.0)
 
 ``` swift
-var filterEnvelopeVelocityScaling: AUValue = 0.0
+open var filterEnvelopeVelocityScaling: AUValue = 0.0 
 ```
 
 ## Methods
+
+### `loadSFZ(url:)`
+
+Load an SFZ at the given location
+
+``` swift
+public func loadSFZ(url: URL) 
+```
+
+Parameters:
+
+  - url: File url to the SFZ file
 
 ### `stopAllVoices()`
 
 Stop all voices
 
 ``` swift
-public func stopAllVoices()
+public func stopAllVoices() 
 ```
 
 ### `restartVoices()`
@@ -369,7 +389,7 @@ public func stopAllVoices()
 Restart voices
 
 ``` swift
-public func restartVoices()
+public func restartVoices() 
 ```
 
 ### `loadRawSampleData(from:)`
@@ -377,7 +397,7 @@ public func restartVoices()
 Load data from sample descriptor
 
 ``` swift
-public func loadRawSampleData(from sampleDataDescriptor: SampleDataDescriptor)
+public func loadRawSampleData(from sampleDataDescriptor: SampleDataDescriptor) 
 ```
 
 #### Parameters
@@ -389,7 +409,7 @@ public func loadRawSampleData(from sampleDataDescriptor: SampleDataDescriptor)
 Load data from compressed file
 
 ``` swift
-public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescriptor)
+public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescriptor) 
 ```
 
 #### Parameters
@@ -401,7 +421,7 @@ public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescri
 Unload all the samples from memory
 
 ``` swift
-public func unloadAllSamples()
+public func unloadAllSamples() 
 ```
 
 ### `setNoteFrequency(noteNumber:frequency:)`
@@ -409,7 +429,7 @@ public func unloadAllSamples()
 Assign a note number to a particular frequency
 
 ``` swift
-public func setNoteFrequency(noteNumber: MIDINoteNumber, frequency: AUValue)
+public func setNoteFrequency(noteNumber: MIDINoteNumber, frequency: AUValue) 
 ```
 
 #### Parameters
@@ -422,7 +442,7 @@ public func setNoteFrequency(noteNumber: MIDINoteNumber, frequency: AUValue)
 Create a simple key map
 
 ``` swift
-public func buildSimpleKeyMap()
+public func buildSimpleKeyMap() 
 ```
 
 ### `buildKeyMap()`
@@ -430,7 +450,7 @@ public func buildSimpleKeyMap()
 Build key map
 
 ``` swift
-public func buildKeyMap()
+public func buildKeyMap() 
 ```
 
 ### `setLoop(thruRelease:)`
@@ -438,7 +458,7 @@ public func buildKeyMap()
 Set Loop
 
 ``` swift
-public func setLoop(thruRelease: Bool)
+public func setLoop(thruRelease: Bool) 
 ```
 
 #### Parameters
@@ -450,7 +470,9 @@ public func setLoop(thruRelease: Bool)
 Play the sampler
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0)
+public override func play(noteNumber: MIDINoteNumber,
+                              velocity: MIDIVelocity,
+                              channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -459,12 +481,12 @@ public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, ch
   - velocity: Velocity of the note
   - channel: MIDI Channel
 
-### `stop(noteNumber:)`
+### `stop(noteNumber:channel:)`
 
 Stop the sampler playback of a specific note
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber)
+public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -476,7 +498,7 @@ public override func stop(noteNumber: MIDINoteNumber)
 Stop and immediately silence a note
 
 ``` swift
-public func silence(noteNumber: MIDINoteNumber)
+public func silence(noteNumber: MIDINoteNumber) 
 ```
 
 #### Parameters
@@ -488,7 +510,7 @@ public func silence(noteNumber: MIDINoteNumber)
 Activate the sustain pedal
 
 ``` swift
-public func sustainPedal(pedalDown: Bool)
+public func sustainPedal(pedalDown: Bool) 
 ```
 
 #### Parameters

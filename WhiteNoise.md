@@ -3,12 +3,12 @@
 White noise generator
 
 ``` swift
-public class WhiteNoise: Node, AudioUnitContainer, Tappable, Toggleable
+public class WhiteNoise: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,9 @@ public typealias AudioUnitType = InternalAU
 Initialize this noise node
 
 ``` swift
-public init(amplitude: AUValue = 1)
+public init(
+        amplitude: AUValue = 1
+    ) 
 ```
 
 #### Parameters
@@ -41,7 +43,7 @@ public init(amplitude: AUValue = 1)
 Unique four-letter identifier "wnoz"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -49,7 +51,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `amplitudeDef`
@@ -57,7 +59,7 @@ var internalAU: AudioUnitType?
 Specification details for amplitude
 
 ``` swift
-let amplitudeDef
+public static let amplitudeDef 
 ```
 
 ### `amplitude`
@@ -65,5 +67,5 @@ let amplitudeDef
 Amplitude. (Value between 0-1).
 
 ``` swift
-var amplitude: AUValue
+@Parameter public var amplitude: AUValue
 ```

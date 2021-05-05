@@ -3,7 +3,7 @@
 Internal audio unit for Operation Generator
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class InternalAU: AudioUnitBase
 Get an array of the parameter definitions
 
 ``` swift
-public override func getParameterDefs() -> [NodeParameterDef]
+public override func getParameterDefs() -> [NodeParameterDef] 
 ```
 
 #### Returns
@@ -29,7 +29,7 @@ Array of parameter definitions
 Create the DSP Refence for this node
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -41,7 +41,7 @@ DSP Reference
 Trigger the operation generator
 
 ``` swift
-public override func trigger()
+public override func trigger() 
 ```
 
 ### `setSporth(_:)`
@@ -49,7 +49,7 @@ public override func trigger()
 Set sporth string
 
 ``` swift
-public func setSporth(_ sporth: String)
+public func setSporth(_ sporth: String) 
 ```
 
 #### Parameters

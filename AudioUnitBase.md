@@ -3,7 +3,7 @@
 Base class for many AudioKit nodes
 
 ``` swift
-open class AudioUnitBase: AUAudioUnit
+open class AudioUnitBase: AUAudioUnit 
 ```
 
 ## Inheritance
@@ -17,7 +17,8 @@ open class AudioUnitBase: AUAudioUnit
 Initialize with component description and options
 
 ``` swift
-override public init(componentDescription: AudioComponentDescription, options: AudioComponentInstantiationOptions = []) throws
+override public init(componentDescription: AudioComponentDescription,
+                         options: AudioComponentInstantiationOptions = []) throws 
 ```
 
 #### Parameters
@@ -27,7 +28,7 @@ override public init(componentDescription: AudioComponentDescription, options: A
 
 #### Throws
 
-\<\#description\#\>
+error
 
 ## Properties
 
@@ -36,7 +37,7 @@ override public init(componentDescription: AudioComponentDescription, options: A
 Input busses
 
 ``` swift
-var inputBusses: AUAudioUnitBusArray
+override public var inputBusses: AUAudioUnitBusArray 
 ```
 
 ### `outputBusses`
@@ -44,7 +45,7 @@ var inputBusses: AUAudioUnitBusArray
 Output bus array
 
 ``` swift
-var outputBusses: AUAudioUnitBusArray
+override public var outputBusses: AUAudioUnitBusArray 
 ```
 
 ### `internalRenderBlock`
@@ -52,7 +53,7 @@ var outputBusses: AUAudioUnitBusArray
 Internal render block
 
 ``` swift
-var internalRenderBlock: AUInternalRenderBlock
+override public var internalRenderBlock: AUInternalRenderBlock 
 ```
 
 ### `parameterTree`
@@ -60,7 +61,7 @@ var internalRenderBlock: AUInternalRenderBlock
 Parameter tree
 
 ``` swift
-var parameterTree: AUParameterTree?
+override public var parameterTree: AUParameterTree? 
 ```
 
 ### `canProcessInPlace`
@@ -68,7 +69,7 @@ var parameterTree: AUParameterTree?
 Whether the unit can process in place
 
 ``` swift
-var canProcessInPlace: Bool
+override public var canProcessInPlace: Bool 
 ```
 
 ### `dsp`
@@ -76,7 +77,7 @@ var canProcessInPlace: Bool
 DSP Reference
 
 ``` swift
-var dsp: DSPRef?
+public private(set) var dsp: DSPRef?
 ```
 
 ### `isStarted`
@@ -84,7 +85,7 @@ var dsp: DSPRef?
 Whether the audio unit is running
 
 ``` swift
-var isStarted: Bool = true
+public private(set) var isStarted: Bool = true
 ```
 
 ## Methods
@@ -94,7 +95,7 @@ var isStarted: Bool = true
 Allocate the render resources
 
 ``` swift
-override public func allocateRenderResources() throws
+override public func allocateRenderResources() throws 
 ```
 
 ### `deallocateRenderResources()`
@@ -102,7 +103,7 @@ override public func allocateRenderResources() throws
 Delllocate Render Resources
 
 ``` swift
-override public func deallocateRenderResources()
+override public func deallocateRenderResources() 
 ```
 
 ### `reset()`
@@ -110,7 +111,7 @@ override public func deallocateRenderResources()
 Reset the DSP
 
 ``` swift
-override public func reset()
+override public func reset() 
 ```
 
 ### `createDSP()`
@@ -118,7 +119,7 @@ override public func reset()
 This should be overridden. All the base class does is make sure that the pointer to the DSP is invalid.
 
 ``` swift
-open func createDSP() -> DSPRef?
+open func createDSP() -> DSPRef? 
 ```
 
 ### `getParameterDefs()`
@@ -126,7 +127,7 @@ open func createDSP() -> DSPRef?
 Override this to provide a list of definitions from which the `AUParameterTree` is built.
 
 ``` swift
-open func getParameterDefs() -> [NodeParameterDef]?
+open func getParameterDefs() -> [NodeParameterDef]? 
 ```
 
 ### `start()`
@@ -134,7 +135,7 @@ open func getParameterDefs() -> [NodeParameterDef]?
 Start the audio unit
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -142,7 +143,7 @@ public func start()
 Stop the audio unit
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 ### `trigger()`
@@ -150,7 +151,7 @@ public func stop()
 Trigger something within the audio unit
 
 ``` swift
-public func trigger()
+public func trigger() 
 ```
 
 ### `triggerFrequency(_:amplitude:)`
@@ -158,7 +159,7 @@ public func trigger()
 Common case of triggering something with a frequency and amplitude
 
 ``` swift
-public func triggerFrequency(_ frequency: AUValue, amplitude: AUValue)
+public func triggerFrequency(_ frequency: AUValue, amplitude: AUValue) 
 ```
 
 #### Parameters
@@ -171,7 +172,7 @@ public func triggerFrequency(_ frequency: AUValue, amplitude: AUValue)
 Create an array of values to use as waveforms or other things inside an audio unit
 
 ``` swift
-public func setWavetable(_ wavetable: [AUValue], index: Int = 0)
+public func setWavetable(_ wavetable: [AUValue], index: Int = 0) 
 ```
 
 #### Parameters
@@ -184,7 +185,7 @@ public func setWavetable(_ wavetable: [AUValue], index: Int = 0)
 Set wave table
 
 ``` swift
-public func setWavetable(data: UnsafePointer<AUValue>?, size: Int, index: Int = 0)
+public func setWavetable(data: UnsafePointer<AUValue>?, size: Int, index: Int = 0) 
 ```
 
 #### Parameters

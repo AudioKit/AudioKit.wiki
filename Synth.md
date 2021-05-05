@@ -3,7 +3,7 @@
 Synth
 
 ``` swift
-public class Synth: PolyphonicNode, AudioUnitContainer
+public class Synth: PolyphonicNode, AudioUnitContainer 
 ```
 
 ## Inheritance
@@ -27,7 +27,23 @@ public typealias AudioUnitType = SynthAudioUnit
 Initialize this synth node
 
 ``` swift
-public init(masterVolume: AUValue = 1.0, pitchBend: AUValue = 0.0, vibratoDepth: AUValue = 0.0, filterCutoff: AUValue = 4.0, filterStrength: AUValue = 20.0, filterResonance: AUValue = 0.0, attackDuration: AUValue = 0.0, decayDuration: AUValue = 0.0, sustainLevel: AUValue = 1.0, releaseDuration: AUValue = 0.0, filterEnable: Bool = false, filterAttackDuration: AUValue = 0.0, filterDecayDuration: AUValue = 0.0, filterSustainLevel: AUValue = 1.0, filterReleaseDuration: AUValue = 0.0)
+public init(
+        masterVolume: AUValue = 1.0,
+        pitchBend: AUValue = 0.0,
+        vibratoDepth: AUValue = 0.0,
+        filterCutoff: AUValue = 4.0,
+        filterStrength: AUValue = 20.0,
+        filterResonance: AUValue = 0.0,
+        attackDuration: AUValue = 0.0,
+        decayDuration: AUValue = 0.0,
+        sustainLevel: AUValue = 1.0,
+        releaseDuration: AUValue = 0.0,
+        filterEnable: Bool = false,
+        filterAttackDuration: AUValue = 0.0,
+        filterDecayDuration: AUValue = 0.0,
+        filterSustainLevel: AUValue = 1.0,
+        filterReleaseDuration: AUValue = 0.0
+    ) 
 ```
 
 #### Parameters
@@ -55,7 +71,7 @@ public init(masterVolume: AUValue = 1.0, pitchBend: AUValue = 0.0, vibratoDepth:
 Four letter unique description "snth""
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -63,7 +79,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `masterVolume`
@@ -71,7 +87,7 @@ var internalAU: AudioUnitType?
 Master volume (fraction)
 
 ``` swift
-var masterVolume: AUValue = 1.0
+open var masterVolume: AUValue = 1.0 
 ```
 
 ### `pitchBend`
@@ -79,7 +95,7 @@ var masterVolume: AUValue = 1.0
 Pitch offset (semitones)
 
 ``` swift
-var pitchBend: AUValue = 0.0
+open var pitchBend: AUValue = 0.0 
 ```
 
 ### `vibratoDepth`
@@ -87,7 +103,7 @@ var pitchBend: AUValue = 0.0
 Vibrato amount (semitones)
 
 ``` swift
-var vibratoDepth: AUValue = 1.0
+open var vibratoDepth: AUValue = 1.0 
 ```
 
 ### `filterCutoff`
@@ -95,7 +111,7 @@ var vibratoDepth: AUValue = 1.0
 Filter cutoff (harmonic ratio)
 
 ``` swift
-var filterCutoff: AUValue = 4.0
+open var filterCutoff: AUValue = 4.0 
 ```
 
 ### `filterStrength`
@@ -103,7 +119,7 @@ var filterCutoff: AUValue = 4.0
 Filter EG strength (harmonic ratio)
 
 ``` swift
-var filterStrength: AUValue = 20.0
+open var filterStrength: AUValue = 20.0 
 ```
 
 ### `filterResonance`
@@ -111,7 +127,7 @@ var filterStrength: AUValue = 20.0
 Filter resonance (dB)
 
 ``` swift
-var filterResonance: AUValue = 0.0
+open var filterResonance: AUValue = 0.0 
 ```
 
 ### `attackDuration`
@@ -119,7 +135,7 @@ var filterResonance: AUValue = 0.0
 Amplitude attack duration (seconds)
 
 ``` swift
-var attackDuration: AUValue = 0.0
+open var attackDuration: AUValue = 0.0 
 ```
 
 ### `decayDuration`
@@ -127,7 +143,7 @@ var attackDuration: AUValue = 0.0
 Amplitude Decay duration (seconds)
 
 ``` swift
-var decayDuration: AUValue = 0.0
+open var decayDuration: AUValue = 0.0 
 ```
 
 ### `sustainLevel`
@@ -135,7 +151,7 @@ var decayDuration: AUValue = 0.0
 Amplitude sustain level (fraction)
 
 ``` swift
-var sustainLevel: AUValue = 1.0
+open var sustainLevel: AUValue = 1.0 
 ```
 
 ### `releaseDuration`
@@ -143,7 +159,7 @@ var sustainLevel: AUValue = 1.0
 Amplitude Release duration (seconds)
 
 ``` swift
-var releaseDuration: AUValue = 0.0
+open var releaseDuration: AUValue = 0.0 
 ```
 
 ### `filterAttackDuration`
@@ -151,7 +167,7 @@ var releaseDuration: AUValue = 0.0
 Filter attack duration (seconds)
 
 ``` swift
-var filterAttackDuration: AUValue = 0.0
+open var filterAttackDuration: AUValue = 0.0 
 ```
 
 ### `filterDecayDuration`
@@ -159,7 +175,7 @@ var filterAttackDuration: AUValue = 0.0
 Filter Decay duration (seconds)
 
 ``` swift
-var filterDecayDuration: AUValue = 0.0
+open var filterDecayDuration: AUValue = 0.0 
 ```
 
 ### `filterSustainLevel`
@@ -167,7 +183,7 @@ var filterDecayDuration: AUValue = 0.0
 Filter sustain level (fraction)
 
 ``` swift
-var filterSustainLevel: AUValue = 1.0
+open var filterSustainLevel: AUValue = 1.0 
 ```
 
 ### `filterReleaseDuration`
@@ -175,7 +191,7 @@ var filterSustainLevel: AUValue = 1.0
 Filter Release duration (seconds)
 
 ``` swift
-var filterReleaseDuration: AUValue = 0.0
+open var filterReleaseDuration: AUValue = 0.0 
 ```
 
 ## Methods
@@ -185,7 +201,10 @@ var filterReleaseDuration: AUValue = 0.0
 Play a note on the synth
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, frequency: AUValue, channel: MIDIChannel = 0)
+public override func play(noteNumber: MIDINoteNumber,
+                              velocity: MIDIVelocity,
+                              frequency: AUValue,
+                              channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -195,24 +214,25 @@ public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, fr
   - frequency: Frequency in Hertz
   - channel: MIDI Channel
 
-### `stop(noteNumber:)`
+### `stop(noteNumber:channel:)`
 
 Stop a note
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber)
+public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
 
   - noteNumber: MIDI Note Number
+  - channel: MIDI Channel
 
 ### `silence(noteNumber:)`
 
 Stop and immediately silence a note (regardless of release duration)
 
 ``` swift
-public func silence(noteNumber: MIDINoteNumber)
+public func silence(noteNumber: MIDINoteNumber) 
 ```
 
 #### Parameters
@@ -224,7 +244,7 @@ public func silence(noteNumber: MIDINoteNumber)
 Set the sustain pedal position
 
 ``` swift
-public func sustainPedal(pedalDown: Bool)
+public func sustainPedal(pedalDown: Bool) 
 ```
 
 #### Parameters

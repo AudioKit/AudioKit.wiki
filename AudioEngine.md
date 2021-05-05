@@ -3,7 +3,7 @@
 AudioKit's wrapper for AVAudioEngine
 
 ``` swift
-public class AudioEngine
+public class AudioEngine 
 ```
 
 ## Initializers
@@ -13,7 +13,7 @@ public class AudioEngine
 Empty initializer
 
 ``` swift
-public init()
+public init() 
 ```
 
 ## Properties
@@ -23,15 +23,26 @@ public init()
 Internal AVAudioEngine
 
 ``` swift
-let avEngine
+public let avEngine 
+```
+
+### `mainMixerNode`
+
+Main mixer at the end of the signal chain
+
+``` swift
+public private(set) var mainMixerNode: Mixer?
 ```
 
 ### `input`
 
 Input for microphone or other device is created when this is accessed
+If adjusting AudioKit.Settings, do so before setting up the microphone.
+Setting the .defaultToSpeaker option in AudioKit.Settings.session.setCategory after setting up your mic
+can cause the AVAudioEngine to stop running.
 
 ``` swift
-var input: InputNode
+public var input: InputNode? 
 ```
 
 ### `output`
@@ -39,7 +50,7 @@ var input: InputNode
 Output node
 
 ``` swift
-var output: Node?
+public var output: Node? 
 ```
 
 ### `inputDevices`
@@ -47,7 +58,7 @@ var output: Node?
 Enumerate the list of available input devices.
 
 ``` swift
-var inputDevices: [Device]?
+public static var inputDevices: [Device]? 
 ```
 
 ### `outputDevices`
@@ -55,7 +66,7 @@ var inputDevices: [Device]?
 Enumerate the list of available output devices.
 
 ``` swift
-var outputDevices: [Device]?
+public static var outputDevices: [Device]? 
 ```
 
 ### `devices`
@@ -67,7 +78,22 @@ var outputDevices: [Device]?
 Enumerate the list of available devices.
 
 ``` swift
-var devices: [Device]?
+public static var devices: [Device]? 
+```
+
+</dd>
+</dl>
+
+### `device`
+
+<dl>
+<dt><code>os(macOS)</code></dt>
+<dd>
+
+One device for both input and output. Use aggregate devices to choose different inputs and outputs
+
+``` swift
+public var device: Device 
 ```
 
 </dd>
@@ -75,32 +101,59 @@ var devices: [Device]?
 
 ### `inputDevice`
 
+<dl>
+<dt><code>!((os(macOS)))</code></dt>
+<dd>
+
 The current input device, if available.
 
 ``` swift
-var inputDevice: Device?
+public var inputDevice: Device? 
 ```
 
-Note that on macOS, this will always be the same as `outputDevice`
+</dd>
+</dl>
 
 ### `outputDevice`
+
+<dl>
+<dt><code>!((os(macOS)))</code></dt>
+<dd>
 
 The current output device, if available.
 
 ``` swift
-var outputDevice: Device?
+public var outputDevice: Device? 
 ```
 
-Note that on macOS, this will always be the same as `inputDevice`
+</dd>
+</dl>
+
+### `connectionTreeDescription`
+
+Nice printout of all the node connections
+
+``` swift
+public var connectionTreeDescription: String 
+```
 
 ## Methods
+
+### `rebuildGraph()`
+
+Disconnect and reconnect every node
+Use this for instance after you change AK sample rate
+
+``` swift
+public func rebuildGraph() 
+```
 
 ### `start()`
 
 Start the engine
 
 ``` swift
-public func start() throws
+public func start() throws 
 ```
 
 ### `stop()`
@@ -108,7 +161,15 @@ public func start() throws
 Stop the engine
 
 ``` swift
-public func stop()
+public func stop() 
+```
+
+### `pause()`
+
+Pause the engine
+
+``` swift
+public func pause() 
 ```
 
 ### `startTest(totalDuration:)`
@@ -116,7 +177,7 @@ public func stop()
 Start testing for a specified total duration
 
 ``` swift
-public func startTest(totalDuration duration: Double) -> AVAudioPCMBuffer
+public func startTest(totalDuration duration: Double) -> AVAudioPCMBuffer 
 ```
 
 #### Parameters
@@ -132,7 +193,7 @@ A buffer which you can append to
 Render audio for a specific duration
 
 ``` swift
-public func render(duration: Double) -> AVAudioPCMBuffer
+public func render(duration: Double) -> AVAudioPCMBuffer 
 ```
 
 #### Parameters
@@ -143,20 +204,16 @@ public func render(duration: Double) -> AVAudioPCMBuffer
 
 Buffer of rendered audio
 
-### `setInputDevice(_:)`
+### `setDevice(_:)`
 
-Change the preferred input device, giving it one of the names from the list of available inputs.
-
-``` swift
-public static func setInputDevice(_ input: Device) throws
-```
-
-### `setOutputDevice(_:)`
+<dl>
+<dt><code>os(macOS)</code></dt>
+<dd>
 
 Change the preferred output device, giving it one of the names from the list of available output.
 
 ``` swift
-public func setOutputDevice(_ output: Device) throws
+public func setDevice(_ output: Device) throws 
 ```
 
 #### Parameters
@@ -167,12 +224,35 @@ public func setOutputDevice(_ output: Device) throws
 
 Error if the device cannot be set
 
+</dd>
+</dl>
+
+### `setInputDevice(_:)`
+
+<dl>
+<dt><code>!((os(macOS)))</code></dt>
+<dd>
+
+Change the preferred input device, giving it one of the names from the list of available inputs.
+
+``` swift
+public static func setInputDevice(_ input: Device) throws 
+```
+
+</dd>
+</dl>
+
 ### `renderToFile(_:maximumFrameCount:duration:prerender:progress:)`
 
 Render output to an AVAudioFile for a duration.
 
 ``` swift
-@available(iOS 11, macOS 10.13, tvOS 11, *) public func renderToFile(_ audioFile: AVAudioFile, maximumFrameCount: AVAudioFrameCount = 4_096, duration: Double, prerender: (() -> Void)? = nil, progress: ((Double) -> Void)? = nil) throws
+@available(iOS 11, macOS 10.13, tvOS 11, *)
+    public func renderToFile(_ audioFile: AVAudioFile,
+                             maximumFrameCount: AVAudioFrameCount = 4_096,
+                             duration: Double,
+                             prerender: (() -> Void)? = nil,
+                             progress: ((Double) -> Void)? = nil) throws 
 ```
 
 NOTE: This will NOT render sequencer content;

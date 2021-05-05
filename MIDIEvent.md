@@ -7,7 +7,7 @@
 A container for the values that define a MIDI event
 
 ``` swift
-public struct MIDIEvent: MIDIMessage
+public struct MIDIEvent: MIDIMessage 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public struct MIDIEvent: MIDIMessage
 Initialize the MIDI Event from a MIDI Packet
 
 ``` swift
-public init(packet: MIDIPacket)
+public init(packet: MIDIPacket) 
 ```
 
 #### Parameters
@@ -38,7 +38,7 @@ public init(packet: MIDIPacket)
 </dd>
 </dl>
 
-### `init(data:offset:)`
+### `init(data:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -47,7 +47,7 @@ public init(packet: MIDIPacket)
 Initialize the MIDI Event from a raw MIDIByte packet (ie. from Bluetooth)
 
 ``` swift
-public init(data: [MIDIByte], offset: MIDITimeStamp = 0)
+public init(data: [MIDIByte], timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -66,7 +66,9 @@ public init(data: [MIDIByte], offset: MIDITimeStamp = 0)
 Create note on event
 
 ``` swift
-public init(noteOn noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel)
+public init(noteOn noteNumber: MIDINoteNumber,
+                velocity: MIDIVelocity,
+                channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -87,7 +89,9 @@ public init(noteOn noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: 
 Create note off event
 
 ``` swift
-public init(noteOff noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel)
+public init(noteOff noteNumber: MIDINoteNumber,
+                velocity: MIDIVelocity,
+                channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -108,7 +112,8 @@ public init(noteOff noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel:
 Create program change event
 
 ``` swift
-public init(programChange data: MIDIByte, channel: MIDIChannel)
+public init(programChange data: MIDIByte,
+                channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -128,7 +133,9 @@ public init(programChange data: MIDIByte, channel: MIDIChannel)
 Create controller event
 
 ``` swift
-public init(controllerChange controller: MIDIByte, value: MIDIByte, channel: MIDIChannel)
+public init(controllerChange controller: MIDIByte,
+                value: MIDIByte,
+                channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -151,7 +158,7 @@ public init(controllerChange controller: MIDIByte, value: MIDIByte, channel: MID
 Internal data
 
 ``` swift
-var data
+public var data 
 ```
 
 </dd>
@@ -166,7 +173,7 @@ var data
 Position data - used for events parsed from a MIDI file
 
 ``` swift
-var positionInBeats: Double?
+public var positionInBeats: Double?
 ```
 
 </dd>
@@ -178,10 +185,25 @@ var positionInBeats: Double?
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Offset within a packet. Used mostly in receiving packets live
+Offset within a buffer. Used mostly in receiving events from an au sequencer
 
 ``` swift
-var offset: MIDITimeStamp = 0
+public var offset: MIDITimeStamp?
+```
+
+</dd>
+</dl>
+
+### `timeStamp`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+TimeStamp from packet. Used mostly in receiving packets live
+
+``` swift
+public var timeStamp: MIDITimeStamp?
 ```
 
 </dd>
@@ -196,7 +218,7 @@ var offset: MIDITimeStamp = 0
 Pretty printout
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 </dd>
@@ -211,7 +233,7 @@ var description: String
 Internal MIDIByte-sized packets - in development / not used yet
 
 ``` swift
-var internalPackets: [[MIDIByte]]
+public var internalPackets: [[MIDIByte]] 
 ```
 
 </dd>
@@ -226,7 +248,7 @@ var internalPackets: [[MIDIByte]]
 The length in bytes for this MIDI message (1 to 3 bytes)
 
 ``` swift
-var length: Int
+public var length: Int 
 ```
 
 </dd>
@@ -241,7 +263,7 @@ var length: Int
 Status
 
 ``` swift
-var status: MIDIStatus?
+public var status: MIDIStatus? 
 ```
 
 </dd>
@@ -256,7 +278,7 @@ var status: MIDIStatus?
 System Command
 
 ``` swift
-var command: MIDISystemCommand?
+public var command: MIDISystemCommand? 
 ```
 
 </dd>
@@ -271,7 +293,7 @@ var command: MIDISystemCommand?
 MIDI Channel
 
 ``` swift
-var channel: MIDIChannel?
+public var channel: MIDIChannel? 
 ```
 
 </dd>
@@ -286,7 +308,7 @@ var channel: MIDIChannel?
 MIDI Note Number
 
 ``` swift
-var noteNumber: MIDINoteNumber?
+public var noteNumber: MIDINoteNumber? 
 ```
 
 </dd>
@@ -301,7 +323,7 @@ var noteNumber: MIDINoteNumber?
 Representation of the pitchBend data as a MIDI word 0-16383
 
 ``` swift
-var pitchbendAmount: MIDIWord?
+public var pitchbendAmount: MIDIWord? 
 ```
 
 </dd>
@@ -318,7 +340,7 @@ var pitchbendAmount: MIDIWord?
 Array of MIDI events from a MIDI packet list poionter
 
 ``` swift
-public static func midiEventsFrom(packetListPointer: UnsafePointer<MIDIPacketList>) -> [MIDIEvent]
+public static func midiEventsFrom(packetListPointer: UnsafePointer<MIDIPacketList>) -> [MIDIEvent] 
 ```
 
 </dd>
@@ -333,7 +355,7 @@ public static func midiEventsFrom(packetListPointer: UnsafePointer<MIDIPacketLis
 Generate array of MIDI events from Bluetooth data
 
 ``` swift
-public static func generateFrom(bluetoothData: [MIDIByte]) -> [MIDIEvent]
+public static func generateFrom(bluetoothData: [MIDIByte]) -> [MIDIEvent] 
 ```
 
 </dd>

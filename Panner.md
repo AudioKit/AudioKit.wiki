@@ -3,12 +3,12 @@
 Stereo Panner
 
 ``` swift
-public class Panner: Node, AudioUnitContainer, Tappable, Toggleable
+public class Panner: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,10 @@ public typealias AudioUnitType = InternalAU
 Initialize this panner node
 
 ``` swift
-public init(_ input: Node, pan: AUValue = 0)
+public init(
+        _ input: Node,
+        pan: AUValue = 0
+        ) 
 ```
 
 #### Parameters
@@ -42,7 +45,7 @@ public init(_ input: Node, pan: AUValue = 0)
 Unique four-letter identifier "pan2"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -50,7 +53,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `panDef`
@@ -58,7 +61,7 @@ var internalAU: AudioUnitType?
 Specification details for pan
 
 ``` swift
-let panDef
+public static let panDef 
 ```
 
 ### `pan`
@@ -66,5 +69,5 @@ let panDef
 Panning. A value of -1 is hard left, and a value of 1 is hard right, and 0 is center.
 
 ``` swift
-var pan: AUValue
+@Parameter public var pan: AUValue
 ```

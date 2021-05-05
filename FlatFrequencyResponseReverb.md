@@ -5,12 +5,12 @@ independent and is determined by the reverberation time (defined as the time in 
 decay to 1/1000, or 60dB down from its original amplitude).  Output will begin to appear immediately.
 
 ``` swift
-public class FlatFrequencyResponseReverb: Node, AudioUnitContainer, Tappable, Toggleable
+public class FlatFrequencyResponseReverb: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -29,7 +29,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this reverb node
 
 ``` swift
-public init(_ input: Node, reverbDuration: AUValue = 0.5, loopDuration: AUValue = 0.1)
+public init(
+        _ input: Node,
+        reverbDuration: AUValue = 0.5,
+        loopDuration: AUValue = 0.1
+        ) 
 ```
 
 #### Parameters
@@ -45,7 +49,7 @@ public init(_ input: Node, reverbDuration: AUValue = 0.5, loopDuration: AUValue 
 Unique four-letter identifier "alps"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -53,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `reverbDurationDef`
@@ -61,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for reverbDuration
 
 ``` swift
-let reverbDurationDef
+public static let reverbDurationDef 
 ```
 
 ### `reverbDuration`
@@ -69,5 +73,5 @@ let reverbDurationDef
 Seconds for a signal to decay to 1/1000, or 60dB down from its original amplitude.
 
 ``` swift
-var reverbDuration: AUValue
+@Parameter public var reverbDuration: AUValue
 ```

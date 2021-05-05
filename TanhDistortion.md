@@ -3,12 +3,12 @@
 Distortion using a modified hyperbolic tangent function.
 
 ``` swift
-public class TanhDistortion: Node, AudioUnitContainer, Tappable, Toggleable
+public class TanhDistortion: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,13 @@ public typealias AudioUnitType = InternalAU
 Initialize this distortion node
 
 ``` swift
-public init(_ input: Node, pregain: AUValue = 2.0, postgain: AUValue = 0.5, positiveShapeParameter: AUValue = 0.0, negativeShapeParameter: AUValue = 0.0)
+public init(
+        _ input: Node,
+        pregain: AUValue = 2.0,
+        postgain: AUValue = 0.5,
+        positiveShapeParameter: AUValue = 0.0,
+        negativeShapeParameter: AUValue = 0.0
+        ) 
 ```
 
 #### Parameters
@@ -45,7 +51,7 @@ public init(_ input: Node, pregain: AUValue = 2.0, postgain: AUValue = 0.5, posi
 Unique four-letter identifier "dist"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -53,7 +59,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `pregainDef`
@@ -61,7 +67,7 @@ var internalAU: AudioUnitType?
 Specification details for pregain
 
 ``` swift
-let pregainDef
+public static let pregainDef 
 ```
 
 ### `pregain`
@@ -69,7 +75,7 @@ let pregainDef
 Determines gain applied to the signal before waveshaping. A value of 1 gives slight distortion.
 
 ``` swift
-var pregain: AUValue
+@Parameter public var pregain: AUValue
 ```
 
 ### `postgainDef`
@@ -77,7 +83,7 @@ var pregain: AUValue
 Specification details for postgain
 
 ``` swift
-let postgainDef
+public static let postgainDef 
 ```
 
 ### `postgain`
@@ -85,7 +91,7 @@ let postgainDef
 Gain applied after waveshaping
 
 ``` swift
-var postgain: AUValue
+@Parameter public var postgain: AUValue
 ```
 
 ### `positiveShapeParameterDef`
@@ -93,7 +99,7 @@ var postgain: AUValue
 Specification details for positiveShapeParameter
 
 ``` swift
-let positiveShapeParameterDef
+public static let positiveShapeParameterDef 
 ```
 
 ### `positiveShapeParameter`
@@ -101,7 +107,7 @@ let positiveShapeParameterDef
 Shape of the positive part of the signal. A value of 0 gets a flat clip.
 
 ``` swift
-var positiveShapeParameter: AUValue
+@Parameter public var positiveShapeParameter: AUValue
 ```
 
 ### `negativeShapeParameterDef`
@@ -109,7 +115,7 @@ var positiveShapeParameter: AUValue
 Specification details for negativeShapeParameter
 
 ``` swift
-let negativeShapeParameterDef
+public static let negativeShapeParameterDef 
 ```
 
 ### `negativeShapeParameter`
@@ -117,5 +123,5 @@ let negativeShapeParameterDef
 Like the positive shape parameter, only for the negative part.
 
 ``` swift
-var negativeShapeParameter: AUValue
+@Parameter public var negativeShapeParameter: AUValue
 ```

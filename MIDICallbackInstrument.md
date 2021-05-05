@@ -10,7 +10,7 @@ Another callback instrument, CallbackInstrument
 You will need to enable "Background Modes - Audio" in your project for this to work.
 
 ``` swift
-open class MIDICallbackInstrument: MIDIInstrument
+open class MIDICallbackInstrument: MIDIInstrument 
 ```
 
 </dd>
@@ -31,7 +31,7 @@ open class MIDICallbackInstrument: MIDIInstrument
 Initialize the callback instrument
 
 ``` swift
-public init(midiInputName: String = "AudioKit Callback Instrument", callback: MIDICallback? = nil)
+public init(midiInputName: String = "AudioKit Callback Instrument", callback: MIDICallback? = nil) 
 ```
 
 #### Parameters
@@ -53,7 +53,7 @@ public init(midiInputName: String = "AudioKit Callback Instrument", callback: MI
 All callbacks that will get triggered by MIDI events
 
 ``` swift
-var callback: MIDICallback?
+open var callback: MIDICallback?
 ```
 
 </dd>
@@ -61,7 +61,7 @@ var callback: MIDICallback?
 
 ## Methods
 
-### `start(noteNumber:velocity:channel:offset:)`
+### `start(noteNumber:velocity:channel:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -70,7 +70,10 @@ var callback: MIDICallback?
 Will trigger in response to any noteOn Message
 
 ``` swift
-open override func start(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel, offset: MIDITimeStamp = 0)
+open override func start(noteNumber: MIDINoteNumber,
+                             velocity: MIDIVelocity,
+                             channel: MIDIChannel,
+                             timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -82,7 +85,7 @@ open override func start(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, cha
 </dd>
 </dl>
 
-### `stop(noteNumber:channel:offset:)`
+### `stop(noteNumber:channel:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -91,7 +94,9 @@ open override func start(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, cha
 Will trigger in response to any noteOff Message
 
 ``` swift
-open override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel, offset: MIDITimeStamp = 0)
+open override func stop(noteNumber: MIDINoteNumber,
+                            channel: MIDIChannel,
+                            timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -103,7 +108,7 @@ open override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel, offset
 </dd>
 </dl>
 
-### `receivedMIDIController(_:value:channel:portID:offset:)`
+### `receivedMIDIController(_:value:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -112,7 +117,11 @@ open override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel, offset
 Receive a generic controller value
 
 ``` swift
-open override func receivedMIDIController(_ controller: MIDIByte, value: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID? = nil, offset: MIDITimeStamp = 0)
+open override func receivedMIDIController(_ controller: MIDIByte,
+                                              value: MIDIByte,
+                                              channel: MIDIChannel,
+                                              portID: MIDIUniqueID? = nil,
+                                              timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -121,12 +130,12 @@ open override func receivedMIDIController(_ controller: MIDIByte, value: MIDIByt
   - value: Value of this controller
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIAftertouch(noteNumber:pressure:channel:portID:offset:)`
+### `receivedMIDIAftertouch(noteNumber:pressure:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -135,7 +144,11 @@ open override func receivedMIDIController(_ controller: MIDIByte, value: MIDIByt
 Receive single note based aftertouch event
 
 ``` swift
-open override func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID? = nil, offset: MIDITimeStamp = 0)
+open override func receivedMIDIAftertouch(noteNumber: MIDINoteNumber,
+                                              pressure: MIDIByte,
+                                              channel: MIDIChannel,
+                                              portID: MIDIUniqueID? = nil,
+                                              timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -144,12 +157,12 @@ open override func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: 
   - pressure: Pressure applied to the note (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIAftertouch(_:channel:portID:offset:)`
+### `receivedMIDIAftertouch(_:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -158,7 +171,10 @@ open override func receivedMIDIAftertouch(noteNumber: MIDINoteNumber, pressure: 
 Receive global aftertouch
 
 ``` swift
-open override func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDIChannel, portID: MIDIUniqueID? = nil, offset: MIDITimeStamp = 0)
+open override func receivedMIDIAftertouch(_ pressure: MIDIByte,
+                                              channel: MIDIChannel,
+                                              portID: MIDIUniqueID? = nil,
+                                              timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -166,12 +182,12 @@ open override func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDICha
   - pressure: Pressure applied (0-127)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>
 
-### `receivedMIDIPitchWheel(_:channel:portID:offset:)`
+### `receivedMIDIPitchWheel(_:channel:portID:timeStamp:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -180,7 +196,10 @@ open override func receivedMIDIAftertouch(_ pressure: MIDIByte, channel: MIDICha
 Receive pitch wheel value
 
 ``` swift
-open override func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: MIDIChannel, portID: MIDIUniqueID? = nil, offset: MIDITimeStamp = 0)
+open override func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord,
+                                              channel: MIDIChannel,
+                                              portID: MIDIUniqueID? = nil,
+                                              timeStamp: MIDITimeStamp? = nil) 
 ```
 
 #### Parameters
@@ -188,7 +207,7 @@ open override func receivedMIDIPitchWheel(_ pitchWheelValue: MIDIWord, channel: 
   - pitchWheelValue: MIDI Pitch Wheel Value (0-16383)
   - channel: MIDI Channel (1-16)
   - portID: MIDI Unique Port ID
-  - offset: the offset in samples that this event occurs in the buffer
+  - timeStamp: MIDI Event TimeStamp
 
 </dd>
 </dl>

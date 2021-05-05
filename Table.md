@@ -3,12 +3,12 @@
 A table of values accessible as a waveform or lookup mechanism
 
 ``` swift
-public class Table: NSObject, MutableCollection, Codable
+public class Table: MutableCollection 
 ```
 
 ## Inheritance
 
-`Codable`, `MutableCollection`, `NSObject`, `RandomAccessCollection`
+`MutableCollection`, `RandomAccessCollection`
 
 ## Nested Type Aliases
 
@@ -59,7 +59,9 @@ public typealias Indices = Array<Element>.Indices
 Initialize and set up the default table
 
 ``` swift
-public init(_ type: TableType = .sine, phase: Float = 0, count: IndexDistance = 4_096)
+public init(_ type: TableType = .sine,
+                phase: Float = 0,
+                count: IndexDistance = 4_096) 
 ```
 
 #### Parameters
@@ -73,7 +75,7 @@ public init(_ type: TableType = .sine, phase: Float = 0, count: IndexDistance = 
 Create table from an array of Element
 
 ``` swift
-public init(_ content: [Element], phase: Float = 0)
+public init(_ content: [Element], phase: Float = 0) 
 ```
 
 #### Parameters
@@ -86,7 +88,7 @@ public init(_ content: [Element], phase: Float = 0)
 Create table from first channel of audio file
 
 ``` swift
-public convenience init?(file: AVAudioFile)
+public convenience init?(file: AVAudioFile) 
 ```
 
 #### Parameters
@@ -100,7 +102,7 @@ This method is intended for wavetables (i.e., 2048 or 4096 samples), not large a
 Parameters:​
 
 ``` swift
-public convenience init?(url: URL) throws
+public convenience init?(url: URL) throws 
 ```
 
   - url: URL to the file
@@ -112,7 +114,7 @@ public convenience init?(url: URL) throws
 Array of elements
 
 ``` swift
-var content
+public internal(set) var content 
 ```
 
 ### `phase`
@@ -120,7 +122,7 @@ var content
 Phase of the table
 
 ``` swift
-var phase: Float
+public var phase: Float 
 ```
 
 ### `startIndex`
@@ -128,7 +130,7 @@ var phase: Float
 Start point
 
 ``` swift
-var startIndex: Index
+public var startIndex: Index 
 ```
 
 ### `endIndex`
@@ -136,7 +138,7 @@ var startIndex: Index
 End point
 
 ``` swift
-var endIndex: Index
+public var endIndex: Index 
 ```
 
 ### `count`
@@ -144,7 +146,7 @@ var endIndex: Index
 Number of elements
 
 ``` swift
-var count: IndexDistance
+public var count: IndexDistance 
 ```
 
 ### `phaseOffset`
@@ -152,7 +154,7 @@ var count: IndexDistance
 Offset of the phase
 
 ``` swift
-var phaseOffset: Int
+public var phaseOffset: Int 
 ```
 
 ## Methods
@@ -164,7 +166,8 @@ This method outputs an array where each entry is a tuple of frequency and the ma
 This method is "pitch"-based, which is not the only way to distribute harmonics.
 
 ``` swift
-public class func harmonicPitchRange(rootFrequency: Double = 8.175_798_915_643_75, octaveStepSize: Double = 1) -> [(Double, Int)]
+public class func harmonicPitchRange(rootFrequency: Double = 8.175_798_915_643_75,
+                                         octaveStepSize: Double = 1) -> [(Double, Int)] 
 ```
 
 Parameters:
@@ -203,7 +206,9 @@ This method outputs an array where each entry is a tuple of frequency and the ma
 This method is "pitch"-based, which may not be the best way to distribute harmonics.
 
 ``` swift
-public class func harmonicFrequencyRange(f0: Double = 130.812_782_650_3, f1: Double = 2_093.004_522_404_8, wavetableCount: Int = 12) -> [(Double, Int)]
+public class func harmonicFrequencyRange(f0: Double = 130.812_782_650_3,
+                                             f1: Double = 2_093.004_522_404_8,
+                                             wavetableCount: Int = 12) -> [(Double, Int)] 
 ```
 
 The design is to create wavetables with the most harmonics for frequencies LESS THAN the frequency of the table.
@@ -222,7 +227,7 @@ Set table values to sum of sines approximating a sawtooth with harmonicCount har
 Parameters:​
 
 ``` swift
-public func sawtooth(harmonicCount: Int = 1_024, clear: Bool = true)
+public func sawtooth(harmonicCount: Int = 1_024, clear: Bool = true) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -235,7 +240,7 @@ Set table values to sum of sines approximating a square with harmonicCount harmo
 Parameters:​
 
 ``` swift
-public func square(harmonicCount: Int = 1_024, clear: Bool = true)
+public func square(harmonicCount: Int = 1_024, clear: Bool = true) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -248,7 +253,7 @@ Set table values to sum of sines approximating a triangle with harmonicCount har
 Parameters:​
 
 ``` swift
-public func triangle(harmonicCount: Int = 1_024, clear: Bool = true)
+public func triangle(harmonicCount: Int = 1_024, clear: Bool = true) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -262,7 +267,7 @@ Due to DC component, and scaling/normalizing, a "clear" parameter is not provide
 Parameters:​
 
 ``` swift
-public func pwm(harmonicCount: Int = 1_024, period: Float = 1 / 8)
+public func pwm(harmonicCount: Int = 1_024, period: Float = 1 / 8) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -274,7 +279,7 @@ public func pwm(harmonicCount: Int = 1_024, period: Float = 1 / 8)
 returns a tuple with min, max, absMax
 
 ``` swift
-public func minMax() -> (min: Float, max: Float, absMax: Float)
+public func minMax() -> (min: Float, max: Float, absMax: Float) 
 ```
 
 ### `normalize()`
@@ -282,7 +287,7 @@ public func minMax() -> (min: Float, max: Float, absMax: Float)
 In-place normalize
 
 ``` swift
-public func normalize()
+public func normalize() 
 ```
 
 ### `reverse()`
@@ -290,7 +295,7 @@ public func normalize()
 In-place reverse samples
 
 ``` swift
-public func reverse()
+public func reverse() 
 ```
 
 ### `invert()`
@@ -298,7 +303,7 @@ public func reverse()
 In-place invert samples
 
 ``` swift
-public func invert()
+public func invert() 
 ```
 
 ### `msd(t:)`
@@ -306,15 +311,76 @@ public func invert()
 compare self with t, return mean-squared distance.
 
 ``` swift
-public func msd(t: Table) -> Element
+public func msd(t: Table) -> Element 
 ```
+
+### `createInterpolatedTables(inputTables:numberOfDesiredTables:)`
+
+Create an array of a specified number of tables by interpolating between the inputted array of tables
+Parameters:​
+
+``` swift
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    public class func createInterpolatedTables(inputTables: [Table], numberOfDesiredTables: Int = 256) -> [Table] 
+```
+
+  - inputTables: tables to be interpolated between
+
+  - numberOfDesiredTables: total number of tables in resulting array
+
+### `downSampleTables(inputTables:to:)`
+
+Takes an array of tables and resamples each table to have a lesser number of samples.
+Returns an array of downsampled tables
+
+``` swift
+public class func downSampleTables(inputTables: [Table], to sampleCount: Int = 64) -> [Table] 
+```
+
+Parameters:
+
+  - inputTables: array of tables - which we can assume have a large sample count
+
+  - sampleCount: the number of floating point values to which we will downsample each Table array count
+
+### `chopAudioToTables(signal:tableLength:)`
+
+Takes a large array of floating point values and splits them up into an array of Tables.
+Returns an array of tables
+If there are extra samples at the end of the signal that are less than tableLength, they are ommitted.
+
+``` swift
+public class func chopAudioToTables(signal: [Float], tableLength: Int = 2_048) -> [Table] 
+```
+
+Parameters:
+
+  - signal: large array of floating point values
+
+  - tableLength: number of floating point values to be stored per table
+
+### `createWavetableArray(_:tableLength:)`
+
+Creates an array of tables from a url to an audio file
+
+``` swift
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    public class func createWavetableArray(_ url: URL, tableLength: Int = 2_048) -> [Table]? 
+```
+
+Parameters:
+
+  - url: URL to audio file
+
+  - tableLength: number of floating point value samples per table (Default: 2048)
 
 ### `index(before:)`
 
 Index before
 
 ``` swift
-@inline(__always) public func index(before i: Index) -> Index
+@inline(__always)
+    public func index(before i: Index) -> Index 
 ```
 
 #### Parameters
@@ -326,7 +392,8 @@ Index before
 Index after
 
 ``` swift
-@inline(__always) public func index(after i: Index) -> Index
+@inline(__always)
+    public func index(after i: Index) -> Index 
 ```
 
 #### Parameters
@@ -338,7 +405,8 @@ Index after
 Index offset from current index
 
 ``` swift
-@inline(__always) public func index(_ i: Index, offsetBy n: IndexDistance) -> Index
+@inline(__always)
+    public func index(_ i: Index, offsetBy n: IndexDistance) -> Index 
 ```
 
 #### Parameters
@@ -351,7 +419,8 @@ Index offset from current index
 Form index after current index
 
 ``` swift
-@inline(__always) public func formIndex(after i: inout Index)
+@inline(__always)
+    public func formIndex(after i: inout Index) 
 ```
 
 #### Parameters
@@ -363,7 +432,8 @@ Form index after current index
 Calculate distance from start to end indices
 
 ``` swift
-@inline(__always) public func distance(from start: Index, to end: Index) -> IndexDistance
+@inline(__always)
+    public func distance(from start: Index, to end: Index) -> IndexDistance 
 ```
 
 #### Parameters

@@ -7,12 +7,12 @@ of the “string” is controlled by the fundamentalFrequency.
 This operation can be used to simulate sympathetic resonances to an input signal.
 
 ``` swift
-public class StringResonator: Node, AudioUnitContainer, Tappable, Toggleable
+public class StringResonator: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -31,7 +31,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, fundamentalFrequency: AUValue = 100, feedback: AUValue = 0.95)
+public init(
+        _ input: Node,
+        fundamentalFrequency: AUValue = 100,
+        feedback: AUValue = 0.95
+        ) 
 ```
 
 #### Parameters
@@ -47,7 +51,7 @@ public init(_ input: Node, fundamentalFrequency: AUValue = 100, feedback: AUValu
 Unique four-letter identifier "stre"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -55,7 +59,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `fundamentalFrequencyDef`
@@ -63,7 +67,7 @@ var internalAU: AudioUnitType?
 Specification details for fundamentalFrequency
 
 ``` swift
-let fundamentalFrequencyDef
+public static let fundamentalFrequencyDef 
 ```
 
 ### `fundamentalFrequency`
@@ -71,7 +75,7 @@ let fundamentalFrequencyDef
 Fundamental frequency of string.
 
 ``` swift
-var fundamentalFrequency: AUValue
+@Parameter public var fundamentalFrequency: AUValue
 ```
 
 ### `feedbackDef`
@@ -79,7 +83,7 @@ var fundamentalFrequency: AUValue
 Specification details for feedback
 
 ``` swift
-let feedbackDef
+public static let feedbackDef 
 ```
 
 ### `feedback`
@@ -87,5 +91,5 @@ let feedbackDef
 Feedback amount (value between 0-1). A value close to 1 creates a slower decay and a more pronounced resonance. Small values may leave the input signal unaffected. Depending on the filter frequency, typical values are \> .9.
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```

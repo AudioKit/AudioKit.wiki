@@ -7,12 +7,12 @@ or 60dB down from its original amplitude). Output from a comb filter will appear
 only after loopDuration seconds.
 
 ``` swift
-public class CombFilterReverb: Node, AudioUnitContainer, Tappable, Toggleable
+public class CombFilterReverb: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -31,7 +31,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, reverbDuration: AUValue = 1.0, loopDuration: AUValue = 0.1)
+public init(
+        _ input: Node,
+        reverbDuration: AUValue = 1.0,
+        loopDuration: AUValue = 0.1
+        ) 
 ```
 
 #### Parameters
@@ -47,7 +51,7 @@ public init(_ input: Node, reverbDuration: AUValue = 1.0, loopDuration: AUValue 
 Unique four-letter identifier "comb"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -55,7 +59,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `reverbDurationDef`
@@ -63,7 +67,7 @@ var internalAU: AudioUnitType?
 Specification details for reverbDuration
 
 ``` swift
-let reverbDurationDef
+public static let reverbDurationDef 
 ```
 
 ### `reverbDuration`
@@ -71,5 +75,5 @@ let reverbDurationDef
 The time in seconds for a signal to decay to 1/1000, or 60dB from its original amplitude. (aka RT-60).
 
 ``` swift
-var reverbDuration: AUValue
+@Parameter public var reverbDuration: AUValue
 ```

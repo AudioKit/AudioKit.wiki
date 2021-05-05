@@ -3,7 +3,7 @@
 AudioKit version of Apple's Reverb Audio Unit
 
 ``` swift
-public class Reverb: Node, Toggleable
+public class Reverb: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class Reverb: Node, Toggleable
 Initialize the reverb node
 
 ``` swift
-public init(_ input: Node, dryWetMix: AUValue = 0.5)
+public init(_ input: Node, dryWetMix: AUValue = 0.5) 
 ```
 
 #### Parameters
@@ -32,7 +32,7 @@ public init(_ input: Node, dryWetMix: AUValue = 0.5)
 Dry/Wet Mix (Default 0.5)
 
 ``` swift
-var dryWetMix: AUValue = 0.5
+public var dryWetMix: AUValue = 0.5 
 ```
 
 ### `isStarted`
@@ -40,7 +40,7 @@ var dryWetMix: AUValue = 0.5
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -50,7 +50,7 @@ var isStarted = true
 Load an Apple Factory Preset
 
 ``` swift
-public func loadFactoryPreset(_ preset: AVAudioUnitReverbPreset)
+public func loadFactoryPreset(_ preset: AVAudioUnitReverbPreset) 
 ```
 
 ### `start()`
@@ -58,7 +58,7 @@ public func loadFactoryPreset(_ preset: AVAudioUnitReverbPreset)
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -66,5 +66,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

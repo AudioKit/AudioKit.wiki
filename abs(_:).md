@@ -3,7 +3,7 @@
 Performs absolute value on the operation
 
 ``` swift
-public func abs(_ parameter: Operation) -> Operation
+public func abs(_ parameter: Operation) -> Operation 
 ```
 
 ## Parameters

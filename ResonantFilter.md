@@ -3,12 +3,12 @@
 The output for reson appears to be very hot, so take caution when using this module.
 
 ``` swift
-public class ResonantFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class ResonantFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, frequency: AUValue = 4_000.0, bandwidth: AUValue = 1_000.0)
+public init(
+        _ input: Node,
+        frequency: AUValue = 4_000.0,
+        bandwidth: AUValue = 1_000.0
+        ) 
 ```
 
 #### Parameters
@@ -43,7 +47,7 @@ public init(_ input: Node, frequency: AUValue = 4_000.0, bandwidth: AUValue = 1_
 Unique four-letter identifier "resn"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -51,7 +55,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -59,7 +63,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -67,7 +71,7 @@ let frequencyDef
 Center frequency of the filter, or frequency position of the peak response.
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `bandwidthDef`
@@ -75,7 +79,7 @@ var frequency: AUValue
 Specification details for bandwidth
 
 ``` swift
-let bandwidthDef
+public static let bandwidthDef 
 ```
 
 ### `bandwidth`
@@ -83,5 +87,5 @@ let bandwidthDef
 Bandwidth of the filter.
 
 ``` swift
-var bandwidth: AUValue
+@Parameter public var bandwidth: AUValue
 ```

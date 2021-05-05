@@ -3,7 +3,7 @@
 Denominator of the time signature
 
 ``` swift
-public enum TimeSignatureBottomValue
+public enum TimeSignatureBottomValue: UInt8 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public enum TimeSignatureBottomValue
 According to MIDI spec, second byte is log base 2 of time signature 'denominator'
 
 ``` swift
-case two
+case two = 1
 ```
 
 ### `four`
@@ -25,7 +25,7 @@ case two
 According to MIDI spec, second byte is log base 2 of time signature 'denominator'
 
 ``` swift
-case four
+case four = 2
 ```
 
 ### `eight`
@@ -33,7 +33,7 @@ case four
 According to MIDI spec, second byte is log base 2 of time signature 'denominator'
 
 ``` swift
-case eight
+case eight = 3
 ```
 
 ### `sixteen`
@@ -41,5 +41,5 @@ case eight
 According to MIDI spec, second byte is log base 2 of time signature 'denominator'
 
 ``` swift
-case sixteen
+case sixteen = 4
 ```

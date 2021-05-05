@@ -3,7 +3,7 @@
 MIDI System Exclusive Message
 
 ``` swift
-public struct MIDISysExMessage: MIDIMessage
+public struct MIDISysExMessage: MIDIMessage 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct MIDISysExMessage: MIDIMessage
 Initialize with bytes
 
 ``` swift
-public init?(bytes: [MIDIByte])
+public init?(bytes: [MIDIByte]) 
 ```
 
 #### Parameters
@@ -31,7 +31,7 @@ public init?(bytes: [MIDIByte])
 Data in bytes
 
 ``` swift
-let data: [MIDIByte]
+public let data: [MIDIByte]
 ```
 
 ### `length`
@@ -39,7 +39,7 @@ let data: [MIDIByte]
 Length of sysex message
 
 ``` swift
-let length: Int
+public let length: Int
 ```
 
 ### `description`
@@ -47,5 +47,5 @@ let length: Int
 Pretty printout
 
 ``` swift
-var description: String
+public var description: String 
 ```

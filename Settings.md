@@ -3,7 +3,7 @@
 Global settings for AudioKit
 
 ``` swift
-public class Settings: NSObject
+public class Settings: NSObject 
 ```
 
 ## Inheritance
@@ -21,7 +21,7 @@ public class Settings: NSObject
 Global audio format AudioKit will default to for new objects and connections
 
 ``` swift
-var audioFormat = defaultAudioFormat
+public static var audioFormat = defaultAudioFormat 
 ```
 
 </dd>
@@ -36,7 +36,7 @@ var audioFormat = defaultAudioFormat
 Whether haptics and system sounds are played while a microphone is setup or recording is active
 
 ``` swift
-var allowHapticsAndSystemSoundsDuringRecording: Bool = false
+public static var allowHapticsAndSystemSoundsDuringRecording: Bool = false 
 ```
 
 </dd>
@@ -51,145 +51,7 @@ var allowHapticsAndSystemSoundsDuringRecording: Bool = false
 Enable AudioKit AVAudioSession Category Management
 
 ``` swift
-var disableAVAudioSessionCategoryManagement: Bool = false
-```
-
-</dd>
-</dl>
-
-### `disableAudioSessionDeactivationOnStop`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-If set to true, AudioKit will not deactivate the AVAudioSession when stopping
-
-``` swift
-var disableAudioSessionDeactivationOnStop: Bool = false
-```
-
-</dd>
-</dl>
-
-### `enableRouteChangeHandling`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-If set to false, AudioKit will not handle the AVAudioSession route change
-notification (AVAudioSessionRouteChange) and will not restart the AVAudioEngine
-instance when such notifications are posted. The developer can instead subscribe
-to these notifications and restart AudioKit after rebuilding their audio chain.
-
-``` swift
-var enableRouteChangeHandling: Bool = true
-```
-
-</dd>
-</dl>
-
-### `playbackWhileMuted`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Whether to allow audio playback to override the mute setting
-
-``` swift
-var playbackWhileMuted: Bool = false
-```
-
-</dd>
-</dl>
-
-### `mixWithOthers`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Whether we will allow our audio to mix with other applications
-
-``` swift
-var mixWithOthers: Bool = true
-```
-
-</dd>
-</dl>
-
-### `defaultToSpeaker`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Whether to output to the speaker (rather than receiver) when audio input is enabled
-
-``` swift
-var defaultToSpeaker: Bool = false
-```
-
-</dd>
-</dl>
-
-### `useBluetooth`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Whether to use bluetooth when audio input is enabled
-
-``` swift
-var useBluetooth: Bool = false
-```
-
-</dd>
-</dl>
-
-### `allowAirPlay`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Whether AirPlay is enabled when audio input is enabled
-
-``` swift
-var allowAirPlay: Bool = false
-```
-
-</dd>
-</dl>
-
-### `bluetoothOptions`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Additional control over the options to use for bluetooth
-
-``` swift
-var bluetoothOptions: AVAudioSession.CategoryOptions = []
-```
-
-</dd>
-</dl>
-
-### `enableEchoCancellation`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Enable / disable voice processing (echo canellation)
-
-``` swift
-var enableEchoCancellation: Bool = false
+public static var disableAVAudioSessionCategoryManagement: Bool = false
 ```
 
 </dd>
@@ -205,7 +67,7 @@ The hardware ioBufferDuration. Setting this will request the new value, getting
 will query the hardware.
 
 ``` swift
-var ioBufferDuration: Double
+public static var ioBufferDuration: Double 
 ```
 
 </dd>
@@ -224,7 +86,7 @@ the app is in, or entering, a background state. This can help prevent a potentia
 AudioEngine to attempt to start while the app is not active and background audio is not supported.
 
 ``` swift
-let appSupportsBackgroundAudio = (
+public static let appSupportsBackgroundAudio = (
             Bundle.main.infoDictionary?["UIBackgroundModes"] as? [String])?.contains("audio") ?? false
 ```
 
@@ -240,7 +102,7 @@ let appSupportsBackgroundAudio = (
 Shortcut for AVAudioSession.sharedInstance()
 
 ``` swift
-let session
+public static let session 
 ```
 
 </dd>
@@ -256,7 +118,7 @@ Checks if headphones are connected
 Returns true if headPhones are connected, otherwise return false
 
 ``` swift
-var headPhonesPlugged: Bool
+public static var headPhonesPlugged: Bool 
 ```
 
 </dd>
@@ -271,7 +133,7 @@ var headPhonesPlugged: Bool
 Global audio format AudioKit will default to for new objects and connections
 
 ``` swift
-var audioFormat = defaultAudioFormat
+public static var audioFormat = defaultAudioFormat
 ```
 
 </dd>
@@ -282,7 +144,7 @@ var audioFormat = defaultAudioFormat
 Defaul t audio format
 
 ``` swift
-let defaultAudioFormat = AVAudioFormat(standardFormatWithSampleRate: 44_100,
+public static let defaultAudioFormat = AVAudioFormat(standardFormatWithSampleRate: 44_100,
                                                          channels: 2) ?? AVAudioFormat()
 ```
 
@@ -292,7 +154,7 @@ The sample rate in Hertz, default is 44100 kHz. Set a new audioFormat if you wan
 See audioFormat. This is the format that is used for node connections.
 
 ``` swift
-var sampleRate: Double
+public static var sampleRate: Double 
 ```
 
 ### `channelCount`
@@ -300,23 +162,7 @@ var sampleRate: Double
 Number of audio channels:​ 2 for stereo, 1 for mono
 
 ``` swift
-var channelCount: UInt32
-```
-
-### `audioInputEnabled`
-
-Whether we should be listening to audio input (microphone)
-
-``` swift
-var audioInputEnabled: Bool = false
-```
-
-### `notificationsEnabled`
-
-Allows AudioKit to send Notifications
-
-``` swift
-var notificationsEnabled: Bool = false
+public static var channelCount: UInt32 
 ```
 
 ### `bufferLength`
@@ -325,7 +171,7 @@ AudioKit buffer length is set using Settings.bufferLength
 default is .VeryLong for a buffer set to 2 power 10 = 1024 samples (232 ms)
 
 ``` swift
-var bufferLength: BufferLength = .veryLong
+public static var bufferLength: BufferLength = .veryLong
 ```
 
 ### `recordingBufferLength`
@@ -336,7 +182,7 @@ in Apple's doc :​ "The requested size of the incoming buffers. The implementat
 So setting this value may have no effect (depending on the hardware device ?)
 
 ``` swift
-var recordingBufferLength: BufferLength = .veryLong
+public static var recordingBufferLength: BufferLength = .veryLong
 ```
 
 ### `fixTruncatedRecordings`
@@ -347,7 +193,7 @@ If set to false (the default value) , stopping record will be immediate,
 even if the last audio frames haven't been recorded to file yet.
 
 ``` swift
-var fixTruncatedRecordings = false
+public static var fixTruncatedRecordings = false
 ```
 
 ### `enableLogging`
@@ -355,18 +201,7 @@ var fixTruncatedRecordings = false
 Turn on or off AudioKit logging
 
 ``` swift
-var enableLogging: Bool = true
-```
-
-### `enableConfigurationChangeHandling`
-
-If set to false, AudioKit will not handle the AVAudioSession category change
-notification (AVAudioEngineConfigurationChange) and will not restart the AVAudioEngine
-instance when such notifications are posted. The developer can instead subscribe
-to these notifications and restart AudioKit after rebuiling their audio chain.
-
-``` swift
-var enableConfigurationChangeHandling: Bool = true
+public static var enableLogging: Bool = true
 ```
 
 ## Methods
@@ -380,7 +215,7 @@ var enableConfigurationChangeHandling: Bool = true
 Convenience method accessible from Objective-C
 
 ``` swift
-public static func setSession(category: SessionCategory, options: UInt) throws
+public static func setSession(category: SessionCategory, options: UInt) throws 
 ```
 
 </dd>
@@ -395,37 +230,8 @@ public static func setSession(category: SessionCategory, options: UInt) throws
 Set the audio session type
 
 ``` swift
-public static func setSession(category: SessionCategory, with options: AVAudioSession.CategoryOptions = []) throws
-```
-
-</dd>
-</dl>
-
-### `computedSessionCategory()`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Computed Session Category
-
-``` swift
-public static func computedSessionCategory() -> SessionCategory
-```
-
-</dd>
-</dl>
-
-### `computedSessionOptions()`
-
-<dl>
-<dt><code>!os(macOS)</code></dt>
-<dd>
-
-Computed Session Options
-
-``` swift
-public static func computedSessionOptions() -> AVAudioSession.CategoryOptions
+public static func setSession(category: SessionCategory,
+                                      with options: AVAudioSession.CategoryOptions = []) throws 
 ```
 
 </dd>
@@ -441,7 +247,7 @@ The hardware ioBufferDuration. Setting this will request the new value, getting
 will query the hardware.
 
 ``` swift
-public static func getIOBufferDuration(engine: AVAudioEngine) -> Double
+public static func getIOBufferDuration(engine: AVAudioEngine) -> Double 
 ```
 
 </dd>

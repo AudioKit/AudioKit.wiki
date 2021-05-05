@@ -3,7 +3,8 @@
 Wraps NodeParameter so we can easily assign values to it.
 
 ``` swift
-@propertyWrapper public struct Parameter<Value: NodeParameterType>: ParameterBase
+@propertyWrapper
+public struct Parameter<Value: NodeParameterType>: ParameterBase 
 ```
 
 Instead of`osc.frequency.value = 440`, we have `osc.frequency = 440`
@@ -24,7 +25,7 @@ because we don't yet have an underlying AUParameter.
 
 ## Inheritance
 
-`ParameterBase`
+[`ParameterBase`](./ParameterBase)
 
 ## Initializers
 
@@ -33,7 +34,7 @@ because we don't yet have an underlying AUParameter.
 Empty initializer
 
 ``` swift
-public init()
+public init() 
 ```
 
 ## Properties
@@ -43,7 +44,7 @@ public init()
 Get the wrapped value
 
 ``` swift
-var wrappedValue: Value
+public var wrappedValue: Value 
 ```
 
 ### `projectedValue`
@@ -51,5 +52,5 @@ var wrappedValue: Value
 Get the projected value
 
 ``` swift
-var projectedValue: NodeParameter
+public var projectedValue: NodeParameter 
 ```

@@ -3,7 +3,7 @@
 Sequencer based on tried-and-true CoreAudio/MIDI Sequencing
 
 ``` swift
-open class AppleSequencer: NSObject
+open class AppleSequencer: NSObject 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ open class AppleSequencer: NSObject
 Sequencer Initialization
 
 ``` swift
-override public init()
+override public init() 
 ```
 
 ### `init(filename:)`
@@ -25,7 +25,7 @@ override public init()
 Initialize the sequence with a MIDI file
 
 ``` swift
-public convenience init(filename: String)
+public convenience init(filename: String) 
 ```
 
 #### Parameters
@@ -37,7 +37,7 @@ public convenience init(filename: String)
 Initialize the sequence with a MIDI file
 
 ``` swift
-public convenience init(fromURL fileURL: URL)
+public convenience init(fromURL fileURL: URL) 
 ```
 
 #### Parameters
@@ -49,7 +49,7 @@ public convenience init(fromURL fileURL: URL)
 Initialize the sequence with a MIDI file data representation
 
 ``` swift
-public convenience init(fromData data: Data)
+public convenience init(fromData data: Data) 
 ```
 
 #### Parameters
@@ -63,7 +63,7 @@ public convenience init(fromData data: Data)
 Music sequence
 
 ``` swift
-var sequence: MusicSequence?
+open var sequence: MusicSequence?
 ```
 
 ### `sequencePointer`
@@ -71,7 +71,7 @@ var sequence: MusicSequence?
 Pointer to Music Sequence
 
 ``` swift
-var sequencePointer: UnsafeMutablePointer<MusicSequence>?
+open var sequencePointer: UnsafeMutablePointer<MusicSequence>?
 ```
 
 ### `tracks`
@@ -79,7 +79,7 @@ var sequencePointer: UnsafeMutablePointer<MusicSequence>?
 Array of AudioKit Music Tracks
 
 ``` swift
-var tracks
+open var tracks 
 ```
 
 ### `loopEnabled`
@@ -87,7 +87,7 @@ var tracks
 Loop control
 
 ``` swift
-var loopEnabled: Bool = false
+open private(set) var loopEnabled: Bool = false
 ```
 
 ### `length`
@@ -95,7 +95,7 @@ var loopEnabled: Bool = false
 Length of longest track in the sequence
 
 ``` swift
-var length: Duration
+open var length: Duration 
 ```
 
 ### `rate`
@@ -103,7 +103,7 @@ var length: Duration
 Rate relative to the default tempo (BPM) of the track
 
 ``` swift
-var rate: Double
+open var rate: Double 
 ```
 
 ### `tempo`
@@ -114,7 +114,7 @@ If the sequence is not started, it returns default 120
 A sequence may contain several tempo events.
 
 ``` swift
-var tempo: Double
+open var tempo: Double 
 ```
 
 ### `allTempoEvents`
@@ -123,7 +123,7 @@ returns an array of (MusicTimeStamp, bpm) tuples
 for all tempo events on the tempo track
 
 ``` swift
-var allTempoEvents: [(MusicTimeStamp, Double)]
+open var allTempoEvents: [(MusicTimeStamp, Double)] 
 ```
 
 ### `allTimeSignatureEvents`
@@ -131,7 +131,7 @@ var allTempoEvents: [(MusicTimeStamp, Double)]
 Return and array of (MusicTimeStamp, TimeSignature) tuples
 
 ``` swift
-var allTimeSignatureEvents: [(MusicTimeStamp, TimeSignature)]
+open var allTimeSignatureEvents: [(MusicTimeStamp, TimeSignature)] 
 ```
 
 ### `isPlaying`
@@ -139,7 +139,7 @@ var allTimeSignatureEvents: [(MusicTimeStamp, TimeSignature)]
 Wheter or not the sequencer is currently playing
 
 ``` swift
-var isPlaying: Bool
+open var isPlaying: Bool 
 ```
 
 ### `currentPosition`
@@ -147,7 +147,7 @@ var isPlaying: Bool
 Current Time
 
 ``` swift
-var currentPosition: Duration
+open var currentPosition: Duration 
 ```
 
 ### `currentRelativePosition`
@@ -155,7 +155,7 @@ var currentPosition: Duration
 Current Time relative to sequencer length
 
 ``` swift
-var currentRelativePosition: Duration
+open var currentRelativePosition: Duration 
 ```
 
 ### `trackCount`
@@ -163,7 +163,7 @@ var currentRelativePosition: Duration
 Track count
 
 ``` swift
-var trackCount: Int
+open var trackCount: Int 
 ```
 
 ### `timeResolution`
@@ -171,7 +171,7 @@ var trackCount: Int
 Time Resolution, i.e., Pulses per quarter note
 
 ``` swift
-var timeResolution: UInt32
+open var timeResolution: UInt32 
 ```
 
 ## Methods
@@ -183,7 +183,7 @@ startup latency. If you call `play` without first calling this function, the seq
 call this function before beginning playback.
 
 ``` swift
-public func preroll()
+public func preroll() 
 ```
 
 ### `toggleLoop()`
@@ -191,7 +191,7 @@ public func preroll()
 Set loop functionality of entire sequence
 
 ``` swift
-public func toggleLoop()
+public func toggleLoop() 
 ```
 
 ### `enableLooping()`
@@ -199,7 +199,7 @@ public func toggleLoop()
 Enable looping for all tracks - loops entire sequence
 
 ``` swift
-public func enableLooping()
+public func enableLooping() 
 ```
 
 ### `enableLooping(_:)`
@@ -207,7 +207,7 @@ public func enableLooping()
 Enable looping for all tracks with specified length
 
 ``` swift
-public func enableLooping(_ loopLength: Duration)
+public func enableLooping(_ loopLength: Duration) 
 ```
 
 #### Parameters
@@ -219,7 +219,7 @@ public func enableLooping(_ loopLength: Duration)
 Disable looping for all tracks
 
 ``` swift
-public func disableLooping()
+public func disableLooping() 
 ```
 
 ### `setLoopInfo(_:numberOfLoops:)`
@@ -227,7 +227,7 @@ public func disableLooping()
 Set looping duration and count for all tracks
 
 ``` swift
-public func setLoopInfo(_ duration: Duration, numberOfLoops: Int)
+public func setLoopInfo(_ duration: Duration, numberOfLoops: Int) 
 ```
 
 #### Parameters
@@ -240,7 +240,7 @@ public func setLoopInfo(_ duration: Duration, numberOfLoops: Int)
 Set length of all tracks
 
 ``` swift
-public func setLength(_ length: Duration)
+public func setLength(_ length: Duration) 
 ```
 
 #### Parameters
@@ -252,7 +252,7 @@ public func setLength(_ length: Duration)
 Set the rate of the sequencer
 
 ``` swift
-public func setRate(_ rate: Double)
+public func setRate(_ rate: Double) 
 ```
 
 #### Parameters
@@ -265,7 +265,7 @@ Clears all existing tempo events and adds single tempo event at start
 Will also adjust the tempo immediately if sequence is playing when called
 
 ``` swift
-public func setTempo(_ bpm: Double)
+public func setTempo(_ bpm: Double) 
 ```
 
 ### `addTempoEventAt(tempo:position:)`
@@ -273,7 +273,7 @@ public func setTempo(_ bpm: Double)
 Add a  tempo change to the score
 
 ``` swift
-public func addTempoEventAt(tempo bpm: Double, position: Duration)
+public func addTempoEventAt(tempo bpm: Double, position: Duration) 
 ```
 
 #### Parameters
@@ -286,7 +286,7 @@ public func addTempoEventAt(tempo bpm: Double, position: Duration)
 returns the tempo at a given position in beats
 
 ``` swift
-public func getTempo(at position: MusicTimeStamp) -> Double
+public func getTempo(at position: MusicTimeStamp) -> Double 
 ```
 
 if there is more than one event precisely at the requested position
@@ -302,7 +302,7 @@ Will return default 120 if there is no tempo event at or before position
 returns the time signature at a given position in beats
 
 ``` swift
-public func getTimeSignature(at position: MusicTimeStamp) -> TimeSignature
+public func getTimeSignature(at position: MusicTimeStamp) -> TimeSignature 
 ```
 
 If there is more than one event precisely at the requested position
@@ -319,7 +319,11 @@ Add a time signature event to start of tempo track
 NB:​ will affect MIDI file layout but NOT sequencer playback
 
 ``` swift
-public func addTimeSignatureEvent(at timeStamp: MusicTimeStamp = 0.0, timeSignature: TimeSignature, ticksPerMetronomeClick: MIDIByte = 24, thirtySecondNotesPerQuarter: MIDIByte = 8, clearExistingEvents: Bool = true)
+public func addTimeSignatureEvent(at timeStamp: MusicTimeStamp = 0.0,
+                                      timeSignature: TimeSignature,
+                                      ticksPerMetronomeClick: MIDIByte = 24,
+                                      thirtySecondNotesPerQuarter: MIDIByte = 8,
+                                      clearExistingEvents: Bool = true) 
 ```
 
 #### Parameters
@@ -335,7 +339,7 @@ public func addTimeSignatureEvent(at timeStamp: MusicTimeStamp = 0.0, timeSignat
 Convert seconds into Duration
 
 ``` swift
-public func duration(seconds: Double) -> Duration
+public func duration(seconds: Double) -> Duration 
 ```
 
 #### Parameters
@@ -347,7 +351,7 @@ public func duration(seconds: Double) -> Duration
 Convert beats into seconds
 
 ``` swift
-public func seconds(duration: Duration) -> Double
+public func seconds(duration: Duration) -> Double 
 ```
 
 #### Parameters
@@ -359,7 +363,7 @@ public func seconds(duration: Duration) -> Double
 Play the sequence
 
 ``` swift
-public func play()
+public func play() 
 ```
 
 ### `stop()`
@@ -367,7 +371,7 @@ public func play()
 Stop the sequence
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 ### `rewind()`
@@ -375,7 +379,7 @@ public func stop()
 Rewind the sequence
 
 ``` swift
-public func rewind()
+public func rewind() 
 ```
 
 ### `loadMIDIFile(_:)`
@@ -383,7 +387,7 @@ public func rewind()
 Load a MIDI file from the bundle (removes old tracks, if present)
 
 ``` swift
-public func loadMIDIFile(_ filename: String)
+public func loadMIDIFile(_ filename: String) 
 ```
 
 ### `loadMIDIFile(fromURL:)`
@@ -391,7 +395,7 @@ public func loadMIDIFile(_ filename: String)
 Load a MIDI file given a URL (removes old tracks, if present)
 
 ``` swift
-public func loadMIDIFile(fromURL fileURL: URL)
+public func loadMIDIFile(fromURL fileURL: URL) 
 ```
 
 ### `loadMIDIFile(fromData:)`
@@ -399,7 +403,7 @@ public func loadMIDIFile(fromURL fileURL: URL)
 Load a MIDI file given its data representation (removes old tracks, if present)
 
 ``` swift
-public func loadMIDIFile(fromData data: Data)
+public func loadMIDIFile(fromData data: Data) 
 ```
 
 ### `addMIDIFileTracks(_:useExistingSequencerLength:)`
@@ -407,7 +411,7 @@ public func loadMIDIFile(fromData data: Data)
 Add tracks from MIDI file to existing sequencer
 
 ``` swift
-public func addMIDIFileTracks(_ filename: String, useExistingSequencerLength: Bool = true)
+public func addMIDIFileTracks(_ filename: String, useExistingSequencerLength: Bool = true) 
 ```
 
 Will copy only MIDINoteMessage events
@@ -422,7 +426,7 @@ Will copy only MIDINoteMessage events
 Add tracks from MIDI file to existing sequencer
 
 ``` swift
-public func addMIDIFileTracks(_ url: URL, useExistingSequencerLength: Bool = true)
+public func addMIDIFileTracks(_ url: URL, useExistingSequencerLength: Bool = true) 
 ```
 
 Will copy only MIDINoteMessage events
@@ -437,7 +441,7 @@ Will copy only MIDINoteMessage events
 Get a new track
 
 ``` swift
-public func newTrack(_ name: String = "Unnamed") -> MusicTrackManager?
+public func newTrack(_ name: String = "Unnamed") -> MusicTrackManager? 
 ```
 
 ### `deleteTrack(trackIndex:)`
@@ -446,7 +450,7 @@ Delete track and remove it from the sequence
 Not to be used during playback
 
 ``` swift
-public func deleteTrack(trackIndex: Int)
+public func deleteTrack(trackIndex: Int) 
 ```
 
 ### `clearRange(start:duration:)`
@@ -454,7 +458,7 @@ public func deleteTrack(trackIndex: Int)
 Clear all non-tempo events from all tracks within the specified range
 
 ``` swift
-public func clearRange(start: Duration, duration: Duration)
+public func clearRange(start: Duration, duration: Duration) 
 ```
 
 #### Parameters
@@ -467,7 +471,7 @@ public func clearRange(start: Duration, duration: Duration)
 Set the music player time directly
 
 ``` swift
-public func setTime(_ time: MusicTimeStamp)
+public func setTime(_ time: MusicTimeStamp) 
 ```
 
 #### Parameters
@@ -479,7 +483,7 @@ public func setTime(_ time: MusicTimeStamp)
 Generate NSData from the sequence
 
 ``` swift
-public func genData() -> Data?
+public func genData() -> Data? 
 ```
 
 ### `debug()`
@@ -487,7 +491,7 @@ public func genData() -> Data?
 Print sequence to console
 
 ``` swift
-public func debug()
+public func debug() 
 ```
 
 ### `setGlobalMIDIOutput(_:)`
@@ -495,7 +499,8 @@ public func debug()
 Set the midi output for all tracks
 
 ``` swift
-@available(tvOS 12.0, *) public func setGlobalMIDIOutput(_ midiEndpoint: MIDIEndpointRef)
+@available(tvOS 12.0, *)
+    public func setGlobalMIDIOutput(_ midiEndpoint: MIDIEndpointRef) 
 ```
 
 ### `nearestQuantizedPosition(quantizationInBeats:)`
@@ -503,7 +508,7 @@ Set the midi output for all tracks
 Nearest time of quantized beat
 
 ``` swift
-public func nearestQuantizedPosition(quantizationInBeats: Double) -> Duration
+public func nearestQuantizedPosition(quantizationInBeats: Double) -> Duration 
 ```
 
 ### `previousQuantizedPosition(quantizationInBeats:)`
@@ -511,7 +516,7 @@ public func nearestQuantizedPosition(quantizationInBeats: Double) -> Duration
 The last quantized beat
 
 ``` swift
-public func previousQuantizedPosition(quantizationInBeats: Double) -> Duration
+public func previousQuantizedPosition(quantizationInBeats: Double) -> Duration 
 ```
 
 ### `nextQuantizedPosition(quantizationInBeats:)`
@@ -519,5 +524,5 @@ public func previousQuantizedPosition(quantizationInBeats: Double) -> Duration
 Next quantized beat
 
 ``` swift
-public func nextQuantizedPosition(quantizationInBeats: Double) -> Duration
+public func nextQuantizedPosition(quantizationInBeats: Double) -> Duration 
 ```

@@ -4,12 +4,12 @@ These filters are Butterworth second-order IIR filters.
 They offer an almost flat passband and very good precision and stopband attenuation.
 
 ``` swift
-public class BandRejectButterworthFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class BandRejectButterworthFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, centerFrequency: AUValue = 3_000.0, bandwidth: AUValue = 2_000.0)
+public init(
+        _ input: Node,
+        centerFrequency: AUValue = 3_000.0,
+        bandwidth: AUValue = 2_000.0
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +48,7 @@ public init(_ input: Node, centerFrequency: AUValue = 3_000.0, bandwidth: AUValu
 Unique four-letter identifier "btbr"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +56,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `centerFrequencyDef`
@@ -60,7 +64,7 @@ var internalAU: AudioUnitType?
 Specification details for centerFrequency
 
 ``` swift
-let centerFrequencyDef
+public static let centerFrequencyDef 
 ```
 
 ### `centerFrequency`
@@ -68,7 +72,7 @@ let centerFrequencyDef
 Center frequency. (in Hertz)
 
 ``` swift
-var centerFrequency: AUValue
+@Parameter public var centerFrequency: AUValue
 ```
 
 ### `bandwidthDef`
@@ -76,7 +80,7 @@ var centerFrequency: AUValue
 Specification details for bandwidth
 
 ``` swift
-let bandwidthDef
+public static let bandwidthDef 
 ```
 
 ### `bandwidth`
@@ -84,5 +88,5 @@ let bandwidthDef
 Bandwidth. (in Hertz)
 
 ``` swift
-var bandwidth: AUValue
+@Parameter public var bandwidth: AUValue
 ```

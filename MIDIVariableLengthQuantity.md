@@ -3,7 +3,7 @@
 MIDI Varialbe Length Quantity
 
 ``` swift
-public struct MIDIVariableLengthQuantity
+public struct MIDIVariableLengthQuantity 
 ```
 
 ## Initializers
@@ -13,7 +13,7 @@ public struct MIDIVariableLengthQuantity
 Initialize from bytes
 
 ``` swift
-public init?(fromBytes data: ArraySlice<MIDIByte>)
+public init?(fromBytes data: ArraySlice<MIDIByte>) 
 ```
 
 #### Parameters
@@ -25,7 +25,7 @@ public init?(fromBytes data: ArraySlice<MIDIByte>)
 Initialize from arry
 
 ``` swift
-public init?(fromBytes data: [MIDIByte])
+public init?(fromBytes data: [MIDIByte]) 
 ```
 
 #### Parameters
@@ -39,7 +39,7 @@ public init?(fromBytes data: [MIDIByte])
 Data in bytes
 
 ``` swift
-let data: [MIDIByte]
+public let data: [MIDIByte]
 ```
 
 ### `length`
@@ -47,7 +47,7 @@ let data: [MIDIByte]
 Length of the quantity
 
 ``` swift
-var length: Int
+public var length: Int 
 ```
 
 ### `quantity`
@@ -55,7 +55,7 @@ var length: Int
 Quantity
 
 ``` swift
-var quantity: UInt32
+public var quantity: UInt32 
 ```
 
 ## Methods
@@ -65,7 +65,7 @@ var quantity: UInt32
 Read from array of MIDI Bytes
 
 ``` swift
-public static func read(bytes: [MIDIByte]) -> (Int, UInt32)
+public static func read(bytes: [MIDIByte]) -> (Int, UInt32) 
 ```
 
 #### Parameters

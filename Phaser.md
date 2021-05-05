@@ -3,12 +3,12 @@
 This is a stereo phaser, generated from Faust code taken from the Guitarix project.
 
 ``` swift
-public class Phaser: Node, AudioUnitContainer, Tappable, Toggleable
+public class Phaser: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,18 @@ public typealias AudioUnitType = InternalAU
 Initialize this phaser node
 
 ``` swift
-public init(_ input: Node, notchMinimumFrequency: AUValue = 100, notchMaximumFrequency: AUValue = 800, notchWidth: AUValue = 1_000, notchFrequency: AUValue = 1.5, vibratoMode: AUValue = 1, depth: AUValue = 1, feedback: AUValue = 0, inverted: AUValue = 0, lfoBPM: AUValue = 30)
+public init(
+        _ input: Node,
+        notchMinimumFrequency: AUValue = 100,
+        notchMaximumFrequency: AUValue = 800,
+        notchWidth: AUValue = 1_000,
+        notchFrequency: AUValue = 1.5,
+        vibratoMode: AUValue = 1,
+        depth: AUValue = 1,
+        feedback: AUValue = 0,
+        inverted: AUValue = 0,
+        lfoBPM: AUValue = 30
+        ) 
 ```
 
 #### Parameters
@@ -50,7 +61,7 @@ public init(_ input: Node, notchMinimumFrequency: AUValue = 100, notchMaximumFre
 Unique four-letter identifier "phas"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -58,7 +69,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `notchMinimumFrequencyDef`
@@ -66,7 +77,7 @@ var internalAU: AudioUnitType?
 Specification details for notchMinimumFrequency
 
 ``` swift
-let notchMinimumFrequencyDef
+public static let notchMinimumFrequencyDef 
 ```
 
 ### `notchMinimumFrequency`
@@ -74,7 +85,7 @@ let notchMinimumFrequencyDef
 Notch Minimum Frequency
 
 ``` swift
-var notchMinimumFrequency: AUValue
+@Parameter public var notchMinimumFrequency: AUValue
 ```
 
 ### `notchMaximumFrequencyDef`
@@ -82,7 +93,7 @@ var notchMinimumFrequency: AUValue
 Specification details for notchMaximumFrequency
 
 ``` swift
-let notchMaximumFrequencyDef
+public static let notchMaximumFrequencyDef 
 ```
 
 ### `notchMaximumFrequency`
@@ -90,7 +101,7 @@ let notchMaximumFrequencyDef
 Notch Maximum Frequency
 
 ``` swift
-var notchMaximumFrequency: AUValue
+@Parameter public var notchMaximumFrequency: AUValue
 ```
 
 ### `notchWidthDef`
@@ -98,7 +109,7 @@ var notchMaximumFrequency: AUValue
 Specification details for notchWidth
 
 ``` swift
-let notchWidthDef
+public static let notchWidthDef 
 ```
 
 ### `notchWidth`
@@ -106,7 +117,7 @@ let notchWidthDef
 Between 10 and 5000
 
 ``` swift
-var notchWidth: AUValue
+@Parameter public var notchWidth: AUValue
 ```
 
 ### `notchFrequencyDef`
@@ -114,7 +125,7 @@ var notchWidth: AUValue
 Specification details for notchFrequency
 
 ``` swift
-let notchFrequencyDef
+public static let notchFrequencyDef 
 ```
 
 ### `notchFrequency`
@@ -122,7 +133,7 @@ let notchFrequencyDef
 Between 1.1 and 4
 
 ``` swift
-var notchFrequency: AUValue
+@Parameter public var notchFrequency: AUValue
 ```
 
 ### `vibratoModeDef`
@@ -130,7 +141,7 @@ var notchFrequency: AUValue
 Specification details for vibratoMode
 
 ``` swift
-let vibratoModeDef
+public static let vibratoModeDef 
 ```
 
 ### `vibratoMode`
@@ -138,7 +149,7 @@ let vibratoModeDef
 Direct or Vibrato (default)
 
 ``` swift
-var vibratoMode: AUValue
+@Parameter public var vibratoMode: AUValue
 ```
 
 ### `depthDef`
@@ -146,7 +157,7 @@ var vibratoMode: AUValue
 Specification details for depth
 
 ``` swift
-let depthDef
+public static let depthDef 
 ```
 
 ### `depth`
@@ -154,7 +165,7 @@ let depthDef
 Between 0 and 1
 
 ``` swift
-var depth: AUValue
+@Parameter public var depth: AUValue
 ```
 
 ### `feedbackDef`
@@ -162,7 +173,7 @@ var depth: AUValue
 Specification details for feedback
 
 ``` swift
-let feedbackDef
+public static let feedbackDef 
 ```
 
 ### `feedback`
@@ -170,7 +181,7 @@ let feedbackDef
 Between 0 and 1
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```
 
 ### `invertedDef`
@@ -178,7 +189,7 @@ var feedback: AUValue
 Specification details for inverted
 
 ``` swift
-let invertedDef
+public static let invertedDef 
 ```
 
 ### `inverted`
@@ -186,7 +197,7 @@ let invertedDef
 1 or 0
 
 ``` swift
-var inverted: AUValue
+@Parameter public var inverted: AUValue
 ```
 
 ### `lfoBPMDef`
@@ -194,7 +205,7 @@ var inverted: AUValue
 Specification details for lfoBPM
 
 ``` swift
-let lfoBPMDef
+public static let lfoBPMDef 
 ```
 
 ### `lfoBPM`
@@ -202,5 +213,5 @@ let lfoBPMDef
 Between 24 and 360
 
 ``` swift
-var lfoBPM: AUValue
+@Parameter public var lfoBPM: AUValue
 ```

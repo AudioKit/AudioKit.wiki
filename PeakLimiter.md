@@ -3,7 +3,7 @@
 AudioKit version of Apple's PeakLimiter Audio Unit
 
 ``` swift
-open class PeakLimiter: Node, Toggleable
+open class PeakLimiter: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,11 @@ open class PeakLimiter: Node, Toggleable
 Initialize the peak limiter node
 
 ``` swift
-public init(_ input: Node, attackTime: AUValue = 0.012, decayTime: AUValue = 0.024, preGain: AUValue = 0)
+public init(
+        _ input: Node,
+        attackTime: AUValue = 0.012,
+        decayTime: AUValue = 0.024,
+        preGain: AUValue = 0) 
 ```
 
 #### Parameters
@@ -34,7 +38,7 @@ public init(_ input: Node, attackTime: AUValue = 0.012, decayTime: AUValue = 0.0
 Attack Time (Secs) ranges from 0.001 to 0.03 (Default:​ 0.012)
 
 ``` swift
-var attackTime: AUValue
+@Parameter public var attackTime: AUValue
 ```
 
 ### `decayTime`
@@ -42,7 +46,7 @@ var attackTime: AUValue
 Decay Time (Secs) ranges from 0.001 to 0.06 (Default:​ 0.024)
 
 ``` swift
-var decayTime: AUValue
+@Parameter public var decayTime: AUValue
 ```
 
 ### `preGain`
@@ -50,7 +54,7 @@ var decayTime: AUValue
 Pre Gain (dB) ranges from -40 to 40 (Default:​ 0)
 
 ``` swift
-var preGain: AUValue
+@Parameter public var preGain: AUValue
 ```
 
 ### `isStarted`
@@ -58,7 +62,7 @@ var preGain: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -68,7 +72,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -76,5 +80,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

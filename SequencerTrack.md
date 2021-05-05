@@ -7,7 +7,7 @@
 Audio player that loads a sample into memory
 
 ``` swift
-open class SequencerTrack
+open class SequencerTrack 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ open class SequencerTrack
 Initialize the track
 
 ``` swift
-public init(targetNode: Node?)
+public init(targetNode: Node?) 
 ```
 
 </dd>
@@ -41,7 +41,7 @@ public init(targetNode: Node?)
 Node sequencer sends data to
 
 ``` swift
-var targetNode: Node?
+public var targetNode: Node?
 ```
 
 </dd>
@@ -56,7 +56,7 @@ var targetNode: Node?
 Length of the track in beats
 
 ``` swift
-var length: Double = 4
+public var length: Double = 4 
 ```
 
 </dd>
@@ -71,7 +71,7 @@ var length: Double = 4
 Speed of the track in beats per minute
 
 ``` swift
-var tempo: BPM = 120
+public var tempo: BPM = 120 
 ```
 
 </dd>
@@ -86,7 +86,7 @@ var tempo: BPM = 120
 Maximum number of times to play, ie. loop the track
 
 ``` swift
-var maximumPlayCount: Double = 1
+public var maximumPlayCount: Double = 1 
 ```
 
 </dd>
@@ -101,7 +101,7 @@ var maximumPlayCount: Double = 1
 Is looping enabled?
 
 ``` swift
-var loopEnabled: Bool = true
+public var loopEnabled: Bool = true 
 ```
 
 </dd>
@@ -116,7 +116,7 @@ var loopEnabled: Bool = true
 Is the track currently playing?
 
 ``` swift
-var isPlaying: Bool
+public var isPlaying: Bool 
 ```
 
 </dd>
@@ -131,7 +131,7 @@ var isPlaying: Bool
 Current position of the track
 
 ``` swift
-var currentPosition: Double
+public var currentPosition: Double 
 ```
 
 </dd>
@@ -146,7 +146,7 @@ var currentPosition: Double
 Sequence
 
 ``` swift
-var sequence
+public var sequence 
 ```
 
 </dd>
@@ -163,7 +163,7 @@ var sequence
 Start the track
 
 ``` swift
-public func play()
+public func play() 
 ```
 
 </dd>
@@ -178,7 +178,7 @@ public func play()
 Start the track from the beginning
 
 ``` swift
-public func playFromStart()
+public func playFromStart() 
 ```
 
 </dd>
@@ -193,7 +193,7 @@ public func playFromStart()
 Start the track after a certain delay in beats
 
 ``` swift
-public func playAfterDelay(beats: Double)
+public func playAfterDelay(beats: Double) 
 ```
 
 </dd>
@@ -208,7 +208,7 @@ public func playAfterDelay(beats: Double)
 Stop playback
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 </dd>
@@ -223,7 +223,7 @@ public func stop()
 Set the current position to the start ofthe track
 
 ``` swift
-public func rewind()
+public func rewind() 
 ```
 
 </dd>
@@ -238,7 +238,7 @@ public func rewind()
 Move to a position in the track
 
 ``` swift
-public func seek(to position: Double)
+public func seek(to position: Double) 
 ```
 
 </dd>
@@ -253,7 +253,7 @@ public func seek(to position: Double)
 Remove the notes in the track
 
 ``` swift
-public func clear()
+public func clear() 
 ```
 
 </dd>
@@ -268,7 +268,7 @@ public func clear()
 Stop playing all the notes current in the "now playing" array.
 
 ``` swift
-public func stopPlayingNotes()
+public func stopPlayingNotes() 
 ```
 
 </dd>

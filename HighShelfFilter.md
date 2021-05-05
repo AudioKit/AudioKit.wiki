@@ -3,7 +3,7 @@
 AudioKit version of Apple's HighShelfFilter Audio Unit
 
 ``` swift
-open class HighShelfFilter: Node, Toggleable
+open class HighShelfFilter: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,10 @@ open class HighShelfFilter: Node, Toggleable
 Initialize the high shelf filter node
 
 ``` swift
-public init(_ input: Node, cutOffFrequency: AUValue = 10000, gain: AUValue = 0)
+public init(
+        _ input: Node,
+        cutOffFrequency: AUValue = 10000,
+        gain: AUValue = 0) 
 ```
 
 #### Parameters
@@ -33,7 +36,7 @@ public init(_ input: Node, cutOffFrequency: AUValue = 10000, gain: AUValue = 0)
 Cut Off Frequency (Hz) ranges from 10000 to 22050 (Default:​ 10000)
 
 ``` swift
-var cutOffFrequency: AUValue
+@Parameter public var cutOffFrequency: AUValue
 ```
 
 ### `gain`
@@ -41,7 +44,7 @@ var cutOffFrequency: AUValue
 Gain (dB) ranges from -40 to 40 (Default:​ 0)
 
 ``` swift
-var gain: AUValue
+@Parameter public var gain: AUValue
 ```
 
 ### `isStarted`
@@ -49,7 +52,7 @@ var gain: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -59,7 +62,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -67,5 +70,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

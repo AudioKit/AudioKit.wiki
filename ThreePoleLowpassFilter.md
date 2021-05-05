@@ -3,12 +3,12 @@
 3-pole (18 db/oct slope) Low-Pass filter with resonance and tanh distortion.
 
 ``` swift
-public class ThreePoleLowpassFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class ThreePoleLowpassFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, distortion: AUValue = 0.5, cutoffFrequency: AUValue = 1_500, resonance: AUValue = 0.5)
+public init(
+        _ input: Node,
+        distortion: AUValue = 0.5,
+        cutoffFrequency: AUValue = 1_500,
+        resonance: AUValue = 0.5
+        ) 
 ```
 
 #### Parameters
@@ -44,7 +49,7 @@ public init(_ input: Node, distortion: AUValue = 0.5, cutoffFrequency: AUValue =
 Unique four-letter identifier "lp18"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +57,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `distortionDef`
@@ -60,7 +65,7 @@ var internalAU: AudioUnitType?
 Specification details for distortion
 
 ``` swift
-let distortionDef
+public static let distortionDef 
 ```
 
 ### `distortion`
@@ -68,7 +73,7 @@ let distortionDef
 Distortion amount.  Zero gives a clean output. Greater than zero adds tanh distortion controlled by the filter parameters, in such a way that both low cutoff and high resonance increase the distortion amount.
 
 ``` swift
-var distortion: AUValue
+@Parameter public var distortion: AUValue
 ```
 
 ### `cutoffFrequencyDef`
@@ -76,7 +81,7 @@ var distortion: AUValue
 Specification details for cutoffFrequency
 
 ``` swift
-let cutoffFrequencyDef
+public static let cutoffFrequencyDef 
 ```
 
 ### `cutoffFrequency`
@@ -84,7 +89,7 @@ let cutoffFrequencyDef
 Filter cutoff frequency in Hertz.
 
 ``` swift
-var cutoffFrequency: AUValue
+@Parameter public var cutoffFrequency: AUValue
 ```
 
 ### `resonanceDef`
@@ -92,7 +97,7 @@ var cutoffFrequency: AUValue
 Specification details for resonance
 
 ``` swift
-let resonanceDef
+public static let resonanceDef 
 ```
 
 ### `resonance`
@@ -100,5 +105,5 @@ let resonanceDef
 Resonance. Usually a value in the range 0-1. A value of 1.0 will self oscillate at the cutoff frequency. Values slightly greater than 1 are possible for more sustained oscillation and an “overdrive” effect.
 
 ``` swift
-var resonance: AUValue
+@Parameter public var resonance: AUValue
 ```

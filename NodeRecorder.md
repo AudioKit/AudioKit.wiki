@@ -1,9 +1,9 @@
 # NodeRecorder
 
-Simple audio recorder class
+Simple audio recorder class, requires a minimum buffer length of 128 samples (.short)
 
 ``` swift
-open class NodeRecorder: NSObject
+open class NodeRecorder: NSObject 
 ```
 
 ## Inheritance
@@ -17,11 +17,12 @@ open class NodeRecorder: NSObject
 Initialize the node recorder
 
 ``` swift
-public init(node: Node, file: AVAudioFile? = NodeRecorder.createTempFile(), bus: Int = 0) throws
+public init(node: Node,
+                file: AVAudioFile? = NodeRecorder.createTempFile(),
+                bus: Int = 0) throws 
 ```
 
-Recording buffer size is defaulted to be Settings.bufferLength
-You can set a different value by setting an Settings.recordingBufferLength
+Recording buffer size is Settings.recordingBufferLength
 
 #### Parameters
 
@@ -36,7 +37,7 @@ You can set a different value by setting an Settings.recordingBufferLength
 The node we record from
 
 ``` swift
-var node: Node
+public private(set) var node: Node
 ```
 
 ### `isRecording`
@@ -44,7 +45,7 @@ var node: Node
 True if we are recording.
 
 ``` swift
-var isRecording = false
+public private(set) var isRecording = false
 ```
 
 ### `durationToRecord`
@@ -52,7 +53,7 @@ var isRecording = false
 An optional duration for the recording to auto-stop when reached
 
 ``` swift
-var durationToRecord: Double = 0
+open var durationToRecord: Double = 0
 ```
 
 ### `recordedDuration`
@@ -60,7 +61,7 @@ var durationToRecord: Double = 0
 Duration of recording
 
 ``` swift
-var recordedDuration: Double
+open var recordedDuration: Double 
 ```
 
 ### `recordFormat`
@@ -72,7 +73,7 @@ The tap and connection formats (if non-nil) on the specified bus should be ident
 Otherwise, the latter operation will override any previously set format.
 
 ``` swift
-var recordFormat: AVAudioFormat?
+open var recordFormat: AVAudioFormat?
 ```
 
 Default is nil.
@@ -82,7 +83,7 @@ Default is nil.
 return the AVAudioFile for reading
 
 ``` swift
-var audioFile: AVAudioFile?
+open var audioFile: AVAudioFile? 
 ```
 
 ## Methods
@@ -92,7 +93,7 @@ var audioFile: AVAudioFile?
 Returns a CAF file in the NSTemporaryDirectory suitable for writing to via Settings.audioFormat
 
 ``` swift
-public static func createTempFile() -> AVAudioFile?
+public static func createTempFile() -> AVAudioFile? 
 ```
 
 ### `removeTempFiles()`
@@ -100,7 +101,7 @@ public static func createTempFile() -> AVAudioFile?
 When done with this class, remove any temp files that were created with createTempFile()
 
 ``` swift
-public static func removeTempFiles()
+public static func removeTempFiles() 
 ```
 
 ### `record()`
@@ -108,7 +109,7 @@ public static func removeTempFiles()
 Start recording
 
 ``` swift
-public func record() throws
+public func record() throws 
 ```
 
 ### `stop()`
@@ -116,7 +117,7 @@ public func record() throws
 Stop recording
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 ### `reset()`
@@ -124,5 +125,5 @@ public func stop()
 Reset the AVAudioFile to clear previous recordings
 
 ``` swift
-public func reset() throws
+public func reset() throws 
 ```

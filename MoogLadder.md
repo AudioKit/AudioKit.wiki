@@ -6,12 +6,12 @@ based on the work of Antti Huovilainen, described in the paper
 This implementation is probably a more accurate digital representation of the original analogue filter.
 
 ``` swift
-public class MoogLadder: Node, AudioUnitContainer, Tappable, Toggleable
+public class MoogLadder: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -30,7 +30,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, cutoffFrequency: AUValue = 1_000, resonance: AUValue = 0.5)
+public init(
+        _ input: Node,
+        cutoffFrequency: AUValue = 1_000,
+        resonance: AUValue = 0.5
+        ) 
 ```
 
 #### Parameters
@@ -46,7 +50,7 @@ public init(_ input: Node, cutoffFrequency: AUValue = 1_000, resonance: AUValue 
 Unique four-letter identifier "mgld"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -54,7 +58,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `cutoffFrequencyDef`
@@ -62,7 +66,7 @@ var internalAU: AudioUnitType?
 Specification details for cutoffFrequency
 
 ``` swift
-let cutoffFrequencyDef
+public static let cutoffFrequencyDef 
 ```
 
 ### `cutoffFrequency`
@@ -70,7 +74,7 @@ let cutoffFrequencyDef
 Filter cutoff frequency.
 
 ``` swift
-var cutoffFrequency: AUValue
+@Parameter public var cutoffFrequency: AUValue
 ```
 
 ### `resonanceDef`
@@ -78,7 +82,7 @@ var cutoffFrequency: AUValue
 Specification details for resonance
 
 ``` swift
-let resonanceDef
+public static let resonanceDef 
 ```
 
 ### `resonance`
@@ -86,5 +90,5 @@ let resonanceDef
 Resonance, generally \< 1, but not limited to it. Higher than 1 resonance values might cause aliasing, analogue synths generally allow resonances to be above 1.
 
 ``` swift
-var resonance: AUValue
+@Parameter public var resonance: AUValue
 ```

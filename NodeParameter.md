@@ -4,7 +4,7 @@ NodeParameter wraps AUParameter in a user-friendly interface and adds some Audio
 New version for use with Parameter property wrapper.
 
 ``` swift
-public class NodeParameter
+public class NodeParameter 
 ```
 
 ## Properties
@@ -14,7 +14,7 @@ public class NodeParameter
 AU Parameter that this wraps
 
 ``` swift
-var parameter: AUParameter!
+public private(set) var parameter: AUParameter!
 ```
 
 ### `value`
@@ -22,7 +22,7 @@ var parameter: AUParameter!
 Value of the parameter
 
 ``` swift
-var value: AUValue
+public var value: AUValue 
 ```
 
 ### `boolValue`
@@ -30,7 +30,7 @@ var value: AUValue
 Boolean values for parameters
 
 ``` swift
-var boolValue: Bool
+public var boolValue: Bool 
 ```
 
 ### `minValue`
@@ -38,7 +38,7 @@ var boolValue: Bool
 Minimum value
 
 ``` swift
-var minValue: AUValue
+public var minValue: AUValue 
 ```
 
 ### `maxValue`
@@ -46,7 +46,7 @@ var minValue: AUValue
 Maximum value
 
 ``` swift
-var maxValue: AUValue
+public var maxValue: AUValue 
 ```
 
 ### `range`
@@ -54,7 +54,7 @@ var maxValue: AUValue
 Value range
 
 ``` swift
-var range: ClosedRange<AUValue>
+public var range: ClosedRange<AUValue> 
 ```
 
 ## Methods
@@ -64,7 +64,7 @@ var range: ClosedRange<AUValue>
 Begin automation of the parameter.
 
 ``` swift
-public func automate(events: [AutomationEvent], startTime: AVAudioTime? = nil)
+public func automate(events: [AutomationEvent], startTime: AVAudioTime? = nil) 
 ```
 
 If `startTime` is nil, the automation will be scheduled as soon as possible.
@@ -79,7 +79,7 @@ If `startTime` is nil, the automation will be scheduled as soon as possible.
 Automate to a new value using a ramp.
 
 ``` swift
-public func ramp(to value: AUValue, duration: Float)
+public func ramp(to value: AUValue, duration: Float) 
 ```
 
 ### `stopAutomation()`
@@ -87,7 +87,7 @@ public func ramp(to value: AUValue, duration: Float)
 Stop automation
 
 ``` swift
-public func stopAutomation()
+public func stopAutomation() 
 ```
 
 ### `recordAutomation(callback:)`
@@ -95,7 +95,7 @@ public func stopAutomation()
 Records automation for this parameter.
 
 ``` swift
-public func recordAutomation(callback: @escaping (AUParameterAutomationEvent) -> Void)
+public func recordAutomation(callback: @escaping (AUParameterAutomationEvent) -> Void) 
 ```
 
 #### Parameters
@@ -107,7 +107,7 @@ public func recordAutomation(callback: @escaping (AUParameterAutomationEvent) ->
 Stop calling the function passed to `recordAutomation`
 
 ``` swift
-public func stopRecording()
+public func stopRecording() 
 ```
 
 ### `associate(with:identifier:)`
@@ -115,7 +115,7 @@ public func stopRecording()
 This function should be called from Node subclasses as soon as a valid AU is obtained
 
 ``` swift
-public func associate(with avAudioUnit: AVAudioUnit, identifier: String)
+public func associate(with avAudioUnit: AVAudioUnit, identifier: String) 
 ```
 
 ### `associate(with:index:)`
@@ -123,7 +123,7 @@ public func associate(with avAudioUnit: AVAudioUnit, identifier: String)
 Helper function to attach the parameter to the appropriate tree
 
 ``` swift
-public func associate(with avAudioUnit: AVAudioUnit, index: Int)
+public func associate(with avAudioUnit: AVAudioUnit, index: Int) 
 ```
 
 #### Parameters
@@ -138,7 +138,7 @@ enabled in ParameterAutomation.
 A value may be passed as the initial automation value. The current value is used if none is passed.
 
 ``` swift
-public func beginTouch(value: AUValue? = nil)
+public func beginTouch(value: AUValue? = nil) 
 ```
 
 #### Parameters
@@ -151,7 +151,7 @@ Sends a .release event to the parameter observation observer, ending any automat
 A value may be passed as the final automation value. The current value is used if none is passed.
 
 ``` swift
-public func endTouch(value: AUValue? = nil)
+public func endTouch(value: AUValue? = nil) 
 ```
 
 #### Parameters

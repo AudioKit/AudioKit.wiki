@@ -3,7 +3,7 @@
 Helper function to convert codes for Audio Units
 
 ``` swift
-public func fourCC(_ string: String) -> UInt32
+public func fourCC(_ string: String) -> UInt32 
 ```
 
 ## Parameters

@@ -7,7 +7,7 @@
 A value type for sequences.
 
 ``` swift
-public struct NoteEventSequence: Equatable
+public struct NoteEventSequence: Equatable 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public struct NoteEventSequence: Equatable
 Initialize with notes and events
 
 ``` swift
-public init(notes: [SequenceNote] = [], events: [SequenceEvent] = [])
+public init(notes: [SequenceNote] = [], events: [SequenceEvent] = []) 
 ```
 
 #### Parameters
@@ -50,7 +50,7 @@ public init(notes: [SequenceNote] = [], events: [SequenceEvent] = [])
 Array of sequence notes
 
 ``` swift
-var notes: [SequenceNote]
+public var notes: [SequenceNote]
 ```
 
 </dd>
@@ -65,7 +65,7 @@ var notes: [SequenceNote]
 Array of sequenc events
 
 ``` swift
-var events: [SequenceEvent]
+public var events: [SequenceEvent]
 ```
 
 </dd>
@@ -82,7 +82,11 @@ var events: [SequenceEvent]
 Add a note
 
 ``` swift
-public mutating func add(noteNumber: MIDINoteNumber, velocity: MIDIVelocity = 127, channel: MIDIChannel = 0, position: Double, duration: Double)
+public mutating func add(noteNumber: MIDINoteNumber,
+                             velocity: MIDIVelocity = 127,
+                             channel: MIDIChannel = 0,
+                             position: Double,
+                             duration: Double) 
 ```
 
 #### Parameters
@@ -105,7 +109,7 @@ public mutating func add(noteNumber: MIDINoteNumber, velocity: MIDIVelocity = 12
 Remove event that occurs at a specific time
 
 ``` swift
-public mutating func removeEvent(at position: Double)
+public mutating func removeEvent(at position: Double) 
 ```
 
 #### Parameters
@@ -124,7 +128,7 @@ public mutating func removeEvent(at position: Double)
 Remove note that occurs at a specific time
 
 ``` swift
-public mutating func removeNote(at position: Double)
+public mutating func removeNote(at position: Double) 
 ```
 
 #### Parameters
@@ -143,7 +147,7 @@ public mutating func removeNote(at position: Double)
 Remove all occurences of a certain MIDI Note nUmber
 
 ``` swift
-public mutating func removeAllInstancesOf(noteNumber: MIDINoteNumber)
+public mutating func removeAllInstancesOf(noteNumber: MIDINoteNumber) 
 ```
 
 #### Parameters
@@ -162,7 +166,7 @@ public mutating func removeAllInstancesOf(noteNumber: MIDINoteNumber)
 Add MIDI data to the track as an event
 
 ``` swift
-public mutating func add(status: MIDIStatus, data1: MIDIByte, data2: MIDIByte, position: Double)
+public mutating func add(status: MIDIStatus, data1: MIDIByte, data2: MIDIByte, position: Double) 
 ```
 
 </dd>
@@ -177,8 +181,27 @@ public mutating func add(status: MIDIStatus, data1: MIDIByte, data2: MIDIByte, p
 Add a MIDI event to the track at a specific position
 
 ``` swift
-public mutating func add(event: MIDIEvent, position: Double)
+public mutating func add(event: MIDIEvent, position: Double) 
 ```
+
+</dd>
+</dl>
+
+### `beatTimeOrderedEvents()`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+All MIDI events ordered by earliest beat time
+
+``` swift
+public func beatTimeOrderedEvents() -> [SequenceEvent] 
+```
+
+#### Returns
+
+Array of SequenceEvents
 
 </dd>
 </dl>

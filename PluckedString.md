@@ -1,15 +1,14 @@
 # PluckedString
 
 Karplus-Strong plucked string instrument.
-TODO This node needs tests
 
 ``` swift
-public class PluckedString: Node, AudioUnitContainer, Tappable, Toggleable
+public class PluckedString: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +27,11 @@ public typealias AudioUnitType = InternalAU
 Initialize this pluck node
 
 ``` swift
-public init(frequency: AUValue = 110, amplitude: AUValue = 0.5, lowestFrequency: AUValue = 110)
+public init(
+        frequency: AUValue = 110,
+        amplitude: AUValue = 0.5,
+        lowestFrequency: AUValue = 110
+    ) 
 ```
 
 #### Parameters
@@ -44,7 +47,7 @@ public init(frequency: AUValue = 110, amplitude: AUValue = 0.5, lowestFrequency:
 Unique four-letter identifier "pluk"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -52,7 +55,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -60,7 +63,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -68,7 +71,7 @@ let frequencyDef
 Variable frequency. Values less than the initial frequency are doubled until greater than that.
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -76,7 +79,7 @@ var frequency: AUValue
 Specification details for amplitude
 
 ``` swift
-let amplitudeDef
+public static let amplitudeDef 
 ```
 
 ### `amplitude`
@@ -84,7 +87,7 @@ let amplitudeDef
 Amplitude
 
 ``` swift
-var amplitude: AUValue
+@Parameter public var amplitude: AUValue
 ```
 
 ## Methods
@@ -94,7 +97,7 @@ var amplitude: AUValue
 Trigger the sound with current parameters
 
 ``` swift
-open func trigger()
+open func trigger() 
 ```
 
 ### `trigger(frequency:amplitude:)`
@@ -102,7 +105,7 @@ open func trigger()
 Trigger the sound with a set of parameters
 
 ``` swift
-open func trigger(frequency: AUValue, amplitude: AUValue = 1)
+open func trigger(frequency: AUValue, amplitude: AUValue = 1) 
 ```
 
 #### Parameters

@@ -7,7 +7,7 @@
 Kick Drum Synthesizer Instrument
 
 ``` swift
-public class SynthKick: MIDIInstrument
+public class SynthKick: MIDIInstrument 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class SynthKick: MIDIInstrument
 Create the synth kick voice
 
 ``` swift
-public override init(midiInputName: String? = nil)
+public override init(midiInputName: String? = nil) 
 ```
 
 #### Parameters
@@ -49,13 +49,13 @@ public override init(midiInputName: String? = nil)
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0)
+public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0) 
 ```
 
 </dd>
 </dl>
 
-### `stop(noteNumber:)`
+### `stop(noteNumber:channel:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -64,7 +64,7 @@ public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, ch
 Unneeded stop function since the sounds all decay quickly
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber)
+public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 </dd>

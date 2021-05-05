@@ -7,7 +7,7 @@
 MIDI File Track
 
 ``` swift
-public struct MIDIFileTrack
+public struct MIDIFileTrack 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ public struct MIDIFileTrack
 Channel events
 
 ``` swift
-var channelEvents: [MIDIEvent]
+public var channelEvents: [MIDIEvent] 
 ```
 
 </dd>
@@ -39,7 +39,7 @@ var channelEvents: [MIDIEvent]
 MIDI Events
 
 ``` swift
-var events: [MIDIEvent]
+public var events: [MIDIEvent] 
 ```
 
 </dd>
@@ -54,7 +54,7 @@ var events: [MIDIEvent]
 Meta events
 
 ``` swift
-var metaEvents: [MIDICustomMetaEvent]
+public var metaEvents: [MIDICustomMetaEvent] 
 ```
 
 </dd>
@@ -69,7 +69,7 @@ var metaEvents: [MIDICustomMetaEvent]
 Length of file track in beats
 
 ``` swift
-var length: Double
+public var length: Double 
 ```
 
 </dd>
@@ -84,7 +84,7 @@ var length: Double
 File track name
 
 ``` swift
-var name: String?
+public var name: String? 
 ```
 
 </dd>

@@ -4,12 +4,12 @@ DynaRage Tube Compressor | Based on DynaRage Tube Compressor RE for Reason
 by Devoloop Srls
 
 ``` swift
-public class DynaRageCompressor: Node, AudioUnitContainer, Tappable, Toggleable
+public class DynaRageCompressor: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,15 @@ public typealias AudioUnitType = InternalAU
 Initialize this compressor node
 
 ``` swift
-public init(_ input: Node, ratio: AUValue = 1, threshold: AUValue = 0.0, attackDuration: AUValue = 0.1, releaseDuration: AUValue = 0.1, rage: AUValue = 0.1, rageEnabled: Bool = true)
+public init(
+        _ input: Node,
+        ratio: AUValue = 1,
+        threshold: AUValue = 0.0,
+        attackDuration: AUValue = 0.1,
+        releaseDuration: AUValue = 0.1,
+        rage: AUValue = 0.1,
+        rageEnabled: Bool = true
+    ) 
 ```
 
 #### Parameters
@@ -46,7 +54,7 @@ public init(_ input: Node, ratio: AUValue = 1, threshold: AUValue = 0.0, attackD
 Unique four-letter identifier "dyrc"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -54,7 +62,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `ratioDef`
@@ -62,7 +70,7 @@ var internalAU: AudioUnitType?
 Specification details for ratio
 
 ``` swift
-let ratioDef
+public static let ratioDef 
 ```
 
 ### `ratio`
@@ -70,7 +78,7 @@ let ratioDef
 Ratio to compress with, a value \> 1 will compress
 
 ``` swift
-var ratio: AUValue
+@Parameter public var ratio: AUValue
 ```
 
 ### `thresholdDef`
@@ -78,7 +86,7 @@ var ratio: AUValue
 Specification details for threshold
 
 ``` swift
-let thresholdDef
+public static let thresholdDef 
 ```
 
 ### `threshold`
@@ -86,7 +94,7 @@ let thresholdDef
 Threshold (in dB) 0 = max
 
 ``` swift
-var threshold: AUValue
+@Parameter public var threshold: AUValue
 ```
 
 ### `attackDurationDef`
@@ -94,7 +102,7 @@ var threshold: AUValue
 Specification details for attack duration
 
 ``` swift
-let attackDurationDef
+public static let attackDurationDef 
 ```
 
 ### `attackDuration`
@@ -102,7 +110,7 @@ let attackDurationDef
 Attack dration
 
 ``` swift
-var attackDuration: AUValue
+@Parameter public var attackDuration: AUValue
 ```
 
 ### `releaseDurationDef`
@@ -110,7 +118,7 @@ var attackDuration: AUValue
 Specification details for release duration
 
 ``` swift
-let releaseDurationDef
+public static let releaseDurationDef 
 ```
 
 ### `releaseDuration`
@@ -118,7 +126,7 @@ let releaseDurationDef
 Release duration
 
 ``` swift
-var releaseDuration: AUValue
+@Parameter public var releaseDuration: AUValue
 ```
 
 ### `rageDef`
@@ -126,7 +134,7 @@ var releaseDuration: AUValue
 Specification details for rage amount
 
 ``` swift
-let rageDef
+public static let rageDef 
 ```
 
 ### `rage`
@@ -134,7 +142,7 @@ let rageDef
 Rage Amount
 
 ``` swift
-var rage: AUValue
+@Parameter public var rage: AUValue
 ```
 
 ### `rageEnabledDef`
@@ -142,7 +150,7 @@ var rage: AUValue
 Specification details for range enabling
 
 ``` swift
-let rageEnabledDef
+public static let rageEnabledDef 
 ```
 
 ### `rageEnabled`
@@ -150,5 +158,5 @@ let rageEnabledDef
 Rage ON/OFF Switch
 
 ``` swift
-var rageEnabled: Bool
+@Parameter public var rageEnabled: Bool
 ```

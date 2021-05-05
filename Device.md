@@ -3,7 +3,7 @@
 Wrapper for audio device selection
 
 ``` swift
-public struct Device: Equatable, Hashable
+public struct Device: Equatable, Hashable 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct Device: Equatable, Hashable
 Initialize the device
 
 ``` swift
-public init(name: String, deviceID: DeviceID, dataSource: String = "")
+public init(name: String, deviceID: DeviceID, dataSource: String = "") 
 ```
 
 #### Parameters
@@ -35,7 +35,7 @@ public init(name: String, deviceID: DeviceID, dataSource: String = "")
 Initialize the device
 
 ``` swift
-public init(deviceID: DeviceID)
+public init(deviceID: DeviceID) 
 ```
 
 #### Parameters
@@ -54,7 +54,7 @@ public init(deviceID: DeviceID)
 Initialize the device
 
 ``` swift
-public init(portDescription: AVAudioSessionPortDescription)
+public init(portDescription: AVAudioSessionPortDescription) 
 ```
 
 #### Parameters
@@ -71,7 +71,7 @@ public init(portDescription: AVAudioSessionPortDescription)
 The human-readable name for the device.
 
 ``` swift
-var name: String
+public private(set) var name: String
 ```
 
 ### `nInputChannels`
@@ -79,7 +79,7 @@ var name: String
 Number of input channels
 
 ``` swift
-var nInputChannels: Int?
+public private(set) var nInputChannels: Int?
 ```
 
 ### `nOutputChannels`
@@ -87,7 +87,7 @@ var nInputChannels: Int?
 Number of output channels
 
 ``` swift
-var nOutputChannels: Int?
+public private(set) var nOutputChannels: Int?
 ```
 
 ### `deviceID`
@@ -95,7 +95,7 @@ var nOutputChannels: Int?
 The device identifier.
 
 ``` swift
-var deviceID: DeviceID
+public private(set) var deviceID: DeviceID
 ```
 
 ### `debugDescription`
@@ -103,5 +103,5 @@ var deviceID: DeviceID
 Printout for debug
 
 ``` swift
-var debugDescription: String
+public var debugDescription: String 
 ```

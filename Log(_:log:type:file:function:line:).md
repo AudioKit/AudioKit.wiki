@@ -4,7 +4,13 @@ Wrapper for  os\_log logging system. It currently shows filename,  function, and
 but that might be removed if it shows any negative performance impact (Apple recommends against it).
 
 ``` swift
-@inline(__always) public func Log(_ items: Any?, log: OSLog = OSLog.general, type: OSLogType = .info, file: String = #file, function: String = #function, line: Int = #line)
+@inline(__always)
+public func Log(_ items: Any?...,
+                log: OSLog = OSLog.general,
+                type: OSLogType = .info,
+                file: String = #file,
+                function: String = #function,
+                line: Int = #line) 
 ```
 
 Parameters:

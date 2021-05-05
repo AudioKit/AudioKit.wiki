@@ -3,12 +3,12 @@
 A complement to the AKLowPassFilter.
 
 ``` swift
-public class ToneComplementFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class ToneComplementFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,10 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, halfPowerPoint: AUValue = 1_000.0)
+public init(
+        _ input: Node,
+        halfPowerPoint: AUValue = 1_000.0
+        ) 
 ```
 
 #### Parameters
@@ -42,7 +45,7 @@ public init(_ input: Node, halfPowerPoint: AUValue = 1_000.0)
 Unique four-letter identifier "aton"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -50,7 +53,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `halfPowerPointDef`
@@ -58,7 +61,7 @@ var internalAU: AudioUnitType?
 Specification details for halfPowerPoint
 
 ``` swift
-let halfPowerPointDef
+public static let halfPowerPointDef 
 ```
 
 ### `halfPowerPoint`
@@ -66,5 +69,5 @@ let halfPowerPointDef
 Half-Power Point in Hertz. Half power is defined as peak power / square root of 2.
 
 ``` swift
-var halfPowerPoint: AUValue
+@Parameter public var halfPowerPoint: AUValue
 ```

@@ -3,7 +3,7 @@
 AudioKit version of Apple's Delay Audio Unit
 
 ``` swift
-public class Delay: Node, Toggleable
+public class Delay: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,12 @@ public class Delay: Node, Toggleable
 Initialize the delay node
 
 ``` swift
-public init(_ input: Node, time: AUValue = 1, feedback: AUValue = 50, lowPassCutoff: AUValue = 15_000, dryWetMix: AUValue = 50)
+public init(
+        _ input: Node,
+        time: AUValue = 1,
+        feedback: AUValue = 50,
+        lowPassCutoff: AUValue = 15_000,
+        dryWetMix: AUValue = 50) 
 ```
 
 #### Parameters
@@ -35,7 +40,7 @@ public init(_ input: Node, time: AUValue = 1, feedback: AUValue = 50, lowPassCut
 Dry wet mix
 
 ``` swift
-var dryWetMix: AUValue
+@Parameter public var dryWetMix: AUValue
 ```
 
 ### `time`
@@ -43,7 +48,7 @@ var dryWetMix: AUValue
 Delay time
 
 ``` swift
-var time: AUValue
+@Parameter public var time: AUValue
 ```
 
 ### `feedback`
@@ -51,7 +56,7 @@ var time: AUValue
 Feedback
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```
 
 ### `lowPassCutoff`
@@ -59,7 +64,7 @@ var feedback: AUValue
 Low-pass cutoff frequency
 
 ``` swift
-var lowPassCutoff: AUValue
+@Parameter public var lowPassCutoff: AUValue
 ```
 
 ### `isStarted`
@@ -67,7 +72,7 @@ var lowPassCutoff: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -77,7 +82,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -85,5 +90,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

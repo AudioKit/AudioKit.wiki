@@ -1,99 +1,127 @@
 # FormatConverter.Options
 
-The conversion options, leave nil to adopt the value of the input file
+The conversion options, leave any property nil to adopt the value of the input file
 
 ``` swift
-public struct Options
+public struct Options 
 ```
 
 ## Initializers
 
 ### `init()`
 
-Empty initializer
+Empty Initializer
 
 ``` swift
-public init()
+public init() 
 ```
 
 ### `init?(url:)`
 
-Initialize with URL
+Create options by parsing the contents of the url and using the audio settings
+in the file
 
 ``` swift
-public init?(url: URL)
+public init?(url: URL) 
 ```
 
 #### Parameters
 
-  - url: URL for the file ot read
+  - url: The audio file to open and parse
 
 ### `init?(audioFile:)`
 
-Initialize with a file
+Create options by parsing the audioFile for its settings
 
 ``` swift
-public init?(audioFile: AVAudioFile)
+public init?(audioFile: AVAudioFile) 
 ```
 
 #### Parameters
 
-  - audioFile: Audio file to load
+  - audioFile: an AVAudioFile to parse
+
+### `init?(pcmFormat:sampleRate:bitDepth:channels:)`
+
+Create PCM Options
+
+``` swift
+public init?(pcmFormat: String,
+                     sampleRate: Double? = nil,
+                     bitDepth: UInt32? = nil,
+                     channels: UInt32? = nil) 
+```
+
+#### Parameters
+
+  - pcmFormat: wav, aif, or caf
+  - sampleRate: Sample Rate
+  - bitDepth: Bit Depth, or bits per channel
+  - channels: How many channels
 
 ## Properties
 
 ### `format`
 
-String format
+Audio Format asw a string
 
 ``` swift
-var format: String?
+public var format: String?
 ```
 
 ### `sampleRate`
 
-Sample Rate
+Sample Rate in Hertz
 
 ``` swift
-var sampleRate: Double?
+public var sampleRate: Double?
 ```
 
 ### `bitDepth`
 
-Bit depth, used only with PCM data
+used only with PCM data
 
 ``` swift
-var bitDepth: UInt32?
+public var bitDepth: UInt32?
 ```
 
 ### `bitRate`
 
-Bit rate, used only when outputting compressed m4a from PCM - convertAsset()
+used only when outputting compressed audio
 
 ``` swift
-var bitRate: UInt32 = 128_000
+public var bitRate: UInt32 = 128000 
+```
+
+### `bitDepthRule`
+
+An option to block upsampling to a higher bit depth than the source.
+default value is `.lessThanOrEqual`
+
+``` swift
+public var bitDepthRule: BitDepthRule = .lessThanOrEqual
 ```
 
 ### `channels`
 
-Channel count
+How many channels to convert to. Typically 1 or 2
 
 ``` swift
-var channels: UInt32?
+public var channels: UInt32?
 ```
 
 ### `isInterleaved`
 
-Is the format interleaved
+Maps to PCM Convertion format option `AVLinearPCMIsNonInterleaved`
 
 ``` swift
-var isInterleaved: Bool?
+public var isInterleaved: Bool?
 ```
 
 ### `eraseFile`
 
-overwrite existing files, set false if you want to handle this before you call start()
+Overwrite existing files, set false if you want to handle this before you call start()
 
 ``` swift
-var eraseFile: Bool = true
+public var eraseFile: Bool = true
 ```

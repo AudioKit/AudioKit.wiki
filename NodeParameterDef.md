@@ -3,7 +3,7 @@
 Definition or specification of a node parameter
 
 ``` swift
-public struct NodeParameterDef
+public struct NodeParameterDef 
 ```
 
 ## Initializers
@@ -13,7 +13,12 @@ public struct NodeParameterDef
 Initialize node parameter definition with all data
 
 ``` swift
-public init(identifier: String, name: String, address: AUParameterAddress, range: ClosedRange<AUValue>, unit: AudioUnitParameterUnit, flags: AudioUnitParameterOptions)
+public init(identifier: String,
+                name: String,
+                address: AUParameterAddress,
+                range: ClosedRange<AUValue>,
+                unit: AudioUnitParameterUnit,
+                flags: AudioUnitParameterOptions) 
 ```
 
 #### Parameters
@@ -23,7 +28,7 @@ public init(identifier: String, name: String, address: AUParameterAddress, range
   - address: Address
   - range: Value range
   - unit: Physical units
-  - flags: \<\#flags description\#\>Options
+  - flags: Audio Unit Parameter options
 
 ## Properties
 
@@ -32,7 +37,7 @@ public init(identifier: String, name: String, address: AUParameterAddress, range
 Unique ID
 
 ``` swift
-var identifier: String
+public var identifier: String
 ```
 
 ### `name`
@@ -40,7 +45,7 @@ var identifier: String
 Name
 
 ``` swift
-var name: String
+public var name: String
 ```
 
 ### `address`
@@ -48,7 +53,7 @@ var name: String
 Address
 
 ``` swift
-var address: AUParameterAddress
+public var address: AUParameterAddress
 ```
 
 ### `range`
@@ -56,7 +61,7 @@ var address: AUParameterAddress
 Value Range
 
 ``` swift
-var range: ClosedRange<AUValue>
+public var range: ClosedRange<AUValue>
 ```
 
 ### `unit`
@@ -64,7 +69,7 @@ var range: ClosedRange<AUValue>
 Physical Units
 
 ``` swift
-var unit: AudioUnitParameterUnit
+public var unit: AudioUnitParameterUnit
 ```
 
 ### `flags`
@@ -72,5 +77,5 @@ var unit: AudioUnitParameterUnit
 Options
 
 ``` swift
-var flags: AudioUnitParameterOptions
+public var flags: AudioUnitParameterOptions
 ```

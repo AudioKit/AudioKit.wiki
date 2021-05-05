@@ -7,7 +7,7 @@
 MIDI File Tempo Track
 
 ``` swift
-public struct MIDIFileTempoTrack
+public struct MIDIFileTempoTrack 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ public struct MIDIFileTempoTrack
 Associated MIDI File Track
 
 ``` swift
-let track: MIDIFileTrack
+public let track: MIDIFileTrack
 ```
 
 </dd>
@@ -39,7 +39,7 @@ let track: MIDIFileTrack
 Length of MIDI File tempo track
 
 ``` swift
-var length: Double
+public var length: Double 
 ```
 
 </dd>
@@ -54,7 +54,7 @@ var length: Double
 Track name
 
 ``` swift
-var name: String?
+public var name: String? 
 ```
 
 </dd>
@@ -69,7 +69,7 @@ var name: String?
 Array of events included on the track
 
 ``` swift
-var events: [MIDIEvent]
+public var events: [MIDIEvent] 
 ```
 
 </dd>
@@ -84,7 +84,7 @@ var events: [MIDIEvent]
 Custom MIDI meta events contained on the track
 
 ``` swift
-var metaEvents: [MIDICustomMetaEvent]
+public var metaEvents: [MIDICustomMetaEvent] 
 ```
 
 </dd>
@@ -99,7 +99,7 @@ var metaEvents: [MIDICustomMetaEvent]
 Array of tempo byts
 
 ``` swift
-var tempoData
+public var tempoData 
 ```
 
 </dd>
@@ -114,7 +114,7 @@ var tempoData
 Current tempo
 
 ``` swift
-var tempo: Float
+public var tempo: Float 
 ```
 
 </dd>

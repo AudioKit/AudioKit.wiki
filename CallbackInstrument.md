@@ -9,7 +9,7 @@ Old CallbackInstrument renamed to MIDICallbackInstrument
 If you have used this before, you should be able to simply switch to MIDICallbackInstrument
 
 ``` swift
-open class CallbackInstrument: PolyphonicNode, AudioUnitContainer
+open class CallbackInstrument: PolyphonicNode, AudioUnitContainer 
 ```
 
 </dd>
@@ -47,7 +47,7 @@ public typealias AudioUnitType = InternalAU
 Initialize the callback instrument
 
 ``` swift
-public init(midiCallback: MIDICallback? = nil)
+public init(midiCallback: MIDICallback? = nil) 
 ```
 
 #### Parameters
@@ -68,7 +68,7 @@ public init(midiCallback: MIDICallback? = nil)
 Four letter unique description "clbk"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 </dd>
@@ -83,7 +83,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 </dd>

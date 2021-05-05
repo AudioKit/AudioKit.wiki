@@ -3,7 +3,7 @@
 Sampler's Audio Unit - not yet converted to an internal AU
 
 ``` swift
-public class SamplerAudioUnit: AudioUnitBase
+public class SamplerAudioUnit: AudioUnitBase 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class SamplerAudioUnit: AudioUnitBase
 This unit can process in place
 
 ``` swift
-var canProcessInPlace: Bool
+public override var canProcessInPlace: Bool 
 ```
 
 ## Methods
@@ -27,7 +27,7 @@ var canProcessInPlace: Bool
 Create Sampler DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -39,7 +39,7 @@ Reference to Sampler DSP Object
 Stop all voices
 
 ``` swift
-public func stopAllVoices()
+public func stopAllVoices() 
 ```
 
 ### `restartVoices()`
@@ -47,7 +47,7 @@ public func stopAllVoices()
 Restart voices
 
 ``` swift
-public func restartVoices()
+public func restartVoices() 
 ```
 
 ### `loadSampleData(from:)`
@@ -55,7 +55,7 @@ public func restartVoices()
 Load sample data from sample descriptor
 
 ``` swift
-public func loadSampleData(from sampleDataDescriptor: SampleDataDescriptor)
+public func loadSampleData(from sampleDataDescriptor: SampleDataDescriptor) 
 ```
 
 #### Parameters
@@ -67,7 +67,7 @@ public func loadSampleData(from sampleDataDescriptor: SampleDataDescriptor)
 Load data from compressed file
 
 ``` swift
-public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescriptor)
+public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescriptor) 
 ```
 
 #### Parameters
@@ -79,7 +79,7 @@ public func loadCompressedSampleFile(from sampleFileDescriptor: SampleFileDescri
 Unload all the samples from memory
 
 ``` swift
-public func unloadAllSamples()
+public func unloadAllSamples() 
 ```
 
 ### `setNoteFrequency(noteNumber:noteFrequency:)`
@@ -87,7 +87,7 @@ public func unloadAllSamples()
 Assign a note number to a particular frequency
 
 ``` swift
-public func setNoteFrequency(noteNumber: Int32, noteFrequency: Float)
+public func setNoteFrequency(noteNumber: Int32, noteFrequency: Float) 
 ```
 
 #### Parameters
@@ -100,7 +100,7 @@ public func setNoteFrequency(noteNumber: Int32, noteFrequency: Float)
 Create a simple key map
 
 ``` swift
-public func buildSimpleKeyMap()
+public func buildSimpleKeyMap() 
 ```
 
 ### `buildKeyMap()`
@@ -108,7 +108,7 @@ public func buildSimpleKeyMap()
 Build key map
 
 ``` swift
-public func buildKeyMap()
+public func buildKeyMap() 
 ```
 
 ### `setLoop(thruRelease:)`
@@ -116,7 +116,7 @@ public func buildKeyMap()
 Set Loop
 
 ``` swift
-public func setLoop(thruRelease: Bool)
+public func setLoop(thruRelease: Bool) 
 ```
 
 #### Parameters
@@ -128,7 +128,7 @@ public func setLoop(thruRelease: Bool)
 Play the sampler
 
 ``` swift
-public func playNote(noteNumber: MIDINoteNumber, velocity: MIDIVelocity)
+public func playNote(noteNumber: MIDINoteNumber, velocity: MIDIVelocity) 
 ```
 
 #### Parameters
@@ -142,7 +142,7 @@ public func playNote(noteNumber: MIDINoteNumber, velocity: MIDIVelocity)
 Stop the sampler playback of a specific note
 
 ``` swift
-public func stopNote(noteNumber: MIDINoteNumber, immediate: Bool)
+public func stopNote(noteNumber: MIDINoteNumber, immediate: Bool) 
 ```
 
 #### Parameters
@@ -154,7 +154,7 @@ public func stopNote(noteNumber: MIDINoteNumber, immediate: Bool)
 Activate the sustain pedal
 
 ``` swift
-public func sustainPedal(down: Bool)
+public func sustainPedal(down: Bool) 
 ```
 
 #### Parameters

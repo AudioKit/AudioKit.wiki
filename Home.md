@@ -3,31 +3,25 @@
   - [AmplitudeTap](./AmplitudeTap):
     Tap to do amplitude analysis on any node.
     start() will add the tap, and stop() will remove it.
+  - [BaseTap](./BaseTap):
+    Base class for AudioKit taps using AVAudioEngine installTap
   - [FFTTap](./FFTTap):
     FFT Calculation for any node
   - [PitchTap](./PitchTap):
     Tap to do pitch tracking on any node.
     start() will add the tap, and stop() will remove it.
   - [RawDataTap](./RawDataTap):
-    FFT Calculation for any node
-  - [AVAudioPCMBuffer.Peak](./AVAudioPCMBuffer_Peak):
-    Local maximum containing the time, frame position and  amplitude
+    Get the raw data for any node
   - [FormatConverter](./FormatConverter):
     FormatConverter wraps the more complex AVFoundation and CoreAudio audio conversions in an easy to use format.
-  - [FormatConverter.Options](./FormatConverter_Options):
-    The conversion options, leave nil to adopt the value of the input file
   - [WaveformDataRequest](./WaveformDataRequest):
     Request to get data out of an audio file
-  - [AudioUnitPropertyListener](./AudioUnitPropertyListener):
-    Listener to properties in an audio unit
   - [AudioUnitBase](./AudioUnitBase):
     Base class for many AudioKit nodes
   - [AudioEngine](./AudioEngine):
     AudioKit's wrapper for AVAudioEngine
   - [AudioEngine.InputNode](./AudioEngine_InputNode):
     Input node mixer
-  - [Device](./Device):
-    Wrapper for audio device selection
   - [TuningTableETNN](./TuningTableETNN):
     helper object to simulate a Swift tuple for ObjC interoperability
   - [TuningTableDelta12ET](./TuningTableDelta12ET):
@@ -39,40 +33,24 @@
     arbitrary mappings of midi note numbers to musical frequencies
     The default behavior is "12-tone equal temperament" so
     we can integrate in non-microtonal settings with backwards compatibility
-  - [Settings.SessionCategory](./Settings_SessionCategory):
-    Enum of available AVAudioSession Categories
   - [Settings](./Settings):
     Global settings for AudioKit
-  - [Settings.BufferLength](./Settings_BufferLength):
-    Enum of available buffer lengths
-    from Shortest: 2 power 5 samples (32 samples = 0.7 ms @ 44100 kz)
-    to Longest: 2 power 12 samples (4096 samples = 92.9 ms @ 44100 Hz)
-  - [Settings.RampType](./Settings_RampType):
-    Constants for ramps used in ParameterRamp, Fader, and others
-  - [TableType](./TableType):
-    Supported default table types
   - [Table](./Table):
     A table of values accessible as a waveform or lookup mechanism
   - [CallbackLoop](./CallbackLoop):
     Class to handle updating via CADisplayLink
+  - [MultiChannelInputNodeTap.WriteableFile](./MultiChannelInputNodeTap_WriteableFile):
+    An inner class to represent one channel of data to record to file
+  - [MultiChannelInputNodeTap](./MultiChannelInputNodeTap):
+    MultiChannelInputNodeTap is a tap intended to process multiple channels of audio
+    from AVAudioInputNode, or the AVAudioEngine's inputNode. In the case of the engine
+    the input node will have a set of channels that correspond to the hardware being
+    used. This class will read from those channels and write discrete mono files for
+    each similar to how common DAWs record multiple channels from multiple inputs.
   - [NodeRecorder](./NodeRecorder):
-    Simple audio recorder class
+    Simple audio recorder class, requires a minimum buffer length of 128 samples (.short)
   - [BluetoothMIDIButton](./BluetoothMIDIButton):
     A button that will pull up a Bluetooth MIDI menu
-  - [MIDIControl](./MIDIControl):
-    Common name of MIDI Control number from MIDIByte
-  - [MIDICustomMetaEventType](./MIDICustomMetaEventType):
-    MIDI Custom Meta Event Type
-  - [MIDICustomMetaEvent](./MIDICustomMetaEvent):
-    MIDI Custom Meta Event
-  - [MIDIStatus](./MIDIStatus):
-    MIDI Status Message
-  - [MIDIStatusType](./MIDIStatusType):
-    Potential MIDI Status messages
-  - [MIDISystemCommand](./MIDISystemCommand):
-    MIDI System Command
-  - [MIDISystemCommandType](./MIDISystemCommandType):
-    MIDI System Command Type
   - [MIDIClockListener](./MIDIClockListener):
     This class is used to count midi clock events and inform observers
     every 24 pulses (1 quarter note)
@@ -85,12 +63,8 @@
   - [MIDISystemRealTimeListener](./MIDISystemRealTimeListener):
     This MIDIListener looks for midi system real time (SRT)
     midi system messages.
-  - [MIDISystemRealTimeListener.SRTState](./MIDISystemRealTimeListener_SRTState):
-    System real-tiem state
   - [MIDITempoListener](./MIDITempoListener):
     A AudioKit midi listener that looks at midi clock messages and calculates a BPM
-  - [MIDITimeFormat](./MIDITimeFormat):
-    MIDI Time Format
   - [MIDI](./MIDI):
     MIDI input and output handler
   - [MIDICallbackInstrument](./MIDICallbackInstrument):
@@ -98,22 +72,6 @@
     This is used mostly with the AppleSequencer sending to a MIDIEndpointRef
     Another callback instrument, CallbackInstrument
     You will need to enable "Background Modes - Audio" in your project for this to work.
-  - [EndpointInfo](./EndpointInfo):
-    Information about a MIDI Endpoint
-  - [MIDIEvent](./MIDIEvent):
-    A container for the values that define a MIDI event
-  - [MIDIFile](./MIDIFile):
-    MIDI File
-  - [MIDIFileChunkType](./MIDIFileChunkType):
-    MIDI FIle Chunk type
-  - [MIDIFileChunkEvent](./MIDIFileChunkEvent):
-    MIDI File Chunk Event
-  - [MIDIFileTempoTrack](./MIDIFileTempoTrack):
-    MIDI File Tempo Track
-  - [MIDIFileTrack](./MIDIFileTrack):
-    MIDI File Track
-  - [MIDIFileTrackChunk](./MIDIFileTrackChunk):
-    MIDI File Track Chunk
   - [MIDINoteDuration](./MIDINoteDuration):
     MIDI Note Duration
   - [MIDIFileTrackNoteMap](./MIDIFileTrackNoteMap):
@@ -124,24 +82,18 @@
   - [MIDINode](./MIDINode):
     A version of Instrument specifically targeted to instruments that
     should be triggerable via MIDI or sequenced with the sequencer.
-  - [MIDINoteData](./MIDINoteData):
-    Struct holding revelant data for MusicTrackManager note events
   - [MIDIPlayer](./MIDIPlayer):
     Simple MIDI Player based on Apple's AVAudioSequencer which has limited capabilities
   - [MIDISampler](./MIDISampler):
     MIDI receiving Sampler
   - [MIDIHelper](./MIDIHelper):
     Helper functions for MIDI
-  - [MIDISysExMessage](./MIDISysExMessage):
-    MIDI System Exclusive Message
   - [MIDITimeout](./MIDITimeout):
     A class that performs an action block, then starts a timer that
     catches timeout conditions where a response is not received.
     Since the external caller is responsible for what constitues succes,
     they are expected to call succeed() which will prevent timeout from
     happening.
-  - [MIDIVariableLengthQuantity](./MIDIVariableLengthQuantity):
-    MIDI Varialbe Length Quantity
   - [CallbackInstrument](./CallbackInstrument):
     New sample-accurate version of CallbackInstrument
     Old CallbackInstrument renamed to MIDICallbackInstrument
@@ -193,6 +145,10 @@
     AudioKit version of Apple's DynamicsProcessor Audio Unit's Expansion Components
   - [PeakLimiter](./PeakLimiter):
     AudioKit version of Apple's PeakLimiter Audio Unit
+  - [TransientShaper](./TransientShaper):
+    Transient shaper
+  - [TransientShaper.InternalAU](./TransientShaper_InternalAU):
+    Internal audio unit for Transient Shaper
   - [AmplitudeEnvelope](./AmplitudeEnvelope):
     Triggerable classic ADSR envelope
   - [AmplitudeEnvelope.InternalAU](./AmplitudeEnvelope_InternalAU):
@@ -368,8 +324,6 @@
     Internal Audio Unit for FlatFrequencyResponseReverb
   - [Reverb](./Reverb):
     AudioKit version of Apple's Reverb Audio Unit
-  - [Reverb2](./Reverb2):
-    AudioKit version of Apple's Reverb2 Audio Unit
   - [ZitaReverb](./ZitaReverb):
     8 FDN stereo zitareverb algorithm, imported from Faust.
   - [ZitaReverb.InternalAU](./ZitaReverb_InternalAU):
@@ -386,6 +340,11 @@
     White noise generator
   - [WhiteNoise.InternalAU](./WhiteNoise_InternalAU):
     Internal Audio Unit for WhiteNoise
+  - [DynamicOscillator](./DynamicOscillator):
+    Reads from the table sequentially and repeatedly at given frequency.
+    Linear interpolation is applied for table look up from internal phase values.
+  - [DynamicOscillator.InternalAU](./DynamicOscillator_InternalAU):
+    Internal Audio Unit for DynamicOscillator
   - [FMOscillator](./FMOscillator):
     Classic FM Synthesis audio generation.
   - [FMOscillator.InternalAU](./FMOscillator_InternalAU):
@@ -439,20 +398,16 @@
     Internal audio unit for mandolin string
   - [MetalBar](./MetalBar):
     Physical model approximating the sound of a struck metal bar
-    TODO This node needs to have tests
   - [MetalBar.InternalAU](./MetalBar_InternalAU):
     Internal Audio Unit for MetalBar
   - [PluckedString](./PluckedString):
     Karplus-Strong plucked string instrument.
-    TODO This node needs tests
   - [PluckedString.InternalAU](./PluckedString_InternalAU):
     Internal Audio Unit for PluckedString
   - [RhodesPianoKey](./RhodesPianoKey):
     STK RhodesPiano
   - [RhodesPianoKey.InternalAU](./RhodesPianoKey_InternalAU):
     Internal audio unit for Rhodes piano key
-  - [ShakerType](./ShakerType):
-    Type of shaker to use
   - [Shaker](./Shaker):
     STK Shaker
   - [Shaker.InternalAU](./Shaker_InternalAU):
@@ -495,7 +450,7 @@
   - [Fader.InternalAU](./Fader_InternalAU):
     Internal audio unit for fader
   - [Mixer](./Mixer):
-    AudioKit version of Apple's Mixer Node. Mixes a varaiadic list of Nodes.
+    AudioKit version of Apple's Mixer Node. Mixes a variadic list of Nodes.
   - [Panner](./Panner):
     Stereo Panner
   - [Panner.InternalAU](./Panner_InternalAU):
@@ -508,15 +463,14 @@
     AudioKIt connection point
   - [PolyphonicNode](./PolyphonicNode):
     Bare bones implementation of Polyphonic protocol
-  - [NodeParameterDef](./NodeParameterDef):
-    Definition or specification of a node parameter
   - [NodeParameter](./NodeParameter):
     NodeParameter wraps AUParameter in a user-friendly interface and adds some AudioKit-specific functionality.
     New version for use with Parameter property wrapper.
-  - [Parameter](./Parameter):
-    Wraps NodeParameter so we can easily assign values to it.
   - [AudioPlayer](./AudioPlayer):
-    Wrapper for AVAudioPlayerNode.
+    Wrapper for AVAudioPlayerNode with a simplified API. The player exists in two interchangeable modes
+    either playing from memory (isBuffered) or streamed from disk. Longer files are recommended to be
+    played from disk. If you want seamless looping then buffer it. You can still loop from disk, but the
+    loop will not be totally seamless.
   - [PhaseLockedVocoder](./PhaseLockedVocoder):
     This is a phase locked vocoder. It has the ability to play back an audio
     file loaded into an ftable like a sampler would. Unlike a typical sampler,
@@ -527,8 +481,6 @@
     Sampler audio generation.
   - [PresetBuilder](./PresetBuilder):
     Builds presets for Apple sampler to read from
-  - [SampleTriggerMode](./SampleTriggerMode):
-    Type of triggering to use
   - [Sampler](./Sampler):
     Sampler
   - [SamplerAudioUnit](./SamplerAudioUnit):
@@ -551,16 +503,93 @@
     Stereo version of ComputedParameter
   - [AppleSequencer](./AppleSequencer):
     Sequencer based on tried-and-true CoreAudio/MIDI Sequencing
+  - [MusicTrackManager](./MusicTrackManager):
+    Wrapper for internal Apple MusicTrack
+  - [Sequencer](./Sequencer):
+    Open-source AudioKit Sequencer
+  - [SequencerTrack](./SequencerTrack):
+    Audio player that loads a sample into memory
+  - [AnalysisMode](./AnalysisMode):
+    Tyep of analysis
+  - [StereoMode](./StereoMode):
+    How to deal with stereo signals
+  - [FormatConverter.BitDepthRule](./FormatConverter_BitDepthRule):
+    An option to block upsampling to a higher bit depth than the source.
+    For example, converting to 24bit from 16 doesn't have much benefit
+  - [Settings.SessionCategory](./Settings_SessionCategory):
+    Enum of available AVAudioSession Categories
+  - [Settings.BufferLength](./Settings_BufferLength):
+    Enum of available buffer lengths
+    from Shortest: 2 power 5 samples (32 samples = 0.7 ms @ 44100 kz)
+    to Longest: 2 power 12 samples (4096 samples = 92.9 ms @ 44100 Hz)
+  - [TableType](./TableType):
+    Supported default table types
+  - [MIDIControl](./MIDIControl):
+    Common name of MIDI Control number from MIDIByte
+  - [MIDICustomMetaEventType](./MIDICustomMetaEventType):
+    MIDI Custom Meta Event Type
+  - [MIDIStatusType](./MIDIStatusType):
+    Potential MIDI Status messages
+  - [MIDISystemCommand](./MIDISystemCommand):
+    MIDI System Command
+  - [MIDISystemCommandType](./MIDISystemCommandType):
+    MIDI System Command Type
+  - [MIDISystemRealTimeListener.SRTState](./MIDISystemRealTimeListener_SRTState):
+    System real-tiem state
+  - [MIDITimeFormat](./MIDITimeFormat):
+    MIDI Time Format
+  - [MIDIFileChunkType](./MIDIFileChunkType):
+    MIDI FIle Chunk type
+  - [ShakerType](./ShakerType):
+    Type of shaker to use
+  - [SampleTriggerMode](./SampleTriggerMode):
+    Type of triggering to use
+  - [TimeSignature.TimeSignatureBottomValue](./TimeSignature_TimeSignatureBottomValue):
+    Denominator of the time signature
+  - [AVAudioPCMBuffer.Peak](./AVAudioPCMBuffer_Peak):
+    Local maximum containing the time, frame position and  amplitude
+  - [FormatConverter.Options](./FormatConverter_Options):
+    The conversion options, leave any property nil to adopt the value of the input file
+  - [AudioUnitPropertyListener](./AudioUnitPropertyListener):
+    Listener to properties in an audio unit
+  - [Device](./Device):
+    Wrapper for audio device selection
+  - [MultiChannelInputNodeTap.FileChannel](./MultiChannelInputNodeTap_FileChannel):
+    a file name and its associated input channel
+  - [MIDICustomMetaEvent](./MIDICustomMetaEvent):
+    MIDI Custom Meta Event
+  - [MIDIStatus](./MIDIStatus):
+    MIDI Status Message
+  - [EndpointInfo](./EndpointInfo):
+    Information about a MIDI Endpoint
+  - [MIDIEvent](./MIDIEvent):
+    A container for the values that define a MIDI event
+  - [MIDIFile](./MIDIFile):
+    MIDI File
+  - [MIDIFileChunkEvent](./MIDIFileChunkEvent):
+    MIDI File Chunk Event
+  - [MIDIFileTempoTrack](./MIDIFileTempoTrack):
+    MIDI File Tempo Track
+  - [MIDIFileTrack](./MIDIFileTrack):
+    MIDI File Track
+  - [MIDIFileTrackChunk](./MIDIFileTrackChunk):
+    MIDI File Track Chunk
+  - [MIDINoteData](./MIDINoteData):
+    Struct holding revelant data for MusicTrackManager note events
+  - [MIDISysExMessage](./MIDISysExMessage):
+    MIDI System Exclusive Message
+  - [MIDIVariableLengthQuantity](./MIDIVariableLengthQuantity):
+    MIDI Varialbe Length Quantity
+  - [NodeParameterDef](./NodeParameterDef):
+    Definition or specification of a node parameter
+  - [Parameter](./Parameter):
+    Wraps NodeParameter so we can easily assign values to it.
   - [AppleMIDIEvent](./AppleMIDIEvent):
     Apple MIDI Event
   - [MIDIProgramChangeEvent](./MIDIProgramChangeEvent):
     MIDI Program Change Event
-  - [MusicTrackManager](./MusicTrackManager):
-    Wrapper for internal Apple MusicTrack
   - [TimeSignature](./TimeSignature):
     Time Signature
-  - [TimeSignature.TimeSignatureBottomValue](./TimeSignature_TimeSignatureBottomValue):
-    Denominator of the time signature
   - [AutomationCurve](./AutomationCurve):
     An automation curve (with curved segments) suitable for any time varying parameter.
     Includes functions for manipulating automation curves and conversion to linear automation ramps
@@ -569,38 +598,6 @@
     Container for the notion of time in sequencing
   - [NoteEventSequence](./NoteEventSequence):
     A value type for sequences.
-  - [Sequencer](./Sequencer):
-    Open-source AudioKit Sequencer
-  - [SequencerTrack](./SequencerTrack):
-    Audio player that loads a sample into memory
-  - [ADSRView](./ADSRView):
-    A click and draggable view of an ADSR Envelope (Atttack, Decay, Sustain, Release)
-  - [ADSRView](./ADSRView):
-    A click and draggable view of an ADSR Envelope (Atttack, Decay, Sustain, Release)
-  - [KeyboardView](./KeyboardView):
-    Clickable keyboard mainly used for AudioKit playgrounds
-  - [KeyboardView](./KeyboardView):
-    View that displays a piano keyboard
-  - [MIDITrackView](./MIDITrackView):
-    Display a MIDI Sequence in a track
-  - [MultitouchGestureRecognizer](./MultitouchGestureRecognizer):
-    `UIGestureRecognizer` subclass which tracks the state of individual touches.
-  - [MultitouchGestureRecognizer.Mode](./MultitouchGestureRecognizer_Mode):
-    Denotes the way the list of touches is managed.
-  - [MultitouchGestureRecognizer.MultitouchState](./MultitouchGestureRecognizer_MultitouchState):
-    The current gesture recognizer state, as it pertains to the `sustain` setting.
-  - [NodeFFTPlot](./NodeFFTPlot):
-    Plot the FFT output from any node in an signal processing graph
-  - [NodeOutputPlot](./NodeOutputPlot):
-    Plot the output from any node in an signal processing graph
-  - [TableView](./TableView):
-    Displays the values in the table into a nice graph
-  - [TableView](./TableView):
-    Displays the values in the table into a nice graph
-  - [Waveform](./Waveform):
-    Container CALayer based class for multiple CAWaveformLayers
-  - [WaveformLayer](./WaveformLayer):
-    A CAShapeLayer rendering of a mono waveform. Can be updated on any thread.
 
 # Protocols
 
@@ -608,6 +605,8 @@
     Protocol for AudioKit nodes that have their own internal audio unit
   - [Occupiable](./Occupiable):
     Anything that can hold a value (strings, arrays, etc)
+  - [MultiChannelInputNodeTapDelegate](./MultiChannelInputNodeTapDelegate):
+    Delegate for the Mutli-Channel Input Node Tap
   - [MIDIMessage](./MIDIMessage):
     MIDI Message Protocol
   - [MIDIBeatObserver](./MIDIBeatObserver):
@@ -624,10 +623,10 @@
     MIDI Listener protocol
   - [MIDITransformer](./MIDITransformer):
     MIDI Transformer converting an array of MIDI events into another array
+  - [NamedNode](./NamedNode):
+    Protocol to allow nice printouts for debugging connections
   - [Polyphonic](./Polyphonic):
     Protocol for responding to play and stop of MIDI notes
-  - [Tappable](./Tappable):
-    Protocol to allow nodes to be tapped using AudioKit's tapping system (not AVAudioEngine's installTap)
   - [Toggleable](./Toggleable):
     Protocol for dictating that a node can be in a started or stopped state
   - [NodeParameterType](./NodeParameterType):
@@ -643,57 +642,6 @@
     These could be numbers (floats, doubles, ints) or other operations themselves
     Since parameters can be audio in mono or stereo format, the protocol
     requires that an OperationParameter defines method to switch between stereo and mono
-  - [KeyboardDelegate](./KeyboardDelegate):
-    Delegate for keyboard events
-  - [MultitouchGestureRecognizerDelegate](./MultitouchGestureRecognizerDelegate):
-    Extension of `UIGestureRecognizerDelegate` which allows the delegate to receive messages relating to
-    individual touches. The `delegate` property can be set to a class
-    implementing `MultitouchGestureRecognizerDelegate` and it will receive these messages.
-
-# Operators
-
-  - [+(left:​right:​)](./+\(left:right:\)):
-    Addition
-  - [+(left:​right:​)](./+\(left:right:\)):
-    Addition
-  - [-(left:​right:​)](./-\(left:right:\)):
-    Subtraction
-  - [-(left:​right:​)](./-\(left:right:\)):
-    Subtraction
-  - [~==(left:​right:​)](./~==\(left:right:\)):
-    Approximate equality
-  - [~\!=(left:​right:​)](./~!=\(left:right:\)):
-    Approximate inequality
-  - [~\<=(left:​right:​)](./~%3C=\(left:right:\)):
-    Approximate less than or equal to
-  - [~\>=(left:​right:​)](./~%3E=\(left:right:\)):
-    Approximate greater than or equal to
-  - [~\<(left:​right:​)](./~%3C\(left:right:\)):
-    Approximate less than
-  - [~\>(left:​right:​)](./~%3E\(left:right:\)):
-    Approximate greater than
-  - [❗️(a:​)](./%E2%9D%97%EF%B8%8F\(a:\)):
-    Negative logic can be confusing, so we draw special attention to those cases
-  - [+(left:​right:​)](./+\(left:right:\)):
-    Helper function for addition
-  - [/(numerator:​denominator:​)](.//\(numerator:denominator:\)):
-    Helper function for Division
-  - [/(numerator:​denominator:​)](.//\(numerator:denominator:\)):
-    Helper function for Division
-  - [\*(left:​right:​)](./*\(left:right:\)):
-    Helper function for Multiplication
-  - [\*(left:​right:​)](./*\(left:right:\)):
-    Helper function for Multiplication
-  - [\*(left:​right:​)](./*\(left:right:\)):
-    Helper function for Multiplication
-  - [-(left:​right:​)](./-\(left:right:\)):
-    Helper function for Subtraction
-  - [-(first:​second:​)](./-\(first:second:\)):
-    Helper function for subtraction
-  - [-(x:​)](./-\(x:\)):
-    Negation
-  - [-(x:​)](./-\(x:\)):
-    Negation
 
 # Global Typealiases
 
@@ -728,21 +676,20 @@
     Function type for MIDI callbacks
   - [BPM](./BPM):
     Type alias for Tempo to make it clear when we're working with tempo in beats per minute
-  - [ADSRCallback](./ADSRCallback):
-    Call back for values for attack, decay, sustain, and release parameters
 
 # Global Functions
 
   - [CheckError(\_:​)](./CheckError\(_:\))
   - [fourCC(\_:​)](./fourCC\(_:\)):
     Helper function to convert codes for Audio Units
+  - [loadAudioSignal(audioURL:​)](./loadAudioSignal\(audioURL:\)):
+    Load the audio information from a url to an audio file
+    Returns the floating point array of values, sample rate, and frame count
   - [ExceptionCatcher(\_:​)](./ExceptionCatcher\(_:\)):
     Exception catcher
   - [Log(\_:​log:​type:​file:​function:​line:​)](./Log\(_:log:type:file:function:line:\)):
     Wrapper for  os\_log logging system. It currently shows filename,  function, and line number,
     but that might be removed if it shows any negative performance impact (Apple recommends against it).
-  - [audition(\_:​)](./audition\(_:\)):
-    Audition a buffer, especially useful in AudioKit testing
   - [max(*:​*:​)](./max\(_:_:\)):
     Maximum of two operations
   - [max(*:​*:​)](./max\(_:_:\)):
@@ -778,3 +725,40 @@
     Note on shortcut
   - [noteOffByte](./noteOffByte):
     Note off shortcut
+
+# Operators
+
+  - [~\>=](./~%3E=)
+  - [~\>](./~%3E)
+  - [~==](./~==)
+  - [~\<=](./~%3C=)
+  - [~\<](./~%3C)
+  - [~\!=](./~!=)
+
+# Extensions
+
+  - [AUParameter](./AUParameter)
+  - [AUParameterTree](./AUParameterTree)
+  - [AUValue](./AUValue)
+  - [AVAudioEngine](./AVAudioEngine)
+  - [AVAudioFile](./AVAudioFile)
+  - [AVAudioMixerNode](./AVAudioMixerNode)
+  - [AVAudioNode](./AVAudioNode)
+  - [AVAudioPCMBuffer](./AVAudioPCMBuffer)
+  - [AVAudioTime](./AVAudioTime)
+  - [AVURLAsset](./AVURLAsset)
+  - [Array](./Array)
+  - [AudioComponentDescription](./AudioComponentDescription)
+  - [AudioUnitParameterOptions](./AudioUnitParameterOptions)
+  - [Bool](./Bool)
+  - [CGFloat](./CGFloat)
+  - [CGRect](./CGRect)
+  - [ClosedRange](./ClosedRange)
+  - [Double](./Double)
+  - [Int](./Int)
+  - [MIDIByte](./MIDIByte)
+  - [OSLog](./OSLog)
+  - [ParameterAutomationPoint](./ParameterAutomationPoint)
+  - [RangeReplaceableCollection](./RangeReplaceableCollection)
+  - [Sequence](./Sequence)
+  - [String](./String)

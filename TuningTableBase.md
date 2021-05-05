@@ -6,7 +6,7 @@ The default behavior is "12-tone equal temperament" so
 we can integrate in non-microtonal settings with backwards compatibility
 
 ``` swift
-open class TuningTableBase: NSObject
+open class TuningTableBase: NSObject 
 ```
 
 ## Inheritance
@@ -39,7 +39,7 @@ public typealias Cents = Double
 Initialization for standard default 12 tone equal temperament
 
 ``` swift
-override public init()
+override public init() 
 ```
 
 ## Properties
@@ -49,7 +49,7 @@ override public init()
 Standard Nyquist frequency
 
 ``` swift
-let NYQUIST: Frequency = Settings.sampleRate / 2
+public static let NYQUIST: Frequency = Settings.sampleRate / 2
 ```
 
 ### `midiNoteCount`
@@ -57,7 +57,7 @@ let NYQUIST: Frequency = Settings.sampleRate / 2
 Total number of MIDI Notes available to play
 
 ``` swift
-let midiNoteCount = 128
+public static let midiNoteCount = 128
 ```
 
 ### `npo`
@@ -66,7 +66,7 @@ Notes Per Octave:​ The count of the frequency array
 Defaults to 12 for the base class...should be overridden by subclasses
 
 ``` swift
-var npo: Int
+public var npo: Int 
 ```
 
 ## Methods
@@ -76,7 +76,7 @@ var npo: Int
 Return the Frequency for the given MIDINoteNumber
 
 ``` swift
-public func frequency(forNoteNumber noteNumber: MIDINoteNumber) -> Frequency
+public func frequency(forNoteNumber noteNumber: MIDINoteNumber) -> Frequency 
 ```
 
 ### `setFrequency(_:at:)`
@@ -84,5 +84,5 @@ public func frequency(forNoteNumber noteNumber: MIDINoteNumber) -> Frequency
 Set frequency of a given note number
 
 ``` swift
-public func setFrequency(_ frequency: Frequency, at noteNumber: MIDINoteNumber)
+public func setFrequency(_ frequency: Frequency, at noteNumber: MIDINoteNumber) 
 ```

@@ -3,7 +3,7 @@
 MIDI Time Format
 
 ``` swift
-public enum MIDITimeFormat
+public enum MIDITimeFormat: Int 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public enum MIDITimeFormat
 Ticks Per Beat
 
 ``` swift
-case ticksPerBeat
+case ticksPerBeat = 0
 ```
 
 ### `framesPerSecond`
@@ -25,5 +25,5 @@ case ticksPerBeat
 Frames per second
 
 ``` swift
-case framesPerSecond
+case framesPerSecond = 1
 ```

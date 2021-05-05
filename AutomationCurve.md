@@ -5,7 +5,7 @@ Includes functions for manipulating automation curves and conversion to linear a
 used by DSP code.
 
 ``` swift
-public struct AutomationCurve
+public struct AutomationCurve 
 ```
 
 ## Nested Type Aliases
@@ -25,7 +25,7 @@ public typealias Point = ParameterAutomationPoint
 Initialize with points
 
 ``` swift
-public init(points: [Point])
+public init(points: [Point]) 
 ```
 
 #### Parameters
@@ -39,7 +39,7 @@ public init(points: [Point])
 Array of points that make up the curve
 
 ``` swift
-var points: [Point]
+public var points: [Point]
 ```
 
 ## Methods
@@ -50,7 +50,8 @@ Returns a new piecewise-linear automation curve which can be handed off to the a
 for efficient processing.
 
 ``` swift
-public func evaluate(initialValue: AUValue, resolution: Float) -> [AutomationEvent]
+public func evaluate(initialValue: AUValue,
+                         resolution: Float) -> [AutomationEvent] 
 ```
 
 #### Parameters
@@ -67,7 +68,7 @@ A new array of piecewise linear automation points
 Replaces automation over a time range.
 
 ``` swift
-public func replace(range: ClosedRange<Float>, withPoints newPoints: [(Float, AUValue)]) -> AutomationCurve
+public func replace(range: ClosedRange<Float>, withPoints newPoints: [(Float, AUValue)]) -> AutomationCurve 
 ```
 
 Use this when calculating a new automation curve after recording automation.

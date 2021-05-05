@@ -3,7 +3,7 @@
 MIDI System Command Type
 
 ``` swift
-public enum MIDISystemCommandType
+public enum MIDISystemCommandType 
 ```
 
 ## Enumeration Cases

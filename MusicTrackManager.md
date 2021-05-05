@@ -3,7 +3,7 @@
 Wrapper for internal Apple MusicTrack
 
 ``` swift
-open class MusicTrackManager
+open class MusicTrackManager 
 ```
 
 ## Initializers
@@ -13,7 +13,7 @@ open class MusicTrackManager
 Initialize with a name
 
 ``` swift
-public init(name: String = "Unnamed")
+public init(name: String = "Unnamed") 
 ```
 
 #### Parameters
@@ -25,7 +25,7 @@ public init(name: String = "Unnamed")
 Initialize with a music track
 
 ``` swift
-public init(musicTrack: MusicTrack, name: String = "Unnamed")
+public init(musicTrack: MusicTrack, name: String = "Unnamed") 
 ```
 
 #### Parameters
@@ -38,7 +38,7 @@ public init(musicTrack: MusicTrack, name: String = "Unnamed")
 Initialize with a music track and the NoteEventSequence
 
 ``` swift
-public init(musicTrack: MusicTrack, sequencer: AppleSequencer)
+public init(musicTrack: MusicTrack, sequencer: AppleSequencer) 
 ```
 
 #### Parameters
@@ -52,7 +52,7 @@ public init(musicTrack: MusicTrack, sequencer: AppleSequencer)
 Array of Apple MIDI Events
 
 ``` swift
-var eventData: [AppleMIDIEvent]?
+open var eventData: [AppleMIDIEvent]? 
 ```
 
 ### `noteData`
@@ -60,7 +60,7 @@ var eventData: [AppleMIDIEvent]?
 Array of Apple MIDI Events
 
 ``` swift
-var noteData: [AppleMIDIEvent]?
+open var noteData: [AppleMIDIEvent]? 
 ```
 
 ### `programChangeEvents`
@@ -68,7 +68,7 @@ var noteData: [AppleMIDIEvent]?
 Array of MIDI Program Change Events
 
 ``` swift
-var programChangeEvents: [MIDIProgramChangeEvent]
+open var programChangeEvents: [MIDIProgramChangeEvent] 
 ```
 
 ### `internalMusicTrack`
@@ -76,7 +76,7 @@ var programChangeEvents: [MIDIProgramChangeEvent]
 The representation of Apple's underlying music track
 
 ``` swift
-var internalMusicTrack: MusicTrack?
+open var internalMusicTrack: MusicTrack?
 ```
 
 ### `initMusicTrack`
@@ -84,7 +84,7 @@ var internalMusicTrack: MusicTrack?
 A copy of the original track at init
 
 ``` swift
-var initMusicTrack: MusicTrack?
+open var initMusicTrack: MusicTrack?
 ```
 
 ### `sequencer`
@@ -92,7 +92,7 @@ var initMusicTrack: MusicTrack?
 Sequencer this music track is part of
 
 ``` swift
-var sequencer
+open var sequencer 
 ```
 
 ### `trackPointer`
@@ -100,7 +100,7 @@ var sequencer
 Pointer to the Music Track
 
 ``` swift
-var trackPointer: UnsafeMutablePointer<MusicTrack>?
+open var trackPointer: UnsafeMutablePointer<MusicTrack>?
 ```
 
 ### `initTrackPointer`
@@ -108,7 +108,7 @@ var trackPointer: UnsafeMutablePointer<MusicTrack>?
 Pointer to the initial music track
 
 ``` swift
-var initTrackPointer: UnsafeMutablePointer<MusicTrack>?
+open var initTrackPointer: UnsafeMutablePointer<MusicTrack>?
 ```
 
 ### `isNotEmpty`
@@ -116,7 +116,7 @@ var initTrackPointer: UnsafeMutablePointer<MusicTrack>?
 Nicer function for not empty
 
 ``` swift
-var isNotEmpty: Bool
+open var isNotEmpty: Bool 
 ```
 
 ### `length`
@@ -124,7 +124,7 @@ var isNotEmpty: Bool
 Total duration of the music track
 
 ``` swift
-var length: MusicTimeStamp
+open var length: MusicTimeStamp 
 ```
 
 ### `initLength`
@@ -132,7 +132,7 @@ var length: MusicTimeStamp
 Total duration of the music track
 
 ``` swift
-var initLength: MusicTimeStamp
+open var initLength: MusicTimeStamp 
 ```
 
 ### `isEmpty`
@@ -140,7 +140,7 @@ var initLength: MusicTimeStamp
 Determine if the sequence is empty
 
 ``` swift
-var isEmpty: Bool
+open var isEmpty: Bool 
 ```
 
 ## Methods
@@ -150,7 +150,7 @@ var isEmpty: Bool
 Get debug information
 
 ``` swift
-public func debug()
+public func debug() 
 ```
 
 ### `setNodeOutput(_:)`
@@ -158,7 +158,7 @@ public func debug()
 Set the Node Output
 
 ``` swift
-public func setNodeOutput(_ node: AUNode)
+public func setNodeOutput(_ node: AUNode) 
 ```
 
 #### Parameters
@@ -170,7 +170,7 @@ public func setNodeOutput(_ node: AUNode)
 Set loop info
 
 ``` swift
-public func setLoopInfo(_ duration: Duration, numberOfLoops: Int)
+public func setLoopInfo(_ duration: Duration, numberOfLoops: Int) 
 ```
 
 #### Parameters
@@ -185,7 +185,7 @@ If any of your notes are longer than the new length, this will truncate those no
 This will truncate your sequence if you shorten it - so make a copy if you plan on doing that.
 
 ``` swift
-public func setLength(_ duration: Duration)
+public func setLength(_ duration: Duration) 
 ```
 
 #### Parameters
@@ -197,7 +197,7 @@ public func setLength(_ duration: Duration)
 A less destructive and simpler way to set the length
 
 ``` swift
-public func setLengthSoft(_ duration: Duration)
+public func setLengthSoft(_ duration: Duration) 
 ```
 
 #### Parameters
@@ -209,7 +209,7 @@ public func setLengthSoft(_ duration: Duration)
 Clear all events from the track
 
 ``` swift
-public func clear()
+public func clear() 
 ```
 
 ### `clearMetaEvents()`
@@ -217,7 +217,7 @@ public func clear()
 Clear meta events from the track
 
 ``` swift
-public func clearMetaEvents()
+public func clearMetaEvents() 
 ```
 
 ### `clearSysExEvents()`
@@ -225,7 +225,7 @@ public func clearMetaEvents()
 Clear SysEx events from the track
 
 ``` swift
-public func clearSysExEvents()
+public func clearSysExEvents() 
 ```
 
 ### `clearNote(_:)`
@@ -233,7 +233,7 @@ public func clearSysExEvents()
 Clear a specific note
 
 ``` swift
-public func clearNote(_ note: MIDINoteNumber)
+public func clearNote(_ note: MIDINoteNumber) 
 ```
 
 ### `clearRange(start:duration:)`
@@ -241,7 +241,7 @@ public func clearNote(_ note: MIDINoteNumber)
 Clear all events from this track within the specified range
 
 ``` swift
-public func clearRange(start: Duration, duration: Duration)
+public func clearRange(start: Duration, duration: Duration) 
 ```
 
 #### Parameters
@@ -254,7 +254,11 @@ public func clearRange(start: Duration, duration: Duration)
 Add Note to sequence
 
 ``` swift
-public func add(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, position: Duration, duration: Duration, channel: MIDIChannel = 0)
+public func add(noteNumber: MIDINoteNumber,
+                    velocity: MIDIVelocity,
+                    position: Duration,
+                    duration: Duration,
+                    channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -270,7 +274,7 @@ public func add(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, position: Du
 Add Note to sequence with MIDINoteData
 
 ``` swift
-public func add(midiNoteData: MIDINoteData)
+public func add(midiNoteData: MIDINoteData) 
 ```
 
 #### Parameters
@@ -283,7 +287,7 @@ Erases current note events and recreates track from note data in MIDINoteData ar
 Order of structs in array is irrelevant
 
 ``` swift
-public func replaceMIDINoteData(with trackMIDINoteData: [MIDINoteData])
+public func replaceMIDINoteData(with trackMIDINoteData: [MIDINoteData]) 
 ```
 
 #### Parameters
@@ -295,7 +299,10 @@ public func replaceMIDINoteData(with trackMIDINoteData: [MIDINoteData])
 Add Controller change to sequence
 
 ``` swift
-public func addController(_ controller: MIDIByte, value: MIDIByte, position: Duration, channel: MIDIChannel = 0)
+public func addController(_ controller: MIDIByte,
+                              value: MIDIByte,
+                              position: Duration,
+                              channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -310,7 +317,9 @@ public func addController(_ controller: MIDIByte, value: MIDIByte, position: Dur
 Add polyphonic key pressure (a.k.a aftertouch)
 
 ``` swift
-public func addAftertouch(_ noteNumber: MIDINoteNumber, pressure: MIDIByte, position: Duration, channel: MIDIChannel = 0)
+public func addAftertouch(_ noteNumber: MIDINoteNumber,
+                              pressure: MIDIByte,
+                              position: Duration, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -325,7 +334,9 @@ public func addAftertouch(_ noteNumber: MIDINoteNumber, pressure: MIDIByte, posi
 Add channel pressure (a.k.a. global aftertouch)
 
 ``` swift
-public func addChannelAftertouch(pressure: MIDIByte, position: Duration, channel: MIDIChannel = 0)
+public func addChannelAftertouch(pressure: MIDIByte,
+                                     position: Duration,
+                                     channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -339,7 +350,7 @@ public func addChannelAftertouch(pressure: MIDIByte, position: Duration, channel
 Add SysEx message to sequence
 
 ``` swift
-public func addSysEx(_ data: [MIDIByte], position: Duration)
+public func addSysEx(_ data: [MIDIByte], position: Duration) 
 ```
 
 #### Parameters
@@ -352,7 +363,9 @@ public func addSysEx(_ data: [MIDIByte], position: Duration)
 Add Pitch Bend change to sequence
 
 ``` swift
-public func addPitchBend(_ value: Int = 8_192, position: Duration, channel: MIDIChannel = 0)
+public func addPitchBend(_ value: Int = 8_192,
+                             position: Duration,
+                             channel: MIDIChannel = 0) 
 ```
 
   - 8192 is no pitch bend.
@@ -368,7 +381,7 @@ public func addPitchBend(_ value: Int = 8_192, position: Duration, channel: MIDI
 Add Pitch Bend reset to sequence
 
 ``` swift
-public func resetPitchBend(position: Duration, channel: MIDIChannel = 0)
+public func resetPitchBend(position: Duration, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -382,7 +395,7 @@ Get an array of all the MIDI Note data in the internalMusicTrack
 Modifying this array alone will not change the internalMusicTrack
 
 ``` swift
-public func getMIDINoteData() -> [MIDINoteData]
+public func getMIDINoteData() -> [MIDINoteData] 
 ```
 
 NB: The data is generated sequentially, but maintaining the order in not important
@@ -392,7 +405,7 @@ NB: The data is generated sequentially, but maintaining the order in not importa
 Copy this track to another track
 
 ``` swift
-public func copyAndMergeTo(musicTrack: MusicTrackManager)
+public func copyAndMergeTo(musicTrack: MusicTrackManager) 
 ```
 
 #### Parameters
@@ -404,7 +417,7 @@ public func copyAndMergeTo(musicTrack: MusicTrackManager)
 Copy this track to another track
 
 ``` swift
-public func copyOf() -> MusicTrackManager?
+public func copyOf() -> MusicTrackManager? 
 ```
 
   - returns a copy of this track that can be edited independently
@@ -414,7 +427,7 @@ public func copyOf() -> MusicTrackManager?
 Reset to initial values
 
 ``` swift
-public func resetToInit()
+public func resetToInit() 
 ```
 
 ### `setMIDIOutput(_:)`
@@ -422,7 +435,8 @@ public func resetToInit()
 Set the MIDI Ouput
 
 ``` swift
-@available(tvOS 12.0, *) public func setMIDIOutput(_ endpoint: MIDIEndpointRef)
+@available(tvOS 12.0, *)
+    public func setMIDIOutput(_ endpoint: MIDIEndpointRef) 
 ```
 
 #### Parameters

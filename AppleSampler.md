@@ -3,7 +3,7 @@
 Sampler audio generation.
 
 ``` swift
-open class AppleSampler: Node
+open class AppleSampler: PolyphonicNode 
 ```
 
 1.  init the audio unit like this: var sampler = AppleSampler()
@@ -13,7 +13,7 @@ open class AppleSampler: Node
 
 ## Inheritance
 
-[`Node`](./Node)
+[`PolyphonicNode`](./PolyphonicNode)
 
 ## Initializers
 
@@ -22,7 +22,7 @@ open class AppleSampler: Node
 Initialize the sampler node
 
 ``` swift
-public init(file: String? = nil)
+public init(file: String? = nil) 
 ```
 
 ## Properties
@@ -32,7 +32,7 @@ public init(file: String? = nil)
 Internal audio unit
 
 ``` swift
-var internalAU: AUAudioUnit?
+public private(set) var internalAU: AUAudioUnit?
 ```
 
 ### `audioFiles`
@@ -40,7 +40,7 @@ var internalAU: AUAudioUnit?
 Audio files to use in the sampler
 
 ``` swift
-var audioFiles: [AVAudioFile]
+public var audioFiles: [AVAudioFile] 
 ```
 
 ### `samplerUnit`
@@ -48,7 +48,7 @@ var audioFiles: [AVAudioFile]
 Sampler AV Audio Unit
 
 ``` swift
-var samplerUnit
+public var samplerUnit 
 ```
 
 ### `tuning`
@@ -58,7 +58,7 @@ Doesn't transpose by playing another note (and the accoring zone and layer)
 but bends the sound up and down like tuning.
 
 ``` swift
-var tuning: AUValue
+public var tuning: AUValue 
 ```
 
 ### `amplitude`
@@ -66,7 +66,7 @@ var tuning: AUValue
 Output Amplitude. Range:​ -90.0 -\> +12 db, Default:​ 0 db
 
 ``` swift
-var amplitude: AUValue = 0
+public var amplitude: AUValue = 0 
 ```
 
 ### `volume`
@@ -74,7 +74,7 @@ var amplitude: AUValue = 0
 Normalized Output Volume. Range:​ 0 -\> 1, Default:​ 1
 
 ``` swift
-var volume: AUValue = 1
+public var volume: AUValue = 1 
 ```
 
 ### `pan`
@@ -82,29 +82,30 @@ var volume: AUValue = 1
 Pan. Range:​ -1 -\> 1, Default:​ 0
 
 ``` swift
-var pan: AUValue = 0
+public var pan: AUValue = 0 
 ```
 
 ## Methods
 
-### `loadWav(_:)`
+### `loadWav(_:in:)`
 
 Load a wav file
 
 ``` swift
-public func loadWav(_ file: String) throws
+public func loadWav(_ file: String, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
 
   - file: Name of the file without an extension (assumed to be accessible from the bundle)
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
 
 ### `loadEXS24(_:)`
 
 Load an EXS24 sample data file
 
 ``` swift
-public func loadEXS24(_ file: String) throws
+public func loadEXS24(_ file: String) throws 
 ```
 
 #### Parameters
@@ -116,7 +117,7 @@ public func loadEXS24(_ file: String) throws
 Load an AVAudioFile
 
 ``` swift
-public func loadAudioFile(_ file: AVAudioFile) throws
+public func loadAudioFile(_ file: AVAudioFile) throws 
 ```
 
 #### Parameters
@@ -128,7 +129,7 @@ public func loadAudioFile(_ file: AVAudioFile) throws
 Load an array of AVAudioFiles
 
 ``` swift
-public func loadAudioFiles(_ files: [AVAudioFile]) throws
+public func loadAudioFiles(_ files: [AVAudioFile] ) throws 
 ```
 
 If a file name ends with a note name (ex: "violinC3.wav")
@@ -146,7 +147,7 @@ instruments from different types of files such as an aupreset, a DLS or SF2 soun
 an EXS24 instrument, a single audio file, or an array of audio files.
 
 ``` swift
-public func loadPath(_ filePath: String) throws
+public func loadPath(_ filePath: String) throws 
 ```
 
 #### Parameters
@@ -158,7 +159,9 @@ public func loadPath(_ filePath: String) throws
 Play a MIDI Note or trigger a sample
 
 ``` swift
-public func play(noteNumber: MIDINoteNumber = 60, velocity: MIDIVelocity = 127, channel: MIDIChannel = 0) throws
+override open func play(noteNumber: MIDINoteNumber = 60,
+                            velocity: MIDIVelocity = 127,
+                            channel: MIDIChannel = 0) 
 ```
 
 NB: when using an audio file, noteNumber 60 will play back the file at normal
@@ -176,7 +179,7 @@ half speed (1 octave lower) and so on
 Stop a MIDI Note
 
 ``` swift
-public func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0) throws
+override open func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -184,12 +187,12 @@ public func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0) thro
   - noteNumber: MIDI Note Number to stop
   - channel: MIDI Channnel
 
-### `loadSoundFont(_:preset:bank:)`
+### `loadSoundFont(_:preset:bank:in:)`
 
 Load a Bank from a SoundFont SF2 sample data file
 
 ``` swift
-public func loadSoundFont(_ file: String, preset: Int, bank: Int) throws
+public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
@@ -197,39 +200,42 @@ public func loadSoundFont(_ file: String, preset: Int, bank: Int) throws
   - file: Name of the SoundFont SF2 file without the .sf2 extension
   - preset: Number of the program to use
   - bank: Number of the bank to use
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
 
-### `loadMelodicSoundFont(_:preset:)`
+### `loadMelodicSoundFont(_:preset:in:)`
 
 Load a Melodic SoundFont SF2 sample data file
 
 ``` swift
-public func loadMelodicSoundFont(_ file: String, preset: Int) throws
+public func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
 
   - file: Name of the SoundFont SF2 file without the .sf2 extension
   - preset: Number of the program to use
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
 
-### `loadPercussiveSoundFont(_:preset:)`
+### `loadPercussiveSoundFont(_:preset:in:)`
 
 Load a Percussive SoundFont SF2 sample data file
 
 ``` swift
-public func loadPercussiveSoundFont(_ file: String, preset: Int = 0) throws
+public func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
 
   - file: Name of the SoundFont SF2 file without the .sf2 extension
   - preset: Number of the program to use
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
 
 ### `setPitchbend(amount:channel:)`
 
 Set the pitch bend amount
 
 ``` swift
-public func setPitchbend(amount: MIDIWord, channel: MIDIChannel)
+public func setPitchbend(amount: MIDIWord, channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -242,5 +248,5 @@ public func setPitchbend(amount: MIDIWord, channel: MIDIChannel)
 Reset the internal sampler
 
 ``` swift
-public func resetSampler()
+public func resetSampler() 
 ```

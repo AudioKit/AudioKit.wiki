@@ -7,7 +7,7 @@
 Internal audio unit for callback instrument
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class InternalAU: AudioUnitBase
 Create the DSP Refence for this node
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -47,7 +47,7 @@ DSP Reference
 Set callback for the instrument
 
 ``` swift
-public func setCallback(_ callback: MIDICallback?)
+public func setCallback(_ callback: MIDICallback?) 
 ```
 
 #### Parameters

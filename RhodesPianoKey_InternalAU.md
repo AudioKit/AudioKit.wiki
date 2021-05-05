@@ -7,7 +7,7 @@
 Internal audio unit for Rhodes piano key
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class InternalAU: AudioUnitBase
 Create Rhodes Piano Key DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -47,7 +47,7 @@ DSP Reference
 Trigger a rhoes piano key note
 
 ``` swift
-public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity)
+public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity) 
 ```
 
 #### Parameters

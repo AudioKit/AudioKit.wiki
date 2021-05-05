@@ -4,12 +4,12 @@ This is an oscillator with linear interpolation that is capable of morphing
 between an arbitrary number of wavetables.
 
 ``` swift
-public class MorphingOscillator: Node, AudioUnitContainer, Tappable, Toggleable
+public class MorphingOscillator: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,14 @@ public typealias AudioUnitType = InternalAU
 Initialize this Morpher node
 
 ``` swift
-public init(waveformArray: [Table] = [Table(.triangle), Table(.square), Table(.sine), Table(.sawtooth)], frequency: AUValue = 440, amplitude: AUValue = 0.5, index: AUValue = 0.0, detuningOffset: AUValue = 0, detuningMultiplier: AUValue = 1)
+public init(
+        waveformArray: [Table] = [Table(.triangle), Table(.square), Table(.sine), Table(.sawtooth)],
+        frequency: AUValue = 440,
+        amplitude: AUValue = 0.5,
+        index: AUValue = 0.0,
+        detuningOffset: AUValue = 0,
+        detuningMultiplier: AUValue = 1
+    ) 
 ```
 
 #### Parameters
@@ -47,7 +54,7 @@ public init(waveformArray: [Table] = [Table(.triangle), Table(.square), Table(.s
 Unique four-letter identifier "morf"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -55,7 +62,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -63,7 +70,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -71,7 +78,7 @@ let frequencyDef
 Frequency (in Hz)
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -79,7 +86,7 @@ var frequency: AUValue
 Specification details for amplitude
 
 ``` swift
-let amplitudeDef
+public static let amplitudeDef 
 ```
 
 ### `amplitude`
@@ -87,7 +94,7 @@ let amplitudeDef
 Amplitude (typically a value between 0 and 1).
 
 ``` swift
-var amplitude: AUValue
+@Parameter public var amplitude: AUValue
 ```
 
 ### `indexDef`
@@ -95,7 +102,7 @@ var amplitude: AUValue
 Specification details for index
 
 ``` swift
-let indexDef
+public static let indexDef 
 ```
 
 ### `index`
@@ -103,7 +110,7 @@ let indexDef
 Index of the wavetable to use (fractional are okay).
 
 ``` swift
-var index: AUValue
+@Parameter public var index: AUValue
 ```
 
 ### `detuningOffsetDef`
@@ -111,7 +118,7 @@ var index: AUValue
 Specification details for detuningOffset
 
 ``` swift
-let detuningOffsetDef
+public static let detuningOffsetDef 
 ```
 
 ### `detuningOffset`
@@ -119,7 +126,7 @@ let detuningOffsetDef
 Frequency offset in Hz.
 
 ``` swift
-var detuningOffset: AUValue
+@Parameter public var detuningOffset: AUValue
 ```
 
 ### `detuningMultiplierDef`
@@ -127,7 +134,7 @@ var detuningOffset: AUValue
 Specification details for detuningMultiplier
 
 ``` swift
-let detuningMultiplierDef
+public static let detuningMultiplierDef 
 ```
 
 ### `detuningMultiplier`
@@ -135,5 +142,5 @@ let detuningMultiplierDef
 Frequency detuning multiplier
 
 ``` swift
-var detuningMultiplier: AUValue
+@Parameter public var detuningMultiplier: AUValue
 ```

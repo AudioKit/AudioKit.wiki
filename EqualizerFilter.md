@@ -7,12 +7,12 @@ with a width dependent on bandwidth. If gain is less than 1, a notch is
 formed around the center frequency.
 
 ``` swift
-public class EqualizerFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class EqualizerFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -31,7 +31,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, centerFrequency: AUValue = 1_000.0, bandwidth: AUValue = 100.0, gain: AUValue = 10.0)
+public init(
+        _ input: Node,
+        centerFrequency: AUValue = 1_000.0,
+        bandwidth: AUValue = 100.0,
+        gain: AUValue = 10.0
+        ) 
 ```
 
 #### Parameters
@@ -48,7 +53,7 @@ public init(_ input: Node, centerFrequency: AUValue = 1_000.0, bandwidth: AUValu
 Unique four-letter identifier "eqfl"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -56,7 +61,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `centerFrequencyDef`
@@ -64,7 +69,7 @@ var internalAU: AudioUnitType?
 Specification details for centerFrequency
 
 ``` swift
-let centerFrequencyDef
+public static let centerFrequencyDef 
 ```
 
 ### `centerFrequency`
@@ -72,7 +77,7 @@ let centerFrequencyDef
 Center frequency. (in Hertz)
 
 ``` swift
-var centerFrequency: AUValue
+@Parameter public var centerFrequency: AUValue
 ```
 
 ### `bandwidthDef`
@@ -80,7 +85,7 @@ var centerFrequency: AUValue
 Specification details for bandwidth
 
 ``` swift
-let bandwidthDef
+public static let bandwidthDef 
 ```
 
 ### `bandwidth`
@@ -88,7 +93,7 @@ let bandwidthDef
 The peak/notch bandwidth in Hertz
 
 ``` swift
-var bandwidth: AUValue
+@Parameter public var bandwidth: AUValue
 ```
 
 ### `gainDef`
@@ -96,7 +101,7 @@ var bandwidth: AUValue
 Specification details for gain
 
 ``` swift
-let gainDef
+public static let gainDef 
 ```
 
 ### `gain`
@@ -104,5 +109,5 @@ let gainDef
 The peak/notch gain
 
 ``` swift
-var gain: AUValue
+@Parameter public var gain: AUValue
 ```

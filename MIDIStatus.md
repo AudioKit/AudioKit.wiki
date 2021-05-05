@@ -3,7 +3,7 @@
 MIDI Status Message
 
 ``` swift
-public struct MIDIStatus: MIDIMessage
+public struct MIDIStatus: MIDIMessage 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct MIDIStatus: MIDIMessage
 Initialize as a type on a channel
 
 ``` swift
-public init(type: MIDIStatusType, channel: MIDIChannel)
+public init(type: MIDIStatusType, channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -30,7 +30,7 @@ public init(type: MIDIStatusType, channel: MIDIChannel)
 Initialize as a system command
 
 ``` swift
-public init(command: MIDISystemCommand)
+public init(command: MIDISystemCommand) 
 ```
 
 #### Parameters
@@ -42,7 +42,7 @@ public init(command: MIDISystemCommand)
 Initialize with a status byte
 
 ``` swift
-public init?(byte: MIDIByte)
+public init?(byte: MIDIByte) 
 ```
 
 #### Parameters
@@ -56,7 +56,7 @@ public init?(byte: MIDIByte)
 Status message data
 
 ``` swift
-var data: [MIDIByte]
+public var data: [MIDIByte] 
 ```
 
 ### `byte`
@@ -64,7 +64,7 @@ var data: [MIDIByte]
 Status byte
 
 ``` swift
-var byte: MIDIByte
+public var byte: MIDIByte
 ```
 
 ### `type`
@@ -72,7 +72,7 @@ var byte: MIDIByte
 Status type
 
 ``` swift
-var type: MIDIStatusType?
+public var type: MIDIStatusType? 
 ```
 
 ### `channel`
@@ -80,7 +80,7 @@ var type: MIDIStatusType?
 MIDI Channel
 
 ``` swift
-var channel: MIDIChannel
+public var channel: MIDIChannel 
 ```
 
 ### `description`
@@ -88,7 +88,7 @@ var channel: MIDIChannel
 Printable string
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `length`
@@ -96,5 +96,5 @@ var description: String
 Length of the message in bytes
 
 ``` swift
-var length: Int
+public var length: Int 
 ```

@@ -7,7 +7,7 @@
 MIDI input and output handler
 
 ``` swift
-public class MIDI
+public class MIDI 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ public class MIDI
 Initialize the MIDI system
 
 ``` swift
-public init()
+public init() 
 ```
 
 </dd>
@@ -41,7 +41,7 @@ public init()
 Array of input source unique ids
 
 ``` swift
-var inputUIDs: [MIDIUniqueID]
+public var inputUIDs: [MIDIUniqueID] 
 ```
 
 </dd>
@@ -56,7 +56,7 @@ var inputUIDs: [MIDIUniqueID]
 Array of input source names
 
 ``` swift
-var inputNames: [String]
+public var inputNames: [String] 
 ```
 
 </dd>
@@ -71,7 +71,7 @@ var inputNames: [String]
 Array of destination unique ids
 
 ``` swift
-var destinationUIDs: [MIDIUniqueID]
+public var destinationUIDs: [MIDIUniqueID] 
 ```
 
 </dd>
@@ -86,7 +86,7 @@ var destinationUIDs: [MIDIUniqueID]
 Array of destination names
 
 ``` swift
-var destinationNames: [String]
+public var destinationNames: [String] 
 ```
 
 </dd>
@@ -101,7 +101,7 @@ var destinationNames: [String]
 Shared singleton
 
 ``` swift
-var sharedInstance
+public static var sharedInstance 
 ```
 
 </dd>
@@ -116,7 +116,7 @@ var sharedInstance
 MIDI Client Reference
 
 ``` swift
-var client
+public var client 
 ```
 
 </dd>
@@ -131,22 +131,22 @@ var client
 Array of MIDI In ports
 
 ``` swift
-var inputPorts
+public var inputPorts 
 ```
 
 </dd>
 </dl>
 
-### `virtualInput`
+### `virtualInputs`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Virtual MIDI Input destination
+Array of Virtual MIDI Input destination
 
 ``` swift
-var virtualInput
+public var virtualInputs = [MIDIPortRef()]
 ```
 
 </dd>
@@ -161,22 +161,22 @@ var virtualInput
 MIDI Out Port Reference
 
 ``` swift
-var outputPort
+public var outputPort 
 ```
 
 </dd>
 </dl>
 
-### `virtualOutput`
+### `virtualOutputs`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Virtual MIDI output
+Array of Virtual MIDI output
 
 ``` swift
-var virtualOutput
+public var virtualOutputs = [MIDIPortRef()]
 ```
 
 </dd>
@@ -191,7 +191,7 @@ var virtualOutput
 Array of MIDI Endpoints
 
 ``` swift
-var endpoints
+public var endpoints 
 ```
 
 </dd>
@@ -206,7 +206,7 @@ var endpoints
 Array of all listeners
 
 ``` swift
-var listeners
+public var listeners 
 ```
 
 </dd>
@@ -221,7 +221,7 @@ var listeners
 Array of all transformers
 
 ``` swift
-var transformers
+public var transformers 
 ```
 
 </dd>
@@ -236,7 +236,7 @@ var transformers
 Destinations
 
 ``` swift
-var destinationInfos: [EndpointInfo]
+public var destinationInfos: [EndpointInfo] 
 ```
 
 </dd>
@@ -251,7 +251,7 @@ var destinationInfos: [EndpointInfo]
 Inputs
 
 ``` swift
-var inputInfos: [EndpointInfo]
+public var inputInfos: [EndpointInfo] 
 ```
 
 </dd>
@@ -268,7 +268,7 @@ var inputInfos: [EndpointInfo]
 Add a listener
 
 ``` swift
-public func addListener(_ listener: MIDIListener)
+public func addListener(_ listener: MIDIListener) 
 ```
 
 #### Parameters
@@ -287,7 +287,7 @@ public func addListener(_ listener: MIDIListener)
 REmove a listener
 
 ``` swift
-public func removeListener(_ listener: MIDIListener)
+public func removeListener(_ listener: MIDIListener) 
 ```
 
 #### Parameters
@@ -306,7 +306,7 @@ public func removeListener(_ listener: MIDIListener)
 Remove all listeners
 
 ``` swift
-public func clearListeners()
+public func clearListeners() 
 ```
 
 </dd>
@@ -321,7 +321,7 @@ public func clearListeners()
 Add a transformer to the transformers list
 
 ``` swift
-public func addTransformer(_ transformer: MIDITransformer)
+public func addTransformer(_ transformer: MIDITransformer) 
 ```
 
 #### Parameters
@@ -340,7 +340,7 @@ public func addTransformer(_ transformer: MIDITransformer)
 Remove a transformer from the transformers list
 
 ``` swift
-public func removeTransformer(_ transformer: MIDITransformer)
+public func removeTransformer(_ transformer: MIDITransformer) 
 ```
 
 #### Parameters
@@ -359,7 +359,7 @@ public func removeTransformer(_ transformer: MIDITransformer)
 Remove all transformers
 
 ``` swift
-public func clearTransformers()
+public func clearTransformers() 
 ```
 
 </dd>
@@ -374,7 +374,7 @@ public func clearTransformers()
 Lookup a input name from its unique id
 
 ``` swift
-public func inputName(for inputUid: MIDIUniqueID) -> String?
+public func inputName(for inputUid: MIDIUniqueID) -> String? 
 ```
 
 #### Parameters
@@ -397,7 +397,7 @@ name of input or nil
 Look up the unique id for a input index
 
 ``` swift
-public func uidForInputAtIndex(_ inputIndex: Int = 0) -> MIDIUniqueID
+public func uidForInputAtIndex(_ inputIndex: Int = 0) -> MIDIUniqueID 
 ```
 
 #### Parameters
@@ -420,7 +420,7 @@ unique identifier for the port
 Open a MIDI Input port by name
 
 ``` swift
-public func openInput(name: String = "")
+public func openInput(name: String = "") 
 ```
 
 #### Parameters
@@ -439,7 +439,7 @@ public func openInput(name: String = "")
 Open a MIDI Input port by index
 
 ``` swift
-public func openInput(index inputIndex: Int)
+public func openInput(index inputIndex: Int) 
 ```
 
 #### Parameters
@@ -458,7 +458,7 @@ public func openInput(index inputIndex: Int)
 Open a MIDI Input port
 
 ``` swift
-public func openInput(uid inputUID: MIDIUniqueID)
+public func openInput(uid inputUID: MIDIUniqueID) 
 ```
 
 #### Parameters
@@ -477,7 +477,8 @@ public func openInput(uid inputUID: MIDIUniqueID)
 Open a MIDI Input port by name
 
 ``` swift
-@available(*, deprecated, message: "Try to not use names any more because they are not unique across devices") public func closeInput(name: String)
+@available(*, deprecated, message: "Try to not use names any more because they are not unique across devices")
+    public func closeInput(name: String) 
 ```
 
 #### Parameters
@@ -496,7 +497,7 @@ Open a MIDI Input port by name
 Close input
 
 ``` swift
-public func closeInput()
+public func closeInput() 
 ```
 
 </dd>
@@ -511,7 +512,7 @@ public func closeInput()
 Open a MIDI Input port by index
 
 ``` swift
-public func closeInput(index inputIndex: Int)
+public func closeInput(index inputIndex: Int) 
 ```
 
 #### Parameters
@@ -530,7 +531,7 @@ public func closeInput(index inputIndex: Int)
 Close a MIDI Input port
 
 ``` swift
-public func closeInput(uid inputUID: MIDIUniqueID)
+public func closeInput(uid inputUID: MIDIUniqueID) 
 ```
 
 #### Parameters
@@ -549,7 +550,7 @@ public func closeInput(uid inputUID: MIDIUniqueID)
 Close all MIDI Input ports
 
 ``` swift
-public func closeAllInputs()
+public func closeAllInputs() 
 ```
 
 </dd>
@@ -564,7 +565,7 @@ public func closeAllInputs()
 Lookup a destination name from its unique id
 
 ``` swift
-public func destinationName(for destUid: MIDIUniqueID) -> String
+public func destinationName(for destUid: MIDIUniqueID) -> String 
 ```
 
 #### Parameters
@@ -587,7 +588,7 @@ name of destination or "Unknown"
 Look up the unique id for a destination index
 
 ``` swift
-public func uidForDestinationAtIndex(_ outputIndex: Int = 0) -> MIDIUniqueID
+public func uidForDestinationAtIndex(_ outputIndex: Int = 0) -> MIDIUniqueID 
 ```
 
 #### Parameters
@@ -610,7 +611,8 @@ unique identifier for the port
 Open a MIDI Output Port by name
 
 ``` swift
-@available(*, deprecated, message: "Try to not use names any more because they are not unique across devices") public func openOutput(name: String)
+@available(*, deprecated, message: "Try to not use names any more because they are not unique across devices")
+    public func openOutput(name: String) 
 ```
 
 #### Parameters
@@ -630,7 +632,7 @@ Handle the acceptable default case of no parameter without causing a
 deprecation warning
 
 ``` swift
-public func openOutput()
+public func openOutput() 
 ```
 
 </dd>
@@ -645,7 +647,7 @@ public func openOutput()
 Open a MIDI Output Port by index
 
 ``` swift
-public func openOutput(index outputIndex: Int)
+public func openOutput(index outputIndex: Int) 
 ```
 
 #### Parameters
@@ -664,7 +666,7 @@ public func openOutput(index outputIndex: Int)
 Open a MIDI Output Port
 
 ``` swift
-public func openOutput(uid outputUid: MIDIUniqueID)
+public func openOutput(uid outputUid: MIDIUniqueID) 
 ```
 
 #### Parameters
@@ -683,7 +685,7 @@ public func openOutput(uid outputUid: MIDIUniqueID)
 Close a MIDI Output port by name
 
 ``` swift
-public func closeOutput(name: String = "")
+public func closeOutput(name: String = "") 
 ```
 
 #### Parameters
@@ -702,7 +704,7 @@ public func closeOutput(name: String = "")
 Close a MIDI Output port by index
 
 ``` swift
-public func closeOutput(index outputIndex: Int)
+public func closeOutput(index outputIndex: Int) 
 ```
 
 #### Parameters
@@ -721,7 +723,7 @@ public func closeOutput(index outputIndex: Int)
 Close a MIDI Output port
 
 ``` swift
-public func closeOutput(uid outputUid: MIDIUniqueID)
+public func closeOutput(uid outputUid: MIDIUniqueID) 
 ```
 
 #### Parameters
@@ -731,7 +733,7 @@ public func closeOutput(uid outputUid: MIDIUniqueID)
 </dd>
 </dl>
 
-### `sendMessage(_:offset:)`
+### `sendMessage(_:offset:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -740,7 +742,10 @@ public func closeOutput(uid outputUid: MIDIUniqueID)
 Send Message with data
 
 ``` swift
-public func sendMessage(_ data: [MIDIByte], offset: MIDITimeStamp = 0)
+public func sendMessage(_ data: [MIDIByte],
+                            offset: MIDITimeStamp = 0,
+                            endpointsUIDs: [MIDIUniqueID]? = nil,
+                            virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -760,13 +765,13 @@ public func sendMessage(_ data: [MIDIByte], offset: MIDITimeStamp = 0)
 Clear MIDI destinations
 
 ``` swift
-public func clearEndpoints()
+public func clearEndpoints() 
 ```
 
 </dd>
 </dl>
 
-### `sendEvent(_:)`
+### `sendEvent(_:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -775,7 +780,9 @@ public func clearEndpoints()
 Send Messsage from MIDI event data
 
 ``` swift
-public func sendEvent(_ event: MIDIEvent)
+public func sendEvent(_ event: MIDIEvent,
+                          endpointsUIDs: [MIDIUniqueID]? = nil,
+                          virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -785,7 +792,7 @@ public func sendEvent(_ event: MIDIEvent)
 </dd>
 </dl>
 
-### `sendNoteOnMessage(noteNumber:velocity:channel:)`
+### `sendNoteOnMessage(noteNumber:velocity:channel:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -794,7 +801,11 @@ public func sendEvent(_ event: MIDIEvent)
 Send a Note On Message
 
 ``` swift
-public func sendNoteOnMessage(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0)
+public func sendNoteOnMessage(noteNumber: MIDINoteNumber,
+                                  velocity: MIDIVelocity,
+                                  channel: MIDIChannel = 0,
+                                  endpointsUIDs: [MIDIUniqueID]? = nil,
+                                  virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -806,7 +817,7 @@ public func sendNoteOnMessage(noteNumber: MIDINoteNumber, velocity: MIDIVelocity
 </dd>
 </dl>
 
-### `sendNoteOffMessage(noteNumber:velocity:channel:)`
+### `sendNoteOffMessage(noteNumber:velocity:channel:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -815,7 +826,11 @@ public func sendNoteOnMessage(noteNumber: MIDINoteNumber, velocity: MIDIVelocity
 Send a Note Off Message
 
 ``` swift
-public func sendNoteOffMessage(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0)
+public func sendNoteOffMessage(noteNumber: MIDINoteNumber,
+                                   velocity: MIDIVelocity,
+                                   channel: MIDIChannel = 0,
+                                   endpointsUIDs: [MIDIUniqueID]? = nil,
+                                   virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -827,7 +842,7 @@ public func sendNoteOffMessage(noteNumber: MIDINoteNumber, velocity: MIDIVelocit
 </dd>
 </dl>
 
-### `sendControllerMessage(_:value:channel:)`
+### `sendControllerMessage(_:value:channel:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -836,7 +851,11 @@ public func sendNoteOffMessage(noteNumber: MIDINoteNumber, velocity: MIDIVelocit
 Send a Continuous Controller message
 
 ``` swift
-public func sendControllerMessage(_ control: MIDIByte, value: MIDIByte, channel: MIDIChannel = 0)
+public func sendControllerMessage(_ control: MIDIByte,
+                                      value: MIDIByte,
+                                      channel: MIDIChannel = 0,
+                                      endpointsUIDs: [MIDIUniqueID]? = nil,
+                                      virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -848,7 +867,7 @@ public func sendControllerMessage(_ control: MIDIByte, value: MIDIByte, channel:
 </dd>
 </dl>
 
-### `sendPitchBendMessage(value:channel:)`
+### `sendPitchBendMessage(value:channel:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -857,7 +876,10 @@ public func sendControllerMessage(_ control: MIDIByte, value: MIDIByte, channel:
 Send a pitch bend message.
 
 ``` swift
-public func sendPitchBendMessage(value: UInt16, channel: MIDIChannel = 0)
+public func sendPitchBendMessage(value: UInt16,
+                                     channel: MIDIChannel = 0,
+                                     endpointsUIDs: [MIDIUniqueID]? = nil,
+                                     virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -868,7 +890,7 @@ public func sendPitchBendMessage(value: UInt16, channel: MIDIChannel = 0)
 </dd>
 </dl>
 
-### `sendNoteOnMessageWithTime(noteNumber:velocity:channel:time:)`
+### `sendNoteOnMessageWithTime(noteNumber:velocity:channel:time:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -877,7 +899,12 @@ public func sendPitchBendMessage(value: UInt16, channel: MIDIChannel = 0)
 Send a message with MIDITimeStamp
 
 ``` swift
-public func sendNoteOnMessageWithTime(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0, time: MIDITimeStamp = 0)
+public func sendNoteOnMessageWithTime(noteNumber: MIDINoteNumber,
+                                          velocity: MIDIVelocity,
+                                          channel: MIDIChannel = 0,
+                                          time: MIDITimeStamp = 0,
+                                          endpointsUIDs: [MIDIUniqueID]? = nil,
+                                          virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -890,7 +917,7 @@ public func sendNoteOnMessageWithTime(noteNumber: MIDINoteNumber, velocity: MIDI
 </dd>
 </dl>
 
-### `sendNoteOffMessageWithTime(noteNumber:velocity:channel:time:)`
+### `sendNoteOffMessageWithTime(noteNumber:velocity:channel:time:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -899,7 +926,12 @@ public func sendNoteOnMessageWithTime(noteNumber: MIDINoteNumber, velocity: MIDI
 Send a Note Off Message with timestamp
 
 ``` swift
-public func sendNoteOffMessageWithTime(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0, time: MIDITimeStamp = 0)
+public func sendNoteOffMessageWithTime(noteNumber: MIDINoteNumber,
+                                           velocity: MIDIVelocity,
+                                           channel: MIDIChannel = 0,
+                                           time: MIDITimeStamp = 0,
+                                           endpointsUIDs: [MIDIUniqueID]? = nil,
+                                           virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -912,7 +944,7 @@ public func sendNoteOffMessageWithTime(noteNumber: MIDINoteNumber, velocity: MID
 </dd>
 </dl>
 
-### `sendMessageWithTime(_:time:)`
+### `sendMessageWithTime(_:time:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -921,7 +953,10 @@ public func sendNoteOffMessageWithTime(noteNumber: MIDINoteNumber, velocity: MID
 Send Message with data with timestamp
 
 ``` swift
-public func sendMessageWithTime(_ data: [MIDIByte], time: MIDITimeStamp)
+public func sendMessageWithTime(_ data: [MIDIByte],
+                                    time: MIDITimeStamp,
+                                    endpointsUIDs: [MIDIUniqueID]? = nil,
+                                    virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
@@ -932,7 +967,7 @@ public func sendMessageWithTime(_ data: [MIDIByte], time: MIDITimeStamp)
 </dd>
 </dl>
 
-### `createVirtualPorts(_:name:)`
+### `createVirtualPorts(numberOfPort:_:names:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -941,37 +976,37 @@ public func sendMessageWithTime(_ data: [MIDIByte], time: MIDITimeStamp)
 Create set of virtual input and output MIDI ports
 
 ``` swift
-public func createVirtualPorts(_ uniqueID: Int32 = 2_000_000, name: String? = nil)
+public func createVirtualPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
 ```
 
 </dd>
 </dl>
 
-### `createVirtualInputPort(_:name:)`
+### `createVirtualInputPorts(numberOfPort:_:names:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Create a virtual MIDI input port
+Create virtual MIDI input ports
 
 ``` swift
-public func createVirtualInputPort(_ uniqueID: Int32 = 2_000_000, name: String? = nil)
+public func createVirtualInputPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
 ```
 
 </dd>
 </dl>
 
-### `createVirtualOutputPort(_:name:)`
+### `createVirtualOutputPorts(numberOfPort:_:names:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Create a virtual MIDI output port
+Create virtual MIDI output ports
 
 ``` swift
-public func createVirtualOutputPort(_ uniqueID: Int32 = 2_000_001, name: String? = nil)
+public func createVirtualOutputPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
 ```
 
 </dd>
@@ -986,7 +1021,7 @@ public func createVirtualOutputPort(_ uniqueID: Int32 = 2_000_001, name: String?
 Discard all virtual ports
 
 ``` swift
-public func destroyVirtualPorts()
+public func destroyVirtualPorts() 
 ```
 
 </dd>
@@ -998,15 +1033,15 @@ public func destroyVirtualPorts()
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Closes the virtual input port, if created one already.
+Closes the virtual input ports, if created one already.
 
 ``` swift
-@discardableResult public func destroyVirtualInputPort() -> Bool
+@discardableResult public func destroyVirtualInputPort() -> Bool 
 ```
 
 #### Returns
 
-Returns true if virtual input closed.
+Returns true if virtual inputs closed.
 
 </dd>
 </dl>
@@ -1017,15 +1052,15 @@ Returns true if virtual input closed.
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Closes the virtual output port, if created one already.
+Closes the virtual output ports, if created one already.
 
 ``` swift
-@discardableResult public func destroyVirtualOutputPort() -> Bool
+@discardableResult public func destroyVirtualOutputPort() -> Bool 
 ```
 
 #### Returns
 
-Returns true if virtual output closed.
+Returns true if virtual outputs closed.
 
 </dd>
 </dl>

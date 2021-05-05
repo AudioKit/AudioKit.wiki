@@ -5,12 +5,12 @@ file loaded into an ftable like a sampler would. Unlike a typical sampler,
 mincer allows time and pitch to be controlled separately.
 
 ``` swift
-public class PhaseLockedVocoder: Node, AudioUnitContainer, Tappable, Toggleable
+public class PhaseLockedVocoder: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -29,7 +29,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this vocoder node
 
 ``` swift
-public init(file: AVAudioFile, position: AUValue = 0, amplitude: AUValue = 1, pitchRatio: AUValue = 1)
+public init(
+        file: AVAudioFile,
+        position: AUValue = 0,
+        amplitude: AUValue = 1,
+        pitchRatio: AUValue = 1
+        ) 
 ```
 
 #### Parameters
@@ -46,7 +51,7 @@ public init(file: AVAudioFile, position: AUValue = 0, amplitude: AUValue = 1, pi
 Unique four-letter identifier "minc"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -54,7 +59,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `positionDef`
@@ -62,7 +67,7 @@ var internalAU: AudioUnitType?
 Specification for position
 
 ``` swift
-let positionDef
+public static let positionDef 
 ```
 
 ### `position`
@@ -70,7 +75,7 @@ let positionDef
 Position in time. When non-changing it will do a spectral freeze of a the current point in time.
 
 ``` swift
-var position: AUValue
+@Parameter public var position: AUValue
 ```
 
 ### `amplitudeDef`
@@ -78,7 +83,7 @@ var position: AUValue
 Specification for amplitude
 
 ``` swift
-let amplitudeDef
+public static let amplitudeDef 
 ```
 
 ### `amplitude`
@@ -86,7 +91,7 @@ let amplitudeDef
 Amplitude.
 
 ``` swift
-var amplitude: AUValue
+@Parameter public var amplitude: AUValue
 ```
 
 ### `pitchRatioDef`
@@ -94,7 +99,7 @@ var amplitude: AUValue
 Specification for pitch ratio
 
 ``` swift
-let pitchRatioDef
+public static let pitchRatioDef 
 ```
 
 ### `pitchRatio`
@@ -102,7 +107,7 @@ let pitchRatioDef
 Pitch ratio. A value of. 1  normal, 2 is double speed, 0.5 is halfspeed, etc.
 
 ``` swift
-var pitchRatio: AUValue
+@Parameter public var pitchRatio: AUValue
 ```
 
 ## Methods
@@ -112,7 +117,7 @@ var pitchRatio: AUValue
 Start the node
 
 ``` swift
-@objc open func start()
+@objc open func start() 
 ```
 
 ### `stop()`
@@ -120,5 +125,5 @@ Start the node
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-@objc open func stop()
+@objc open func stop() 
 ```

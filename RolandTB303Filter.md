@@ -3,12 +3,12 @@
 Emulation of the Roland TB-303 filter
 
 ``` swift
-public class RolandTB303Filter: Node, AudioUnitContainer, Tappable, Toggleable
+public class RolandTB303Filter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,13 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, cutoffFrequency: AUValue = 500, resonance: AUValue = 0.5, distortion: AUValue = 2.0, resonanceAsymmetry: AUValue = 0.5)
+public init(
+        _ input: Node,
+        cutoffFrequency: AUValue = 500,
+        resonance: AUValue = 0.5,
+        distortion: AUValue = 2.0,
+        resonanceAsymmetry: AUValue = 0.5
+        ) 
 ```
 
 #### Parameters
@@ -45,7 +51,7 @@ public init(_ input: Node, cutoffFrequency: AUValue = 500, resonance: AUValue = 
 Unique four-letter identifier "tb3f"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -53,7 +59,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `cutoffFrequencyDef`
@@ -61,7 +67,7 @@ var internalAU: AudioUnitType?
 Specification details for cutoffFrequency
 
 ``` swift
-let cutoffFrequencyDef
+public static let cutoffFrequencyDef 
 ```
 
 ### `cutoffFrequency`
@@ -69,7 +75,7 @@ let cutoffFrequencyDef
 Cutoff frequency. (in Hertz)
 
 ``` swift
-var cutoffFrequency: AUValue
+@Parameter public var cutoffFrequency: AUValue
 ```
 
 ### `resonanceDef`
@@ -77,7 +83,7 @@ var cutoffFrequency: AUValue
 Specification details for resonance
 
 ``` swift
-let resonanceDef
+public static let resonanceDef 
 ```
 
 ### `resonance`
@@ -85,7 +91,7 @@ let resonanceDef
 Resonance, generally \< 1, but not limited to it. Higher than 1 resonance values might cause aliasing, analogue synths generally allow resonances to be above 1.
 
 ``` swift
-var resonance: AUValue
+@Parameter public var resonance: AUValue
 ```
 
 ### `distortionDef`
@@ -93,7 +99,7 @@ var resonance: AUValue
 Specification details for distortion
 
 ``` swift
-let distortionDef
+public static let distortionDef 
 ```
 
 ### `distortion`
@@ -101,7 +107,7 @@ let distortionDef
 Distortion. Value is typically 2.0; deviation from this can cause stability issues.
 
 ``` swift
-var distortion: AUValue
+@Parameter public var distortion: AUValue
 ```
 
 ### `resonanceAsymmetryDef`
@@ -109,7 +115,7 @@ var distortion: AUValue
 Specification details for resonanceAsymmetry
 
 ``` swift
-let resonanceAsymmetryDef
+public static let resonanceAsymmetryDef 
 ```
 
 ### `resonanceAsymmetry`
@@ -117,5 +123,5 @@ let resonanceAsymmetryDef
 Asymmetry of resonance. Value is between 0-1
 
 ``` swift
-var resonanceAsymmetry: AUValue
+@Parameter public var resonanceAsymmetry: AUValue
 ```

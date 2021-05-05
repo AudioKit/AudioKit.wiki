@@ -3,7 +3,7 @@
 MIDI System Command
 
 ``` swift
-public enum MIDISystemCommand
+public enum MIDISystemCommand: MIDIByte, MIDIMessage 
 ```
 
   - None: Trivial Case
@@ -41,7 +41,7 @@ public enum MIDISystemCommand
 System Exclusive (SysEx)
 
 ``` swift
-case sysEx
+case sysEx = 0xF0
 ```
 
 ### `timeCodeQuarterFrame`
@@ -49,7 +49,7 @@ case sysEx
 MIDI Time Code Quarter Frame (System Common)
 
 ``` swift
-case timeCodeQuarterFrame
+case timeCodeQuarterFrame = 0xF1
 ```
 
 ### `songPosition`
@@ -57,7 +57,7 @@ case timeCodeQuarterFrame
 Song Position Pointer (System Common)
 
 ``` swift
-case songPosition
+case songPosition = 0xF2
 ```
 
 ### `songSelect`
@@ -65,7 +65,7 @@ case songPosition
 Song Select (System Common)
 
 ``` swift
-case songSelect
+case songSelect = 0xF3
 ```
 
 ### `tuneRequest`
@@ -73,7 +73,7 @@ case songSelect
 Tune Request (System Common)
 
 ``` swift
-case tuneRequest
+case tuneRequest = 0xF6
 ```
 
 ### `sysExEnd`
@@ -81,7 +81,7 @@ case tuneRequest
 End System Exclusive (SysEx)
 
 ``` swift
-case sysExEnd
+case sysExEnd = 0xF7
 ```
 
 ### `clock`
@@ -89,7 +89,7 @@ case sysExEnd
 Timing Clock (System Realtime)
 
 ``` swift
-case clock
+case clock = 0xF8
 ```
 
 ### `start`
@@ -97,7 +97,7 @@ case clock
 Start (System Realtime)
 
 ``` swift
-case start
+case start = 0xFA
 ```
 
 ### `` `continue` ``
@@ -105,7 +105,7 @@ case start
 Continue (System Realtime)
 
 ``` swift
-case `continue`
+case `continue` = 0xFB
 ```
 
 ### `stop`
@@ -113,7 +113,7 @@ case `continue`
 Stop (System Realtime)
 
 ``` swift
-case stop
+case stop = 0xFC
 ```
 
 ### `activeSensing`
@@ -121,7 +121,7 @@ case stop
 Active Sensing (System Realtime)
 
 ``` swift
-case activeSensing
+case activeSensing = 0xFE
 ```
 
 ### `sysReset`
@@ -129,7 +129,7 @@ case activeSensing
 System Reset (System Realtime)
 
 ``` swift
-case sysReset
+case sysReset = 0xFF
 ```
 
 ## Properties
@@ -139,7 +139,7 @@ case sysReset
 Printable string
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 ### `byte`
@@ -147,7 +147,7 @@ var description: String
 System command byte
 
 ``` swift
-var byte: MIDIByte
+public var byte: MIDIByte 
 ```
 
 ### `data`
@@ -155,5 +155,5 @@ var byte: MIDIByte
 System command data
 
 ``` swift
-var data: [MIDIByte]
+public var data: [MIDIByte] 
 ```

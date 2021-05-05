@@ -3,7 +3,7 @@
 MIDI Program Change Event
 
 ``` swift
-public struct MIDIProgramChangeEvent
+public struct MIDIProgramChangeEvent 
 ```
 
 ## Properties
@@ -13,7 +13,7 @@ public struct MIDIProgramChangeEvent
 Start time
 
 ``` swift
-var time: MusicTimeStamp
+public var time: MusicTimeStamp
 ```
 
 ### `channel`
@@ -21,7 +21,7 @@ var time: MusicTimeStamp
 MIDI Channel
 
 ``` swift
-var channel: MIDIChannel
+public var channel: MIDIChannel
 ```
 
 ### `number`
@@ -29,5 +29,5 @@ var channel: MIDIChannel
 Program change number
 
 ``` swift
-var number: MIDIByte
+public var number: MIDIByte
 ```

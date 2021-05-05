@@ -3,7 +3,7 @@
 AudioKit version of Apple's DynamicsProcessor Audio Unit's Expansion Components
 
 ``` swift
-open class Expander: Node, Toggleable
+open class Expander: Node, Toggleable 
 ```
 
 ## Inheritance
@@ -17,7 +17,13 @@ open class Expander: Node, Toggleable
 Initialize the dynamics processor node
 
 ``` swift
-public init(_ input: Node, expansionRatio: AUValue = 2, expansionThreshold: AUValue = 2, attackTime: AUValue = 0.001, releaseTime: AUValue = 0.05, masterGain: AUValue = 0)
+public init(
+        _ input: Node,
+        expansionRatio: AUValue = 2,
+        expansionThreshold: AUValue = 2,
+        attackTime: AUValue = 0.001,
+        releaseTime: AUValue = 0.05,
+        masterGain: AUValue = 0) 
 ```
 
 #### Parameters
@@ -36,7 +42,7 @@ public init(_ input: Node, expansionRatio: AUValue = 2, expansionThreshold: AUVa
 Expansion Ratio (rate) ranges from 1 to 50.0 (Default:​ 2)
 
 ``` swift
-var expansionRatio: AUValue
+@Parameter public var expansionRatio: AUValue
 ```
 
 ### `expansionThreshold`
@@ -44,7 +50,7 @@ var expansionRatio: AUValue
 Expansion Threshold (rate) ranges from 1 to 50.0 (Default:​ 2)
 
 ``` swift
-var expansionThreshold: AUValue
+@Parameter public var expansionThreshold: AUValue
 ```
 
 ### `attackTime`
@@ -52,7 +58,7 @@ var expansionThreshold: AUValue
 Attack Time (secs) ranges from 0.0001 to 0.2 (Default:​ 0.001)
 
 ``` swift
-var attackTime: AUValue
+@Parameter public var attackTime: AUValue
 ```
 
 ### `releaseTime`
@@ -60,7 +66,7 @@ var attackTime: AUValue
 Release Time (secs) ranges from 0.01 to 3 (Default:​ 0.05)
 
 ``` swift
-var releaseTime: AUValue
+@Parameter public var releaseTime: AUValue
 ```
 
 ### `masterGain`
@@ -68,7 +74,7 @@ var releaseTime: AUValue
 Master Gain (dB) ranges from -40 to 40 (Default:​ 0)
 
 ``` swift
-var masterGain: AUValue
+@Parameter public var masterGain: AUValue
 ```
 
 ### `compressionAmount`
@@ -76,7 +82,7 @@ var masterGain: AUValue
 Compression Amount (dB) read only
 
 ``` swift
-var compressionAmount: AUValue
+public var compressionAmount: AUValue 
 ```
 
 ### `inputAmplitude`
@@ -84,7 +90,7 @@ var compressionAmount: AUValue
 Input Amplitude (dB) read only
 
 ``` swift
-var inputAmplitude: AUValue
+public var inputAmplitude: AUValue 
 ```
 
 ### `outputAmplitude`
@@ -92,7 +98,7 @@ var inputAmplitude: AUValue
 Output Amplitude (dB) read only
 
 ``` swift
-var outputAmplitude: AUValue
+public var outputAmplitude: AUValue 
 ```
 
 ### `isStarted`
@@ -100,7 +106,7 @@ var outputAmplitude: AUValue
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted = true
+public var isStarted = true
 ```
 
 ## Methods
@@ -110,7 +116,7 @@ var isStarted = true
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public func start()
+public func start() 
 ```
 
 ### `stop()`
@@ -118,5 +124,5 @@ public func start()
 Function to stop or bypass the node, both are equivalent
 
 ``` swift
-public func stop()
+public func stop() 
 ```

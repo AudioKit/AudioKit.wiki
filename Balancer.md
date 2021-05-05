@@ -8,12 +8,12 @@ should be noted that this modifies amplitude only; output signal is not
 altered in any other respect.
 
 ``` swift
-public class Balancer: Node, AudioUnitContainer, Tappable, Toggleable
+public class Balancer: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -32,7 +32,7 @@ public typealias AudioUnitType = InternalAU
 Initialize this balance node
 
 ``` swift
-public init(_ input: Node, comparator: Node)
+public init(_ input: Node, comparator: Node) 
 ```
 
 #### Parameters
@@ -47,7 +47,7 @@ public init(_ input: Node, comparator: Node)
 Unique four-letter identifier "blnc"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -55,5 +55,5 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```

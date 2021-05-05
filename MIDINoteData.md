@@ -3,7 +3,7 @@
 Struct holding revelant data for MusicTrackManager note events
 
 ``` swift
-public struct MIDINoteData: CustomStringConvertible, Equatable
+public struct MIDINoteData: CustomStringConvertible, Equatable 
 ```
 
 ## Inheritance
@@ -17,7 +17,11 @@ public struct MIDINoteData: CustomStringConvertible, Equatable
 Initialize the MIDI Note Data
 
 ``` swift
-public init(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel, duration: Duration, position: Duration)
+public init(noteNumber: MIDINoteNumber,
+                velocity: MIDIVelocity,
+                channel: MIDIChannel,
+                duration: Duration,
+                position: Duration) 
 ```
 
 #### Parameters
@@ -35,7 +39,7 @@ public init(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDICha
 MIDI Note Number
 
 ``` swift
-var noteNumber: MIDINoteNumber
+public var noteNumber: MIDINoteNumber
 ```
 
 ### `velocity`
@@ -43,7 +47,7 @@ var noteNumber: MIDINoteNumber
 MIDI Velocity
 
 ``` swift
-var velocity: MIDIVelocity
+public var velocity: MIDIVelocity
 ```
 
 ### `channel`
@@ -51,7 +55,7 @@ var velocity: MIDIVelocity
 MIDI Channel
 
 ``` swift
-var channel: MIDIChannel
+public var channel: MIDIChannel
 ```
 
 ### `duration`
@@ -59,7 +63,7 @@ var channel: MIDIChannel
 Note duration
 
 ``` swift
-var duration: Duration
+public var duration: Duration
 ```
 
 ### `position`
@@ -67,7 +71,7 @@ var duration: Duration
 Note position as a duration from the start
 
 ``` swift
-var position: Duration
+public var position: Duration
 ```
 
 ### `description`
@@ -75,5 +79,5 @@ var position: Duration
 Pretty printout
 
 ``` swift
-var description: String
+public var description: String 
 ```

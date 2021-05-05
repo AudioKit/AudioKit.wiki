@@ -7,7 +7,7 @@
 Open-source AudioKit Sequencer
 
 ``` swift
-open class Sequencer
+open class Sequencer 
 ```
 
 Up until AudioKit 4.8, this was a different class. The old class is now renamed "AppleSequencer"
@@ -27,7 +27,7 @@ Initialize with a single node or with no node at all
 You must provide a target node for the sequencer to drive or it will not run at all
 
 ``` swift
-public convenience init(targetNode: Node)
+public convenience init(targetNode: Node) 
 ```
 
 #### Parameters
@@ -46,7 +46,7 @@ public convenience init(targetNode: Node)
 Initialize with target nodes. This will create a track for each node
 
 ``` swift
-public required init(targetNodes: [Node]? = nil)
+public required init(targetNodes: [Node]? = nil) 
 ```
 
 #### Parameters
@@ -65,7 +65,7 @@ public required init(targetNodes: [Node]? = nil)
 Initialize the sequencer from a MIDI File
 
 ``` swift
-public convenience init(fromURL fileURL: URL, targetNodes: [Node])
+public convenience init(fromURL fileURL: URL, targetNodes: [Node]) 
 ```
 
 #### Parameters
@@ -87,7 +87,7 @@ public convenience init(fromURL fileURL: URL, targetNodes: [Node])
 Array of sequencer tracks
 
 ``` swift
-var tracks
+open var tracks 
 ```
 
 </dd>
@@ -102,7 +102,7 @@ var tracks
 Overall playback speed
 
 ``` swift
-var tempo: BPM
+open var tempo: BPM 
 ```
 
 </dd>
@@ -117,7 +117,7 @@ var tempo: BPM
 Length in beats
 
 ``` swift
-var length: Double
+open var length: Double 
 ```
 
 </dd>
@@ -132,7 +132,7 @@ var length: Double
 Whether or not looping is enabled
 
 ``` swift
-var loopEnabled: Bool
+open var loopEnabled: Bool 
 ```
 
 </dd>
@@ -147,7 +147,7 @@ var loopEnabled: Bool
 Is the sequencer currently playing
 
 ``` swift
-var isPlaying: Bool
+open var isPlaying: Bool 
 ```
 
 </dd>
@@ -164,7 +164,7 @@ var isPlaying: Bool
 Start playback of the track from the current position (like unpause)
 
 ``` swift
-public func play()
+public func play() 
 ```
 
 </dd>
@@ -179,7 +179,7 @@ public func play()
 Start the playback of the track from the beginning
 
 ``` swift
-public func playFromStart()
+public func playFromStart() 
 ```
 
 </dd>
@@ -194,7 +194,7 @@ public func playFromStart()
 Start playback after a certain number of beats
 
 ``` swift
-public func playAfterDelay(beats: Double)
+public func playAfterDelay(beats: Double) 
 ```
 
 </dd>
@@ -209,7 +209,7 @@ public func playAfterDelay(beats: Double)
 Stop playback
 
 ``` swift
-public func stop()
+public func stop() 
 ```
 
 </dd>
@@ -224,7 +224,7 @@ public func stop()
 Rewind playback
 
 ``` swift
-public func rewind()
+public func rewind() 
 ```
 
 </dd>
@@ -239,7 +239,7 @@ public func rewind()
 Load MIDI data from a file URL
 
 ``` swift
-public func load(midiFileURL: URL)
+public func load(midiFileURL: URL) 
 ```
 
 </dd>
@@ -254,7 +254,7 @@ public func load(midiFileURL: URL)
 Load MIDI data from a file
 
 ``` swift
-public func load(midiFile: MIDIFile)
+public func load(midiFile: MIDIFile) 
 ```
 
 #### Parameters
@@ -273,7 +273,12 @@ public func load(midiFile: MIDIFile)
 Add a MIDI note to the track
 
 ``` swift
-public func add(noteNumber: MIDINoteNumber, velocity: MIDIVelocity = 127, channel: MIDIChannel = 0, position: Double, duration: Double, trackIndex: Int = 0)
+public func add(noteNumber: MIDINoteNumber,
+                    velocity: MIDIVelocity = 127,
+                    channel: MIDIChannel = 0,
+                    position: Double,
+                    duration: Double,
+                    trackIndex: Int = 0) 
 ```
 
 #### Parameters
@@ -297,7 +302,7 @@ public func add(noteNumber: MIDINoteNumber, velocity: MIDIVelocity = 127, channe
 Add a MIDI event to the track
 
 ``` swift
-public func add(event: MIDIEvent, position: Double, trackIndex: Int = 0)
+public func add(event: MIDIEvent, position: Double, trackIndex: Int = 0) 
 ```
 
 #### Parameters
@@ -318,7 +323,7 @@ public func add(event: MIDIEvent, position: Double, trackIndex: Int = 0)
 Remove all notes
 
 ``` swift
-public func clear()
+public func clear() 
 ```
 
 </dd>
@@ -333,7 +338,7 @@ public func clear()
 Move to a new time in the playback
 
 ``` swift
-public func seek(to position: Double)
+public func seek(to position: Double) 
 ```
 
 #### Parameters
@@ -352,7 +357,7 @@ public func seek(to position: Double)
 Equivalent to stop
 
 ``` swift
-public func pause()
+public func pause() 
 ```
 
 </dd>
@@ -367,7 +372,7 @@ public func pause()
 Retrived a track for a given node
 
 ``` swift
-public func getTrackFor(node: Node) -> SequencerTrack?
+public func getTrackFor(node: Node) -> SequencerTrack? 
 ```
 
 #### Parameters
@@ -390,7 +395,7 @@ Track associated with the given node
 Add track associated with a node
 
 ``` swift
-public func addTrack(for node: Node) -> SequencerTrack
+public func addTrack(for node: Node) -> SequencerTrack 
 ```
 
 #### Parameters

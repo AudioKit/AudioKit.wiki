@@ -3,12 +3,12 @@
 Shane's Chorus
 
 ``` swift
-public class Chorus: Node, AudioUnitContainer, Tappable, Toggleable
+public class Chorus: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,13 @@ public typealias AudioUnitType = InternalAU
 Initialize this chorus node
 
 ``` swift
-public init(_ input: Node, frequency: AUValue = kChorus_DefaultFrequency, depth: AUValue = kChorus_DefaultDepth, feedback: AUValue = kChorus_DefaultFeedback, dryWetMix: AUValue = kChorus_DefaultDryWetMix)
+public init(
+        _ input: Node,
+        frequency: AUValue = kChorus_DefaultFrequency,
+        depth: AUValue = kChorus_DefaultDepth,
+        feedback: AUValue = kChorus_DefaultFeedback,
+        dryWetMix: AUValue = kChorus_DefaultDryWetMix
+    ) 
 ```
 
 #### Parameters
@@ -45,7 +51,7 @@ public init(_ input: Node, frequency: AUValue = kChorus_DefaultFrequency, depth:
 Unique four-letter identifier "chrs"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -53,7 +59,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -61,7 +67,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -69,7 +75,7 @@ let frequencyDef
 Modulation Frequency (Hz)
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `depthDef`
@@ -77,7 +83,7 @@ var frequency: AUValue
 Specification details for depth
 
 ``` swift
-let depthDef
+public static let depthDef 
 ```
 
 ### `depth`
@@ -85,7 +91,7 @@ let depthDef
 Modulation Depth (fraction)
 
 ``` swift
-var depth: AUValue
+@Parameter public var depth: AUValue
 ```
 
 ### `feedbackDef`
@@ -93,7 +99,7 @@ var depth: AUValue
 Specification details for feedback
 
 ``` swift
-let feedbackDef
+public static let feedbackDef 
 ```
 
 ### `feedback`
@@ -101,7 +107,7 @@ let feedbackDef
 Feedback (fraction)
 
 ``` swift
-var feedback: AUValue
+@Parameter public var feedback: AUValue
 ```
 
 ### `dryWetMixDef`
@@ -109,7 +115,7 @@ var feedback: AUValue
 Specification details for dry wet mix
 
 ``` swift
-let dryWetMixDef
+public static let dryWetMixDef 
 ```
 
 ### `dryWetMix`
@@ -117,5 +123,5 @@ let dryWetMixDef
 Dry Wet Mix (fraction)
 
 ``` swift
-var dryWetMix: AUValue
+@Parameter public var dryWetMix: AUValue
 ```

@@ -3,7 +3,7 @@
 MIDI File Track Chunk
 
 ``` swift
-public struct MIDIFileTrackChunk: MIDIFileChunk
+public struct MIDIFileTrackChunk: MIDIFileChunk 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct MIDIFileTrackChunk: MIDIFileChunk
 Initialize from a raw data array
 
 ``` swift
-public init?(data: [MIDIByte])
+public init?(data: [MIDIByte]) 
 ```
 
 #### Parameters
@@ -31,7 +31,7 @@ public init?(data: [MIDIByte])
 Raw data as array of MIDI Bytes
 
 ``` swift
-let rawData: [MIDIByte]
+public let rawData: [MIDIByte]
 ```
 
 ### `chunkEvents`
@@ -39,5 +39,5 @@ let rawData: [MIDIByte]
 Array of chunk events
 
 ``` swift
-var chunkEvents: [MIDIFileChunkEvent]
+public var chunkEvents: [MIDIFileChunkEvent] 
 ```

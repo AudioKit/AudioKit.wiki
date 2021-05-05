@@ -3,7 +3,17 @@
 Anything that can hold a value (strings, arrays, etc)
 
 ``` swift
-public protocol Occupiable
+public protocol Occupiable 
+```
+
+## Default Implementations
+
+### `isNotEmpty`
+
+Contains no elements
+
+``` swift
+public var isNotEmpty: Bool 
 ```
 
 ## Requirements
@@ -13,7 +23,7 @@ public protocol Occupiable
 Contains elements
 
 ``` swift
-var isEmpty: Bool
+var isEmpty: Bool 
 ```
 
 ### isNotEmpty
@@ -21,5 +31,5 @@ var isEmpty: Bool
 Contains no elements
 
 ``` swift
-var isNotEmpty: Bool
+var isNotEmpty: Bool 
 ```

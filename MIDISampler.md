@@ -7,7 +7,7 @@
 MIDI receiving Sampler
 
 ``` swift
-open class MIDISampler: AppleSampler
+open class MIDISampler: AppleSampler, NamedNode 
 ```
 
 Be sure to enableMIDI if you want to receive messages
@@ -17,7 +17,7 @@ Be sure to enableMIDI if you want to receive messages
 
 ## Inheritance
 
-[`AppleSampler`](./AppleSampler)
+[`AppleSampler`](./AppleSampler), [`NamedNode`](./NamedNode)
 
 ## Initializers
 
@@ -30,7 +30,7 @@ Be sure to enableMIDI if you want to receive messages
 Initialize the MIDI Sampler
 
 ``` swift
-public init(name midiOutputName: String)
+public init(name midiOutputName: String? = nil) 
 ```
 
 #### Parameters
@@ -51,7 +51,7 @@ public init(name midiOutputName: String)
 MIDI Input
 
 ``` swift
-var midiIn
+open var midiIn 
 ```
 
 </dd>
@@ -66,7 +66,7 @@ var midiIn
 Name of the instrument
 
 ``` swift
-var name = "MIDI Sampler"
+open var name = "(unset)"
 ```
 
 </dd>
@@ -84,7 +84,8 @@ Enable MIDI input from a given MIDI client
 This is not in the init function because it must be called AFTER you start AudioKit
 
 ``` swift
-public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client, name: String = "MIDI Sampler")
+public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client,
+                           name: String? = nil) 
 ```
 
 #### Parameters
@@ -104,7 +105,9 @@ public func enableMIDI(_ midiClient: MIDIClientRef = MIDI.sharedInstance.client,
 Handle MIDI commands that come in externally
 
 ``` swift
-public func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel) throws
+public func receivedMIDINoteOn(noteNumber: MIDINoteNumber,
+                                   velocity: MIDIVelocity,
+                                   channel: MIDIChannel) throws 
 ```
 
 #### Parameters
@@ -125,7 +128,7 @@ public func receivedMIDINoteOn(noteNumber: MIDINoteNumber, velocity: MIDIVelocit
 Handle MIDI CC that come in externally
 
 ``` swift
-public func midiCC(_ controller: MIDIByte, value: MIDIByte, channel: MIDIChannel)
+public func midiCC(_ controller: MIDIByte, value: MIDIByte, channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -146,7 +149,9 @@ public func midiCC(_ controller: MIDIByte, value: MIDIByte, channel: MIDIChannel
 Start a note or trigger a sample
 
 ``` swift
-open override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel) throws
+open override func play(noteNumber: MIDINoteNumber,
+                            velocity: MIDIVelocity,
+                            channel: MIDIChannel) 
 ```
 
 NB: when using an audio file, noteNumber 60 will play back the file at normal
@@ -171,7 +176,7 @@ half speed (1 octave lower) and so on
 Stop a note
 
 ``` swift
-open override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel) throws
+open override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel) 
 ```
 
 </dd>
@@ -186,7 +191,7 @@ open override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel) throws
 Discard all virtual ports
 
 ``` swift
-public func destroyEndpoint()
+public func destroyEndpoint() 
 ```
 
 </dd>

@@ -7,7 +7,7 @@
 Simple MIDI Player based on Apple's AVAudioSequencer which has limited capabilities
 
 ``` swift
-public class MIDIPlayer: AVAudioSequencer
+public class MIDIPlayer: AVAudioSequencer 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class MIDIPlayer: AVAudioSequencer
 Initialize the sequence with a MIDI file
 
 ``` swift
-public init(audioEngine: AVAudioEngine, filename: String)
+public init(audioEngine: AVAudioEngine, filename: String) 
 ```
 
 #### Parameters
@@ -50,7 +50,7 @@ public init(audioEngine: AVAudioEngine, filename: String)
 Tempo in beats per minute
 
 ``` swift
-var tempo: Double = 120.0
+public var tempo: Double = 120.0
 ```
 
 </dd>
@@ -65,7 +65,7 @@ var tempo: Double = 120.0
 Loop control
 
 ``` swift
-var loopEnabled: Bool = false
+public var loopEnabled: Bool = false
 ```
 
 </dd>
@@ -80,7 +80,7 @@ var loopEnabled: Bool = false
 Length of longest track in the sequence
 
 ``` swift
-var length: Duration
+public var length: Duration 
 ```
 
 </dd>
@@ -95,7 +95,7 @@ var length: Duration
 Current Time
 
 ``` swift
-var currentPosition: Duration
+public var currentPosition: Duration 
 ```
 
 </dd>
@@ -110,7 +110,7 @@ var currentPosition: Duration
 Current Time relative to sequencer length
 
 ``` swift
-var currentRelativePosition: Duration
+public var currentRelativePosition: Duration 
 ```
 
 </dd>
@@ -127,7 +127,7 @@ var currentRelativePosition: Duration
 Load a sequence from data
 
 ``` swift
-public func sequence(from data: Data)
+public func sequence(from data: Data) 
 ```
 
 #### Parameters
@@ -146,7 +146,7 @@ public func sequence(from data: Data)
 Set loop functionality of entire sequence
 
 ``` swift
-public func toggleLoop()
+public func toggleLoop() 
 ```
 
 </dd>
@@ -161,7 +161,7 @@ public func toggleLoop()
 Enable looping for all tracks - loops entire sequence
 
 ``` swift
-public func enableLooping()
+public func enableLooping() 
 ```
 
 </dd>
@@ -176,7 +176,7 @@ public func enableLooping()
 Enable looping for all tracks with specified length
 
 ``` swift
-public func enableLooping(_ loopLength: Duration)
+public func enableLooping(_ loopLength: Duration) 
 ```
 
 #### Parameters
@@ -195,7 +195,7 @@ public func enableLooping(_ loopLength: Duration)
 Disable looping for all tracks
 
 ``` swift
-public func disableLooping()
+public func disableLooping() 
 ```
 
 </dd>
@@ -210,7 +210,7 @@ public func disableLooping()
 Play the sequence
 
 ``` swift
-public func play()
+public func play() 
 ```
 
 </dd>
@@ -225,7 +225,7 @@ public func play()
 Set the Audio Unit output for all tracks - on hold while technology is still unstable
 
 ``` swift
-public func setGlobalAVAudioUnitOutput(_ audioUnit: AVAudioUnit)
+public func setGlobalAVAudioUnitOutput(_ audioUnit: AVAudioUnit) 
 ```
 
 </dd>
@@ -240,7 +240,7 @@ public func setGlobalAVAudioUnitOutput(_ audioUnit: AVAudioUnit)
 Load a MIDI file
 
 ``` swift
-public func loadMIDIFile(_ filename: String)
+public func loadMIDIFile(_ filename: String) 
 ```
 
 #### Parameters
@@ -259,7 +259,7 @@ public func loadMIDIFile(_ filename: String)
 Set the midi output for all tracks
 
 ``` swift
-public func setGlobalMIDIOutput(_ midiEndpoint: MIDIEndpointRef)
+public func setGlobalMIDIOutput(_ midiEndpoint: MIDIEndpointRef) 
 ```
 
 #### Parameters

@@ -4,12 +4,12 @@ When fed with a pulse train, it will generate a series of overlapping grains.
 Overlapping will occur when 1/freq \< dec, but there is no upper limit on the number of overlaps.
 
 ``` swift
-public class FormantFilter: Node, AudioUnitContainer, Tappable, Toggleable
+public class FormantFilter: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -28,7 +28,12 @@ public typealias AudioUnitType = InternalAU
 Initialize this filter node
 
 ``` swift
-public init(_ input: Node, centerFrequency: AUValue = 1_000, attackDuration: AUValue = 0.007, decayDuration: AUValue = 0.04)
+public init(
+        _ input: Node,
+        centerFrequency: AUValue = 1_000,
+        attackDuration: AUValue = 0.007,
+        decayDuration: AUValue = 0.04
+        ) 
 ```
 
 #### Parameters
@@ -45,7 +50,7 @@ public init(_ input: Node, centerFrequency: AUValue = 1_000, attackDuration: AUV
 Unique four-letter identifier "fofi"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -53,7 +58,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `centerFrequencyDef`
@@ -61,7 +66,7 @@ var internalAU: AudioUnitType?
 Specification details for centerFrequency
 
 ``` swift
-let centerFrequencyDef
+public static let centerFrequencyDef 
 ```
 
 ### `centerFrequency`
@@ -69,7 +74,7 @@ let centerFrequencyDef
 Center frequency.
 
 ``` swift
-var centerFrequency: AUValue
+@Parameter public var centerFrequency: AUValue
 ```
 
 ### `attackDurationDef`
@@ -77,7 +82,7 @@ var centerFrequency: AUValue
 Specification details for attackDuration
 
 ``` swift
-let attackDurationDef
+public static let attackDurationDef 
 ```
 
 ### `attackDuration`
@@ -85,7 +90,7 @@ let attackDurationDef
 Impulse response attack time (in seconds).
 
 ``` swift
-var attackDuration: AUValue
+@Parameter public var attackDuration: AUValue
 ```
 
 ### `decayDurationDef`
@@ -93,7 +98,7 @@ var attackDuration: AUValue
 Specification details for decayDuration
 
 ``` swift
-let decayDurationDef
+public static let decayDurationDef 
 ```
 
 ### `decayDuration`
@@ -101,5 +106,5 @@ let decayDurationDef
 Impulse reponse decay time (in seconds)
 
 ``` swift
-var decayDuration: AUValue
+@Parameter public var decayDuration: AUValue
 ```

@@ -7,8 +7,33 @@
 MIDI System Real Time Observer
 
 ``` swift
-public protocol MIDISystemRealTimeObserver
+public protocol MIDISystemRealTimeObserver 
 ```
+
+</dd>
+</dl>
+
+## Default Implementations
+
+### `isEqualTo(_:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Equality check
+
+``` swift
+public func isEqualTo(_ listener: MIDISystemRealTimeObserver) -> Bool 
+```
+
+#### Parameters
+
+  - listener: MIDI System Real-Time Observer
+
+#### Returns
+
+Equality boolean
 
 </dd>
 </dl>

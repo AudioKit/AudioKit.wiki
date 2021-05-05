@@ -7,12 +7,15 @@ segmented cylindrical 1d waveguide model, and the glottal pulse wave is a
 LF glottal pulse model.
 
 ``` swift
-public class VocalTract: Node, AudioUnitContainer, Tappable, Toggleable
+public class VocalTract: Node, AudioUnitContainer, Toggleable 
 ```
+
+NOTE:  This node is CPU intensitve and will drop packet if your buffer size is
+too short. It requires at least 64 samples on an iPhone X, for example.
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -31,7 +34,13 @@ public typealias AudioUnitType = InternalAU
 Initialize this vocal tract node
 
 ``` swift
-public init(frequency: AUValue = 160.0, tonguePosition: AUValue = 0.5, tongueDiameter: AUValue = 1.0, tenseness: AUValue = 0.6, nasality: AUValue = 0.0)
+public init(
+        frequency: AUValue = 160.0,
+        tonguePosition: AUValue = 0.5,
+        tongueDiameter: AUValue = 1.0,
+        tenseness: AUValue = 0.6,
+        nasality: AUValue = 0.0
+    ) 
 ```
 
 #### Parameters
@@ -49,7 +58,7 @@ public init(frequency: AUValue = 160.0, tonguePosition: AUValue = 0.5, tongueDia
 Unique four-letter identifier "vocw"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -57,7 +66,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `frequencyDef`
@@ -65,7 +74,7 @@ var internalAU: AudioUnitType?
 Specification details for frequency
 
 ``` swift
-let frequencyDef
+public static let frequencyDef 
 ```
 
 ### `frequency`
@@ -73,7 +82,7 @@ let frequencyDef
 Glottal frequency.
 
 ``` swift
-var frequency: AUValue
+@Parameter public var frequency: AUValue
 ```
 
 ### `tonguePositionDef`
@@ -81,7 +90,7 @@ var frequency: AUValue
 Specification details for tonguePosition
 
 ``` swift
-let tonguePositionDef
+public static let tonguePositionDef 
 ```
 
 ### `tonguePosition`
@@ -89,7 +98,7 @@ let tonguePositionDef
 Tongue position (0-1)
 
 ``` swift
-var tonguePosition: AUValue
+@Parameter public var tonguePosition: AUValue
 ```
 
 ### `tongueDiameterDef`
@@ -97,7 +106,7 @@ var tonguePosition: AUValue
 Specification details for tongueDiameter
 
 ``` swift
-let tongueDiameterDef
+public static let tongueDiameterDef 
 ```
 
 ### `tongueDiameter`
@@ -105,7 +114,7 @@ let tongueDiameterDef
 Tongue diameter (0-1)
 
 ``` swift
-var tongueDiameter: AUValue
+@Parameter public var tongueDiameter: AUValue
 ```
 
 ### `tensenessDef`
@@ -113,7 +122,7 @@ var tongueDiameter: AUValue
 Specification details for tenseness
 
 ``` swift
-let tensenessDef
+public static let tensenessDef 
 ```
 
 ### `tenseness`
@@ -121,7 +130,7 @@ let tensenessDef
 Vocal tenseness. 0 = all breath. 1=fully saturated.
 
 ``` swift
-var tenseness: AUValue
+@Parameter public var tenseness: AUValue
 ```
 
 ### `nasalityDef`
@@ -129,7 +138,7 @@ var tenseness: AUValue
 Specification details for nasality
 
 ``` swift
-let nasalityDef
+public static let nasalityDef 
 ```
 
 ### `nasality`
@@ -137,5 +146,5 @@ let nasalityDef
 Sets the velum size. Larger values of this creates more nasally sounds.
 
 ``` swift
-var nasality: AUValue
+@Parameter public var nasality: AUValue
 ```

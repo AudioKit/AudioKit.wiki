@@ -3,7 +3,7 @@
 MIDI Message Protocol
 
 ``` swift
-public protocol MIDIMessage
+public protocol MIDIMessage 
 ```
 
 ## Requirements
@@ -13,7 +13,7 @@ public protocol MIDIMessage
 Array of MIDI Bytes
 
 ``` swift
-var data: [MIDIByte]
+var data: [MIDIByte] 
 ```
 
 ### description
@@ -21,5 +21,5 @@ var data: [MIDIByte]
 Pretty printout
 
 ``` swift
-var description: String
+var description: String 
 ```

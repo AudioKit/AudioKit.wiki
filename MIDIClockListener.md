@@ -8,7 +8,7 @@ This class is used to count midi clock events and inform observers
 every 24 pulses (1 quarter note)
 
 ``` swift
-public class MIDIClockListener: NSObject
+public class MIDIClockListener: NSObject 
 ```
 
 If you wish to observer its events, then add your own MIDIBeatObserver
@@ -18,7 +18,7 @@ If you wish to observer its events, then add your own MIDIBeatObserver
 
 ## Inheritance
 
-[`MIDISystemRealTimeObserver`](./MIDISystemRealTimeObserver), [`MIDITempoObserver`](./MIDITempoObserver), `NSObject`
+[`MIDIBeatObserver`](./MIDIBeatObserver), [`MIDISystemRealTimeObserver`](./MIDISystemRealTimeObserver), [`MIDITempoObserver`](./MIDITempoObserver), `NSObject`
 
 ## Properties
 
@@ -31,7 +31,7 @@ If you wish to observer its events, then add your own MIDIBeatObserver
 Count of 24 quantums per quarter note
 
 ``` swift
-var quarterNoteQuantumCounter: MIDIByte = 0
+public var quarterNoteQuantumCounter: MIDIByte = 0
 ```
 
 </dd>
@@ -46,7 +46,7 @@ var quarterNoteQuantumCounter: MIDIByte = 0
 number of all time quantum F8 MIDI Clock messages seen
 
 ``` swift
-var quantumCounter: UInt64 = 0
+public var quantumCounter: UInt64 = 0
 ```
 
 </dd>
@@ -61,7 +61,7 @@ var quantumCounter: UInt64 = 0
 6 F8 MIDI Clock messages = 1 SPP MIDI Beat
 
 ``` swift
-var sppMIDIBeatCounter: UInt64 = 0
+public var sppMIDIBeatCounter: UInt64 = 0
 ```
 
 </dd>
@@ -76,7 +76,7 @@ var sppMIDIBeatCounter: UInt64 = 0
 6 F8 MIDI Clock quantum messages = 1 SPP MIDI Beat
 
 ``` swift
-var sppMIDIBeatQuantumCounter: MIDIByte = 0
+public var sppMIDIBeatQuantumCounter: MIDIByte = 0
 ```
 
 </dd>
@@ -91,7 +91,7 @@ var sppMIDIBeatQuantumCounter: MIDIByte = 0
 1, 2, 3, 4 , 1, 2, 3, 4 - quarter note counter
 
 ``` swift
-var fourCount: MIDIByte = 0
+public var fourCount: MIDIByte = 0
 ```
 
 </dd>
@@ -108,7 +108,7 @@ var fourCount: MIDIByte = 0
 Add MIDI beat observer
 
 ``` swift
-public func addObserver(_ observer: MIDIBeatObserver)
+public func addObserver(_ observer: MIDIBeatObserver) 
 ```
 
 #### Parameters
@@ -127,7 +127,7 @@ public func addObserver(_ observer: MIDIBeatObserver)
 Remove MIDI beat observer
 
 ``` swift
-public func removeObserver(_ observer: MIDIBeatObserver)
+public func removeObserver(_ observer: MIDIBeatObserver) 
 ```
 
 #### Parameters
@@ -146,7 +146,7 @@ public func removeObserver(_ observer: MIDIBeatObserver)
 Remove all MIDI Beat observers
 
 ``` swift
-public func removeAllObservers()
+public func removeAllObservers() 
 ```
 
 </dd>
@@ -161,7 +161,7 @@ public func removeAllObservers()
 Resets the quantumc ounter
 
 ``` swift
-public func midiClockFollowerMode()
+public func midiClockFollowerMode() 
 ```
 
 </dd>
@@ -176,7 +176,7 @@ public func midiClockFollowerMode()
 Resets the quantum counter
 
 ``` swift
-public func midiClockLeaderEnabled()
+public func midiClockLeaderEnabled() 
 ```
 
 </dd>
@@ -191,7 +191,7 @@ public func midiClockLeaderEnabled()
 Stop MIDI System Real-time listener
 
 ``` swift
-public func stopSRT(listener: MIDISystemRealTimeListener)
+public func stopSRT(listener: MIDISystemRealTimeListener) 
 ```
 
 #### Parameters
@@ -210,7 +210,7 @@ public func stopSRT(listener: MIDISystemRealTimeListener)
 Start MIDI System Real-time listener
 
 ``` swift
-public func startSRT(listener: MIDISystemRealTimeListener)
+public func startSRT(listener: MIDISystemRealTimeListener) 
 ```
 
 #### Parameters
@@ -229,7 +229,7 @@ public func startSRT(listener: MIDISystemRealTimeListener)
 Continue MIDI System Real-time listener
 
 ``` swift
-public func continueSRT(listener: MIDISystemRealTimeListener)
+public func continueSRT(listener: MIDISystemRealTimeListener) 
 ```
 
 #### Parameters

@@ -3,12 +3,12 @@
 Operation-based generator
 
 ``` swift
-public class OperationGenerator: Node, AudioUnitContainer, Tappable, Toggleable
+public class OperationGenerator: Node, AudioUnitContainer, Toggleable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Tappable`](./Tappable), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
 
 ## Nested Type Aliases
 
@@ -27,7 +27,7 @@ public typealias AudioUnitType = InternalAU
 Initialize with a mono or stereo operation
 
 ``` swift
-public convenience init(operation: ([Operation]) -> ComputedParameter)
+public convenience init(operation: ([Operation]) -> ComputedParameter) 
 ```
 
 #### Parameters
@@ -39,7 +39,7 @@ public convenience init(operation: ([Operation]) -> ComputedParameter)
 Initialize with a operation that takes no arguments
 
 ``` swift
-public convenience init(operation: () -> ComputedParameter)
+public convenience init(operation: () -> ComputedParameter) 
 ```
 
 #### Parameters
@@ -51,7 +51,7 @@ public convenience init(operation: () -> ComputedParameter)
 Initialize the generator for stereo (2 channels)
 
 ``` swift
-public convenience init(channelCount: Int, operations: ([Operation]) -> [Operation])
+public convenience init(channelCount: Int, operations: ([Operation]) -> [Operation]) 
 ```
 
 #### Parameters
@@ -64,7 +64,7 @@ public convenience init(channelCount: Int, operations: ([Operation]) -> [Operati
 Initialize this generator node with a generic sporth stack and a triggering flag
 
 ``` swift
-public init(sporth: String = "")
+public init(sporth: String = "") 
 ```
 
 #### Parameters
@@ -78,7 +78,7 @@ public init(sporth: String = "")
 Four letter unique description "cstg"
 
 ``` swift
-let ComponentDescription
+public static let ComponentDescription 
 ```
 
 ### `internalAU`
@@ -86,7 +86,7 @@ let ComponentDescription
 Internal audio unit
 
 ``` swift
-var internalAU: AudioUnitType?
+public private(set) var internalAU: AudioUnitType?
 ```
 
 ### `isStarted`
@@ -94,7 +94,7 @@ var internalAU: AudioUnitType?
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-var isStarted: Bool
+public var isStarted: Bool 
 ```
 
 ### `parameter1Def`
@@ -102,7 +102,7 @@ var isStarted: Bool
 Specification for Parameter 1
 
 ``` swift
-let parameter1Def
+public static let parameter1Def 
 ```
 
 ### `parameter2Def`
@@ -110,7 +110,7 @@ let parameter1Def
 Specification for Parameter 2
 
 ``` swift
-let parameter2Def
+public static let parameter2Def 
 ```
 
 ### `parameter3Def`
@@ -118,7 +118,7 @@ let parameter2Def
 Specification for Parameter 3
 
 ``` swift
-let parameter3Def
+public static let parameter3Def 
 ```
 
 ### `parameter4Def`
@@ -126,7 +126,7 @@ let parameter3Def
 Specification for Parameter 4
 
 ``` swift
-let parameter4Def
+public static let parameter4Def 
 ```
 
 ### `parameter5Def`
@@ -134,7 +134,7 @@ let parameter4Def
 Specification for Parameter 5
 
 ``` swift
-let parameter5Def
+public static let parameter5Def 
 ```
 
 ### `parameter6Def`
@@ -142,7 +142,7 @@ let parameter5Def
 Specification for Parameter 6
 
 ``` swift
-let parameter6Def
+public static let parameter6Def 
 ```
 
 ### `parameter7Def`
@@ -150,7 +150,7 @@ let parameter6Def
 Specification for Parameter 7
 
 ``` swift
-let parameter7Def
+public static let parameter7Def 
 ```
 
 ### `parameter8Def`
@@ -158,7 +158,7 @@ let parameter7Def
 Specification for Parameter 8
 
 ``` swift
-let parameter8Def
+public static let parameter8Def 
 ```
 
 ### `parameter9Def`
@@ -166,7 +166,7 @@ let parameter8Def
 Specification for Parameter 9
 
 ``` swift
-let parameter9Def
+public static let parameter9Def 
 ```
 
 ### `parameter10Def`
@@ -174,7 +174,7 @@ let parameter9Def
 Specification for Parameter 10
 
 ``` swift
-let parameter10Def
+public static let parameter10Def 
 ```
 
 ### `parameter11Def`
@@ -182,7 +182,7 @@ let parameter10Def
 Specification for Parameter 11
 
 ``` swift
-let parameter11Def
+public static let parameter11Def 
 ```
 
 ### `parameter12Def`
@@ -190,7 +190,7 @@ let parameter11Def
 Specification for Parameter 12
 
 ``` swift
-let parameter12Def
+public static let parameter12Def 
 ```
 
 ### `parameter13Def`
@@ -198,7 +198,7 @@ let parameter12Def
 Specification for Parameter 13
 
 ``` swift
-let parameter13Def
+public static let parameter13Def 
 ```
 
 ### `parameter14Def`
@@ -206,7 +206,7 @@ let parameter13Def
 Specification for Parameter 14
 
 ``` swift
-let parameter14Def
+public static let parameter14Def 
 ```
 
 ### `parameter1`
@@ -214,7 +214,7 @@ let parameter14Def
 Operation parameter 1
 
 ``` swift
-var parameter1: AUValue
+@Parameter public var parameter1: AUValue
 ```
 
 ### `parameter2`
@@ -222,7 +222,7 @@ var parameter1: AUValue
 Operation parameter 2
 
 ``` swift
-var parameter2: AUValue
+@Parameter public var parameter2: AUValue
 ```
 
 ### `parameter3`
@@ -230,7 +230,7 @@ var parameter2: AUValue
 Operation parameter 3
 
 ``` swift
-var parameter3: AUValue
+@Parameter public var parameter3: AUValue
 ```
 
 ### `parameter4`
@@ -238,7 +238,7 @@ var parameter3: AUValue
 Operation parameter 4
 
 ``` swift
-var parameter4: AUValue
+@Parameter public var parameter4: AUValue
 ```
 
 ### `parameter5`
@@ -246,7 +246,7 @@ var parameter4: AUValue
 Operation parameter 5
 
 ``` swift
-var parameter5: AUValue
+@Parameter public var parameter5: AUValue
 ```
 
 ### `parameter6`
@@ -254,7 +254,7 @@ var parameter5: AUValue
 Operation parameter 6
 
 ``` swift
-var parameter6: AUValue
+@Parameter public var parameter6: AUValue
 ```
 
 ### `parameter7`
@@ -262,7 +262,7 @@ var parameter6: AUValue
 Operation parameter 7
 
 ``` swift
-var parameter7: AUValue
+@Parameter public var parameter7: AUValue
 ```
 
 ### `parameter8`
@@ -270,7 +270,7 @@ var parameter7: AUValue
 Operation parameter 8
 
 ``` swift
-var parameter8: AUValue
+@Parameter public var parameter8: AUValue
 ```
 
 ### `parameter9`
@@ -278,7 +278,7 @@ var parameter8: AUValue
 Operation parameter 9
 
 ``` swift
-var parameter9: AUValue
+@Parameter public var parameter9: AUValue
 ```
 
 ### `parameter10`
@@ -286,7 +286,7 @@ var parameter9: AUValue
 Operation parameter 10
 
 ``` swift
-var parameter10: AUValue
+@Parameter public var parameter10: AUValue
 ```
 
 ### `parameter11`
@@ -294,7 +294,7 @@ var parameter10: AUValue
 Operation parameter 11
 
 ``` swift
-var parameter11: AUValue
+@Parameter public var parameter11: AUValue
 ```
 
 ### `parameter12`
@@ -302,7 +302,7 @@ var parameter11: AUValue
 Operation parameter 12
 
 ``` swift
-var parameter12: AUValue
+@Parameter public var parameter12: AUValue
 ```
 
 ### `parameter13`
@@ -310,7 +310,7 @@ var parameter12: AUValue
 Operation parameter 13
 
 ``` swift
-var parameter13: AUValue
+@Parameter public var parameter13: AUValue
 ```
 
 ### `parameter14`
@@ -318,7 +318,7 @@ var parameter13: AUValue
 Operation parameter 14
 
 ``` swift
-var parameter14: AUValue
+@Parameter public var parameter14: AUValue
 ```
 
 ## Methods
@@ -328,5 +328,5 @@ var parameter14: AUValue
 Trigger the sound with current parameters
 
 ``` swift
-open func trigger()
+open func trigger() 
 ```

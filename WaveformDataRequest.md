@@ -3,7 +3,7 @@
 Request to get data out of an audio file
 
 ``` swift
-public class WaveformDataRequest
+public class WaveformDataRequest 
 ```
 
 ## Initializers
@@ -13,7 +13,7 @@ public class WaveformDataRequest
 Initialize with audio file
 
 ``` swift
-public init(audioFile: AVAudioFile)
+public init(audioFile: AVAudioFile) 
 ```
 
 #### Parameters
@@ -25,7 +25,7 @@ public init(audioFile: AVAudioFile)
 Initialize with URL
 
 ``` swift
-public init(url: URL) throws
+public init(url: URL) throws 
 ```
 
 #### Parameters
@@ -43,7 +43,7 @@ Error if URL doesn't point to an audio file
 Audio file get data from
 
 ``` swift
-var audioFile: AVAudioFile?
+public private(set) var audioFile: AVAudioFile?
 ```
 
 ### `abortGetWaveformData`
@@ -51,7 +51,7 @@ var audioFile: AVAudioFile?
 Should we abort the wave formadata
 
 ``` swift
-var abortGetWaveformData: Bool
+public var abortGetWaveformData: Bool 
 ```
 
 ## Methods
@@ -61,7 +61,9 @@ var abortGetWaveformData: Bool
 will be returned on the queue you pass in or the global queue
 
 ``` swift
-public func getDataAsync(with samplesPerPixel: Int, queue: DispatchQueue = DispatchQueue.global(qos: .userInitiated), completionHandler: @escaping ((FloatChannelData?) -> Void))
+public func getDataAsync(with samplesPerPixel: Int,
+                             queue: DispatchQueue = DispatchQueue.global(qos: .userInitiated),
+                             completionHandler: @escaping ((FloatChannelData?) -> Void)) 
 ```
 
 ### `getData(with:)`
@@ -69,7 +71,7 @@ public func getDataAsync(with samplesPerPixel: Int, queue: DispatchQueue = Dispa
 Get waveform data
 
 ``` swift
-public func getData(with samplesPerPixel: Int) -> FloatChannelData?
+public func getData(with samplesPerPixel: Int) -> FloatChannelData? 
 ```
 
 #### Parameters
@@ -85,5 +87,5 @@ An array of arry of floats, one for each channel
 Abort getting the waveform data
 
 ``` swift
-public func cancel()
+public func cancel() 
 ```

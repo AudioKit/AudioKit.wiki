@@ -3,7 +3,7 @@
 Builds presets for Apple sampler to read from
 
 ``` swift
-public class PresetBuilder
+public class PresetBuilder 
 ```
 
 ## Methods
@@ -14,7 +14,11 @@ Create an AUPreset from a collection of dictionaries.
 dict is a collection of other dictionaries that have the format like this:​
 
 ``` swift
-public static func createAUPreset(dict: [NSMutableDictionary], path: String, instrumentName: String, attack: Double? = 0, release: Double? = 0)
+public static func createAUPreset(dict: [NSMutableDictionary],
+                                      path: String,
+                                      instrumentName: String,
+                                      attack: Double? = 0,
+                                      release: Double? = 0) 
 ```
 
   - ***Key:Value***
@@ -41,7 +45,11 @@ This functions returns 1 dictionary entry for a particular sample zone. You then
 and feed that into createAUPreset
 
 ``` swift
-public static func generateDictionary(rootNote: Int, filename: String, startNote: Int, endNote: Int) -> NSMutableDictionary
+public static func generateDictionary(
+        rootNote: Int,
+        filename: String,
+        startNote: Int,
+        endNote: Int) -> NSMutableDictionary 
 ```
 
 #### Parameters
@@ -56,7 +64,14 @@ public static func generateDictionary(rootNote: Int, filename: String, startNote
 Build the instrument file
 
 ``` swift
-public static func buildInstrument(name: String = "Coded Instrument Name", connections: String = "", envelopes: String = "", filter: String = "", lfos: String = "", zones: String = "***ZONES***\n", filerefs: String = "***FILEREFS***\n", layers: String = "") -> String
+public static func buildInstrument(name: String = "Coded Instrument Name",
+                                       connections: String = "",
+                                       envelopes: String = "",
+                                       filter: String = "",
+                                       lfos: String = "",
+                                       zones: String = "***ZONES***\n",
+                                       filerefs: String = "***FILEREFS***\n",
+                                       layers: String = "") -> String 
 ```
 
 #### Parameters

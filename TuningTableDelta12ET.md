@@ -3,7 +3,7 @@
 helper object to simulate a Swift tuple for ObjC interoperability
 
 ``` swift
-public class TuningTableDelta12ET: NSObject
+public class TuningTableDelta12ET: NSObject 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class TuningTableDelta12ET: NSObject
 Initialize tuning table
 
 ``` swift
-public init(_ nn: MIDINoteNumber = 60, _ cents: Double = 0)
+public init(_ nn: MIDINoteNumber = 60, _ cents: Double = 0) 
 ```
 
 #### Parameters
@@ -32,7 +32,7 @@ public init(_ nn: MIDINoteNumber = 60, _ cents: Double = 0)
 MIDI note number
 
 ``` swift
-var nn: MIDINoteNumber = 60
+public var nn: MIDINoteNumber = 60
 ```
 
 ### `cents`
@@ -40,5 +40,5 @@ var nn: MIDINoteNumber = 60
 Detuning in cents
 
 ``` swift
-var cents: Double = 0
+public var cents: Double = 0
 ```

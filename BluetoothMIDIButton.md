@@ -7,7 +7,7 @@
 A button that will pull up a Bluetooth MIDI menu
 
 ``` swift
-public class BluetoothMIDIButton: UIButton
+public class BluetoothMIDIButton: UIButton 
 ```
 
 </dd>
@@ -29,7 +29,7 @@ Use this when your button's superview is not the entire screen, or when you pref
 the aesthetics of a centered popup window to one with an arrow pointing to your button
 
 ``` swift
-public func centerPopupIn(view: UIView)
+public func centerPopupIn(view: UIView) 
 ```
 
 </dd>
@@ -44,7 +44,7 @@ public func centerPopupIn(view: UIView)
 Pull up a popover controller when the button is released
 
 ``` swift
-public override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?)
+public override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) 
 ```
 
 </dd>

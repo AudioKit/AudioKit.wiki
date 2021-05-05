@@ -3,7 +3,7 @@
 Type of triggering to use
 
 ``` swift
-public enum SampleTriggerMode
+public enum SampleTriggerMode: String 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public enum SampleTriggerMode
 Hold - play the sample on note on, and stop the sample on note-off
 
 ``` swift
-case Hold
+case Hold = "hold"
 ```
 
 ### `Trigger`
@@ -25,7 +25,7 @@ case Hold
 Trigger - play the sample on note on, ignore note-off
 
 ``` swift
-case Trigger
+case Trigger = "trigger"
 ```
 
 ### `Loop`
@@ -33,7 +33,7 @@ case Trigger
 Loop - play the sample on note on, loop the sample playback until note-off received
 
 ``` swift
-case Loop
+case Loop = "loop"
 ```
 
 ### `Repeat`
@@ -41,5 +41,5 @@ case Loop
 Repeat - useful for 'note-repeat' type applications. Works with a sequencer to repeat note at intervals
 
 ``` swift
-case Repeat
+case Repeat = "repeat"
 ```

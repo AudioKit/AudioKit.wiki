@@ -3,7 +3,7 @@
 Stereo version of ComputedParameter
 
 ``` swift
-open class StereoOperation: ComputedParameter
+open class StereoOperation: ComputedParameter 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ open class StereoOperation: ComputedParameter
 Initialize the stereo operation with a Sporth string
 
 ``` swift
-public init(_ operationString: String)
+public init(_ operationString: String) 
 ```
 
 #### Parameters
@@ -29,7 +29,7 @@ public init(_ operationString: String)
 Initialize the stereo operation
 
 ``` swift
-public init(module: String, setup: String = "", inputs: OperationParameter)
+public init(module: String, setup: String = "", inputs: OperationParameter...) 
 ```
 
 #### Parameters
@@ -45,7 +45,7 @@ public init(module: String, setup: String = "", inputs: OperationParameter)
 Redefining description to return the operation string
 
 ``` swift
-var description: String
+open var description: String 
 ```
 
 ### `input`
@@ -53,30 +53,17 @@ var description: String
 Default stereo input to any operation stack
 
 ``` swift
-var input
+public static var input 
 ```
 
 ## Methods
-
-### `+(first:second:)`
-
-Helper function for addition
-
-``` swift
-public static func +(first: StereoOperation, second: StereoOperation) -> StereoOperation
-```
-
-#### Parameters
-
-  - first: 1st parameter
-  - second: 2nd parameter
 
 ### `toMono()`
 
 Create a mono signal by dropping the right channel
 
 ``` swift
-public func toMono() -> Operation
+public func toMono() -> Operation 
 ```
 
 ### `left()`
@@ -84,7 +71,7 @@ public func toMono() -> Operation
 Create a mono signal by dropping the right channel
 
 ``` swift
-public func left() -> Operation
+public func left() -> Operation 
 ```
 
 ### `right()`
@@ -92,7 +79,7 @@ public func left() -> Operation
 Create a mono signal by dropping the left channel
 
 ``` swift
-public func right() -> Operation
+public func right() -> Operation 
 ```
 
 ### `toStereo()`
@@ -100,5 +87,20 @@ public func right() -> Operation
 An operation is requiring a parameter to be stereo, which in this case, it is, so just return self
 
 ``` swift
-public func toStereo() -> StereoOperation
+public func toStereo() -> StereoOperation 
 ```
+
+## Operators
+
+### `+`
+
+Helper function for addition
+
+``` swift
+public static func + (first: StereoOperation, second: StereoOperation) -> StereoOperation 
+```
+
+#### Parameters
+
+  - first: 1st parameter
+  - second: 2nd parameter

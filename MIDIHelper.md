@@ -3,7 +3,7 @@
 Helper functions for MIDI
 
 ``` swift
-public class MIDIHelper
+public class MIDIHelper 
 ```
 
 ## Methods
@@ -13,7 +13,7 @@ public class MIDIHelper
 Convert MIDI Bytes to 16 bit
 
 ``` swift
-static public func convertTo16Bit(msb: MIDIByte, lsb: MIDIByte) -> UInt16
+static public func convertTo16Bit(msb: MIDIByte, lsb: MIDIByte) -> UInt16 
 ```
 
 #### Parameters
@@ -30,7 +30,7 @@ static public func convertTo16Bit(msb: MIDIByte, lsb: MIDIByte) -> UInt16
 Convert MIDI Bytes to 32 bit
 
 ``` swift
-static public func convertTo32Bit(msb: MIDIByte, data1: MIDIByte, data2: MIDIByte, lsb: MIDIByte) -> UInt32
+static public func convertTo32Bit(msb: MIDIByte, data1: MIDIByte, data2: MIDIByte, lsb: MIDIByte) -> UInt32 
 ```
 
 #### Parameters
@@ -49,7 +49,7 @@ static public func convertTo32Bit(msb: MIDIByte, data1: MIDIByte, data2: MIDIByt
 Convert bytes to string
 
 ``` swift
-static public func convertToString(bytes: [MIDIByte]) -> String
+static public func convertToString(bytes: [MIDIByte]) -> String 
 ```
 
 #### Parameters
@@ -65,7 +65,7 @@ Printable string
 Convert bytes to ASCII String
 
 ``` swift
-static public func convertToASCII(bytes: [MIDIByte]) -> String?
+static public func convertToASCII(bytes: [MIDIByte]) -> String? 
 ```
 
 #### Parameters

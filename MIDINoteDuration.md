@@ -7,7 +7,7 @@
 MIDI Note Duration
 
 ``` swift
-public class MIDINoteDuration
+public class MIDINoteDuration 
 ```
 
 </dd>
@@ -24,7 +24,7 @@ public class MIDINoteDuration
 Initialize with common parameters
 
 ``` swift
-public init(noteOnPosition: Double, noteOffPosition: Double, noteNumber: Int)
+public init(noteOnPosition: Double, noteOffPosition: Double, noteNumber: Int) 
 ```
 
 #### Parameters
@@ -47,7 +47,7 @@ public init(noteOnPosition: Double, noteOffPosition: Double, noteNumber: Int)
 Note Start time
 
 ``` swift
-var noteStartTime = 0.0
+public var noteStartTime = 0.0
 ```
 
 </dd>
@@ -62,7 +62,7 @@ var noteStartTime = 0.0
 Note End time
 
 ``` swift
-var noteEndTime = 0.0
+public var noteEndTime = 0.0
 ```
 
 </dd>
@@ -77,7 +77,7 @@ var noteEndTime = 0.0
 Note Duration
 
 ``` swift
-var noteDuration = 0.0
+public var noteDuration = 0.0
 ```
 
 </dd>
@@ -92,7 +92,7 @@ var noteDuration = 0.0
 Note Number
 
 ``` swift
-var noteNumber = 0
+public var noteNumber = 0
 ```
 
 </dd>
@@ -107,7 +107,7 @@ var noteNumber = 0
 Note Number Map
 
 ``` swift
-var noteNumberMap = 0
+public var noteNumberMap = 0
 ```
 
 </dd>
@@ -122,7 +122,7 @@ var noteNumberMap = 0
 Note Range
 
 ``` swift
-var noteRange = 0
+public var noteRange = 0
 ```
 
 </dd>

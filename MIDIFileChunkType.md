@@ -3,7 +3,7 @@
 MIDI FIle Chunk type
 
 ``` swift
-public enum MIDIFileChunkType
+public enum MIDIFileChunkType: String 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public enum MIDIFileChunkType
 Track chunk type
 
 ``` swift
-case track
+case track = "MTrk"
 ```
 
 ### `header`
@@ -25,5 +25,5 @@ case track
 Header chunk type
 
 ``` swift
-case header
+case header = "MThd"
 ```

@@ -3,7 +3,7 @@
 Returns the fractional part of the operation (as opposed to the integer part)
 
 ``` swift
-public func fract(_ operation: Operation) -> Operation
+public func fract(_ operation: Operation) -> Operation 
 ```
 
 ## Parameters

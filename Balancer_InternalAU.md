@@ -3,7 +3,7 @@
 Internal audio unit for the balancer
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class InternalAU: AudioUnitBase
 Create the DSP Refence for this node
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns

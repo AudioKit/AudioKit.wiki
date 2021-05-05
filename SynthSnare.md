@@ -7,7 +7,7 @@
 Snare Drum Synthesizer Instrument
 
 ``` swift
-public class SynthSnare: MIDIInstrument
+public class SynthSnare: MIDIInstrument 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class SynthSnare: MIDIInstrument
 Create the synth snare voice
 
 ``` swift
-public init(duration: Double = 0.143, resonance: AUValue = 0.9)
+public init(duration: Double = 0.143, resonance: AUValue = 0.9) 
 ```
 
 </dd>
@@ -45,13 +45,13 @@ public init(duration: Double = 0.143, resonance: AUValue = 0.9)
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel)
+public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel) 
 ```
 
 </dd>
 </dl>
 
-### `stop(noteNumber:)`
+### `stop(noteNumber:channel:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -60,7 +60,7 @@ public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, ch
 Unneeded stop function since the sounds all decay quickly
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber)
+public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 </dd>

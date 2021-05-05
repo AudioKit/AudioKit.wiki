@@ -3,7 +3,7 @@
 Observer protocol
 
 ``` swift
-public protocol ObserverProtocol
+public protocol ObserverProtocol 
 ```
 
 ## Requirements

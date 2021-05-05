@@ -7,7 +7,7 @@
 Enum of available AVAudioSession Categories
 
 ``` swift
-public enum SessionCategory
+public enum SessionCategory: Int, CustomStringConvertible 
 ```
 
 </dd>
@@ -136,7 +136,7 @@ case multiRoute
 Printout string
 
 ``` swift
-var description: String
+public var description: String 
 ```
 
 </dd>
@@ -151,7 +151,7 @@ var description: String
 AV Audio Session Category
 
 ``` swift
-var avCategory: AVAudioSession.Category
+public var avCategory: AVAudioSession.Category 
 ```
 
 </dd>

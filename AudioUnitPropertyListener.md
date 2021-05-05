@@ -7,7 +7,7 @@
 Listener to properties in an audio unit
 
 ``` swift
-public struct AudioUnitPropertyListener
+public struct AudioUnitPropertyListener 
 ```
 
 </dd>
@@ -44,7 +44,7 @@ public typealias AudioUnitPropertyListenerCallback = (
 Initialize the listener with a callback
 
 ``` swift
-public init(callback: @escaping AudioUnitPropertyListenerCallback)
+public init(callback: @escaping AudioUnitPropertyListenerCallback) 
 ```
 
 </dd>

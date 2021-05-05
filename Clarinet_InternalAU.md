@@ -7,7 +7,7 @@
 INternal audio unti for clarinet
 
 ``` swift
-public class InternalAU: AudioUnitBase
+public class InternalAU: AudioUnitBase 
 ```
 
 </dd>
@@ -28,7 +28,7 @@ public class InternalAU: AudioUnitBase
 Create the clarinet DSP
 
 ``` swift
-public override func createDSP() -> DSPRef
+public override func createDSP() -> DSPRef 
 ```
 
 #### Returns
@@ -47,7 +47,7 @@ DSP Reference
 Trigger a clarinet note
 
 ``` swift
-public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity)
+public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity) 
 ```
 
 #### Parameters

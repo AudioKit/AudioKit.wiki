@@ -3,5 +3,5 @@
 Note off shortcut
 
 ``` swift
-let noteOffByte: MIDIByte = 0x80
+public let noteOffByte: MIDIByte = 0x80
 ```
