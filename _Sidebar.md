@@ -228,6 +228,7 @@
   - [TableType](./TableType)
   - [TanhDistortion](./TanhDistortion)
   - [TanhDistortion.InternalAU](./TanhDistortion.InternalAU)
+  - [ThreadLockedAccessor](./ThreadLockedAccessor)
   - [ThreePoleLowpassFilter](./ThreePoleLowpassFilter)
   - [ThreePoleLowpassFilter.InternalAU](./ThreePoleLowpassFilter.InternalAU)
   - [TimePitch](./TimePitch)

@@ -49,6 +49,10 @@
     each similar to how common DAWs record multiple channels from multiple inputs.
   - [NodeRecorder](./NodeRecorder):
     Simple audio recorder class, requires a minimum buffer length of 128 samples (.short)
+  - [ThreadLockedAccessor](./ThreadLockedAccessor):
+    A property wrapper that ensures atomic access to a value, meaning thread-safe with implicit serial read/write access.
+    Multiple read accesses can potentially read at the same time, just not during a write.
+    By using `pthread` to do the locking, this safer then using a `DispatchQueue/barrier` as there isn't a chance of priority inversion.
   - [BluetoothMIDIButton](./BluetoothMIDIButton):
     A button that will pull up a Bluetooth MIDI menu
   - [MIDIClockListener](./MIDIClockListener):
