@@ -4,22 +4,12 @@ Clips a signal to a predefined limit, in a "soft" manner, using one of three
 methods.
 
 ``` swift
-public class DiodeClipper: Node, AudioUnitContainer, Toggleable 
+public class DiodeClipper: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,8 +19,8 @@ Initialize this clipper node
 
 ``` swift
 public init(_ input: Node,
-                cutoffFrequency: AUValue = 10000.0,
-                gain: AUValue = 20.0
+                cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
+                gain: AUValue = gainDef.defaultValue
     ) 
 ```
 
@@ -42,20 +32,20 @@ public init(_ input: Node,
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "dclp"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `cutoffFrequencyDef`
@@ -71,7 +61,7 @@ public static let cutoffFrequencyDef
 Filter cutoff frequency.
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
 ```
 
 ### `gainDef`
@@ -87,5 +77,5 @@ public static let gainDef
 Determines the amount of gain applied to the signal before waveshaping. A value of 1 gives slight distortion.
 
 ``` swift
-@Parameter public var gain: AUValue
+@Parameter(gainDef) public var gain: AUValue
 ```

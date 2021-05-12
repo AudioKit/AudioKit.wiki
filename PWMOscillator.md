@@ -7,22 +7,12 @@ different rates in order to warp the waveform. For example, pdhalf can
 smoothly transition a sinewave into something approximating a sawtooth wave.
 
 ``` swift
-public class PWMOscillator: Node, AudioUnitContainer, Toggleable 
+public class PWMOscillator: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -32,11 +22,11 @@ Initialize this oscillator node
 
 ``` swift
 public init(
-        frequency: AUValue = 440,
-        amplitude: AUValue = 1.0,
-        pulseWidth: AUValue = 0.5,
-        detuningOffset: AUValue = 0,
-        detuningMultiplier: AUValue = 1
+        frequency: AUValue = frequencyDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue,
+        pulseWidth: AUValue = pulseWidthDef.defaultValue,
+        detuningOffset: AUValue = detuningOffsetDef.defaultValue,
+        detuningMultiplier: AUValue = detuningMultiplierDef.defaultValue
     ) 
 ```
 
@@ -50,20 +40,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "pwmo"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `frequencyDef`
@@ -79,7 +69,7 @@ public static let frequencyDef
 In cycles per second, or Hz.
 
 ``` swift
-@Parameter public var frequency: AUValue
+@Parameter(frequencyDef) public var frequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -95,7 +85,7 @@ public static let amplitudeDef
 Output amplitude
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```
 
 ### `pulseWidthDef`
@@ -111,7 +101,7 @@ public static let pulseWidthDef
 Duty cycle width (range 0-1).
 
 ``` swift
-@Parameter public var pulseWidth: AUValue
+@Parameter(pulseWidthDef) public var pulseWidth: AUValue
 ```
 
 ### `detuningOffsetDef`
@@ -127,7 +117,7 @@ public static let detuningOffsetDef
 Frequency offset in Hz.
 
 ``` swift
-@Parameter public var detuningOffset: AUValue
+@Parameter(detuningOffsetDef) public var detuningOffset: AUValue
 ```
 
 ### `detuningMultiplierDef`
@@ -143,5 +133,5 @@ public static let detuningMultiplierDef
 Frequency detuning multiplier
 
 ``` swift
-@Parameter public var detuningMultiplier: AUValue
+@Parameter(detuningMultiplierDef) public var detuningMultiplier: AUValue
 ```

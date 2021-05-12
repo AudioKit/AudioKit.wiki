@@ -49,7 +49,7 @@ public override init(midiInputName: String? = nil)
 Function to start, play, or activate the node, all do the same thing
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0) 
+public func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel = 0) 
 ```
 
 </dd>
@@ -64,7 +64,7 @@ public override func play(noteNumber: MIDINoteNumber, velocity: MIDIVelocity, ch
 Unneeded stop function since the sounds all decay quickly
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
+public func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 </dd>

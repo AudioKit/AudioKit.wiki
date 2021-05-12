@@ -3,22 +3,12 @@
 Operation-based effect
 
 ``` swift
-public class OperationEffect: Node, AudioUnitContainer, Toggleable 
+public class OperationEffect: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal audio unit type
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -80,28 +70,20 @@ public init(_ input: Node, sporth: String)
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Four letter unique description "cstm"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
-
-``` swift
-public private(set) var internalAU: AudioUnitType?
-```
-
-### `isStarted`
-
-Tells whether the node is processing (ie. started, playing, or active)
+Underlying AVAudioNode
 
 ``` swift
-public var isStarted: Bool 
+public var avAudioNode: AVAudioNode
 ```
 
 ### `parameter1Def`
@@ -221,7 +203,7 @@ public static let parameter14Def
 Operation parameter 1
 
 ``` swift
-@Parameter public var parameter1: AUValue
+@Parameter(parameter1Def) public var parameter1: AUValue
 ```
 
 ### `parameter2`
@@ -229,7 +211,7 @@ Operation parameter 1
 Operation parameter 2
 
 ``` swift
-@Parameter public var parameter2: AUValue
+@Parameter(parameter2Def) public var parameter2: AUValue
 ```
 
 ### `parameter3`
@@ -237,7 +219,7 @@ Operation parameter 2
 Operation parameter 3
 
 ``` swift
-@Parameter public var parameter3: AUValue
+@Parameter(parameter3Def) public var parameter3: AUValue
 ```
 
 ### `parameter4`
@@ -245,7 +227,7 @@ Operation parameter 3
 Operation parameter 4
 
 ``` swift
-@Parameter public var parameter4: AUValue
+@Parameter(parameter4Def) public var parameter4: AUValue
 ```
 
 ### `parameter5`
@@ -253,7 +235,7 @@ Operation parameter 4
 Operation parameter 5
 
 ``` swift
-@Parameter public var parameter5: AUValue
+@Parameter(parameter5Def) public var parameter5: AUValue
 ```
 
 ### `parameter6`
@@ -261,7 +243,7 @@ Operation parameter 5
 Operation parameter 6
 
 ``` swift
-@Parameter public var parameter6: AUValue
+@Parameter(parameter6Def) public var parameter6: AUValue
 ```
 
 ### `parameter7`
@@ -269,7 +251,7 @@ Operation parameter 6
 Operation parameter 7
 
 ``` swift
-@Parameter public var parameter7: AUValue
+@Parameter(parameter7Def) public var parameter7: AUValue
 ```
 
 ### `parameter8`
@@ -277,7 +259,7 @@ Operation parameter 7
 Operation parameter 8
 
 ``` swift
-@Parameter public var parameter8: AUValue
+@Parameter(parameter8Def) public var parameter8: AUValue
 ```
 
 ### `parameter9`
@@ -285,7 +267,7 @@ Operation parameter 8
 Operation parameter 9
 
 ``` swift
-@Parameter public var parameter9: AUValue
+@Parameter(parameter9Def) public var parameter9: AUValue
 ```
 
 ### `parameter10`
@@ -293,7 +275,7 @@ Operation parameter 9
 Operation parameter 10
 
 ``` swift
-@Parameter public var parameter10: AUValue
+@Parameter(parameter10Def) public var parameter10: AUValue
 ```
 
 ### `parameter11`
@@ -301,7 +283,7 @@ Operation parameter 10
 Operation parameter 11
 
 ``` swift
-@Parameter public var parameter11: AUValue
+@Parameter(parameter11Def) public var parameter11: AUValue
 ```
 
 ### `parameter12`
@@ -309,7 +291,7 @@ Operation parameter 11
 Operation parameter 12
 
 ``` swift
-@Parameter public var parameter12: AUValue
+@Parameter(parameter12Def) public var parameter12: AUValue
 ```
 
 ### `parameter13`
@@ -317,7 +299,7 @@ Operation parameter 12
 Operation parameter 13
 
 ``` swift
-@Parameter public var parameter13: AUValue
+@Parameter(parameter13Def) public var parameter13: AUValue
 ```
 
 ### `parameter14`
@@ -325,5 +307,5 @@ Operation parameter 13
 Operation parameter 14
 
 ``` swift
-@Parameter public var parameter14: AUValue
+@Parameter(parameter14Def) public var parameter14: AUValue
 ```

@@ -1,67 +1,58 @@
 # StereoDelay
 
 Stereo delay-line with stereo (linked dual mono) and ping-pong modes
+TODO:​ This node needs tests
 
 ``` swift
-public class StereoDelay: Node, AudioUnitContainer, Toggleable 
+public class StereoDelay: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
-### `init(_:maximumDelayTime:time:feedback:dryWetMix:pingPong:)`
+### `init(_:time:feedback:dryWetMix:pingPong:maximumDelayTime:)`
 
 Initialize this delay node
 
 ``` swift
 public init(
         _ input: Node,
-        maximumDelayTime: AUValue = 2.0,
-        time: AUValue = 0,
-        feedback: AUValue = 0,
-        dryWetMix: AUValue = 0.5,
-        pingPong: Bool = false
+        time: AUValue = timeDef.defaultValue,
+        feedback: AUValue = feedbackDef.defaultValue,
+        dryWetMix: AUValue = dryWetMixDef.defaultValue,
+        pingPong: Bool = (dryWetMixDef.defaultValue == 1.0),
+        maximumDelayTime: AUValue = 2.0
     ) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - maximumDelayTime: The maximum delay time, in seconds.
   - time: Delay time (in seconds) This value must not exceed the maximum delay time.
   - feedback: Feedback amount. Should be a value between 0-1.
   - dryWetMix: Dry/wet mix. Should be a value between 0-1.
   - pingPong: true for ping-pong mode, false for stereo mode.
+  - maximumDelayTime: The maximum delay time, in seconds.
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "sdly"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `timeDef`
@@ -77,7 +68,7 @@ public static let timeDef
 Delay time (in seconds) This value must not exceed the maximum delay time.
 
 ``` swift
-@Parameter public var time: AUValue
+@Parameter(timeDef) public var time: AUValue
 ```
 
 ### `feedbackDef`
@@ -93,7 +84,7 @@ public static let feedbackDef
 Feedback amount. Should be a value between 0-1.
 
 ``` swift
-@Parameter public var feedback: AUValue
+@Parameter(feedbackDef) public var feedback: AUValue
 ```
 
 ### `dryWetMixDef`
@@ -109,7 +100,7 @@ public static let dryWetMixDef
 Dry/wet mix. Should be a value between 0-1.
 
 ``` swift
-@Parameter public var dryWetMix: AUValue
+@Parameter(dryWetMixDef) public var dryWetMix: AUValue
 ```
 
 ### `pingPongDef`
@@ -125,5 +116,5 @@ public static let pingPongDef
 Ping-pong mode:​ true or false (stereo mode)
 
 ``` swift
-@Parameter public var pingPong: AUValue
+@Parameter(pingPongDef) public var pingPong: AUValue
 ```

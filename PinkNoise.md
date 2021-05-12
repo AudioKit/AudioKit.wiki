@@ -3,22 +3,12 @@
 Faust-based pink noise generator
 
 ``` swift
-public class PinkNoise: Node, AudioUnitContainer, Toggleable 
+public class PinkNoise: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -28,7 +18,7 @@ Initialize this noise node
 
 ``` swift
 public init(
-        amplitude: AUValue = 1.0
+        amplitude: AUValue = amplitudeDef.defaultValue
     ) 
 ```
 
@@ -38,20 +28,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "pink"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `amplitudeDef`
@@ -67,5 +57,5 @@ public static let amplitudeDef
 Amplitude. (Value between 0-1).
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```

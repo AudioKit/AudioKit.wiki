@@ -3,12 +3,12 @@
 AudioKit version of Apple's TimePitch Audio Unit
 
 ``` swift
-public class TimePitch: Node, Toggleable 
+public class TimePitch: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -32,6 +32,22 @@ public init(
   - overlap: Overlap (generic) ranges from 3.0 to 32.0 (Default: 8.0)
 
 ## Properties
+
+### `connections`
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode
+```
 
 ### `rate`
 

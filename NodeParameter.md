@@ -7,6 +7,20 @@ New version for use with Parameter property wrapper.
 public class NodeParameter 
 ```
 
+## Initializers
+
+### `init(_:)`
+
+Initial with definition
+
+``` swift
+public init(_ def: NodeParameterDef) 
+```
+
+#### Parameters
+
+  - def: Node parameter definition
+
 ## Properties
 
 ### `parameter`
@@ -15,6 +29,14 @@ AU Parameter that this wraps
 
 ``` swift
 public private(set) var parameter: AUParameter!
+```
+
+### `def`
+
+Definition.
+
+``` swift
+public var def: NodeParameterDef
 ```
 
 ### `value`
@@ -110,26 +132,30 @@ Stop calling the function passed to `recordAutomation`
 public func stopRecording() 
 ```
 
-### `associate(with:identifier:)`
-
-This function should be called from Node subclasses as soon as a valid AU is obtained
-
-``` swift
-public func associate(with avAudioUnit: AVAudioUnit, identifier: String) 
-```
-
-### `associate(with:index:)`
+### `associate(with:)`
 
 Helper function to attach the parameter to the appropriate tree
 
 ``` swift
-public func associate(with avAudioUnit: AVAudioUnit, index: Int) 
+public func associate(with avAudioNode: AVAudioNode) 
 ```
 
 #### Parameters
 
-  - avAudioUnit: AVAudioUnit to associate with
-  - index: Position of the parameter
+  - avAudioNode: AVAudioUnit to associate with
+
+### `associate(with:parameter:)`
+
+Helper function to attach the parameter to the appropriate tree
+
+``` swift
+public func associate(with avAudioNode: AVAudioNode, parameter: AUParameter) 
+```
+
+#### Parameters
+
+  - avAudioNode: AVAudioUnit to associate with
+  - parameter: Parameter to associate
 
 ### `beginTouch(value:)`
 

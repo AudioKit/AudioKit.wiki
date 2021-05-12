@@ -3,12 +3,12 @@
 AudioKit version of Apple's Mixer Node. Mixes a variadic list of Nodes.
 
 ``` swift
-public class Mixer: Node, Toggleable, NamedNode 
+public class Mixer: Node, NamedNode 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`NamedNode`](./NamedNode), [`Toggleable`](./Toggleable)
+[`NamedNode`](./NamedNode), [`Node`](./Node)
 
 ## Initializers
 
@@ -46,6 +46,22 @@ public convenience init(_ inputs: [Node], name: String? = nil)
 
 ## Properties
 
+### `connections`
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode
+```
+
 ### `name`
 
 Name of the node
@@ -79,22 +95,6 @@ public var isStarted: Bool
 ```
 
 ## Methods
-
-### `start()`
-
-Function to start, play, or activate the node, all do the same thing
-
-``` swift
-public func start() 
-```
-
-### `stop()`
-
-Function to stop or bypass the node, both are equivalent
-
-``` swift
-public func stop() 
-```
 
 ### `addInput(_:)`
 

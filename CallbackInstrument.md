@@ -9,7 +9,7 @@ Old CallbackInstrument renamed to MIDICallbackInstrument
 If you have used this before, you should be able to simply switch to MIDICallbackInstrument
 
 ``` swift
-open class CallbackInstrument: PolyphonicNode, AudioUnitContainer 
+open class CallbackInstrument: Node 
 ```
 
 </dd>
@@ -17,24 +17,7 @@ open class CallbackInstrument: PolyphonicNode, AudioUnitContainer
 
 ## Inheritance
 
-[`PolyphonicNode`](./PolyphonicNode), [`AudioUnitContainer`](./AudioUnitContainer)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
-Internal audio unit type
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
-
-</dd>
-</dl>
+[`Node`](./Node)
 
 ## Initializers
 
@@ -59,31 +42,31 @@ public init(midiCallback: MIDICallback? = nil)
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Four letter unique description "clbk"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
 </dd>
 </dl>
 
-### `internalAU`
+### `avAudioNode`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 </dd>

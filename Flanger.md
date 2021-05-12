@@ -3,22 +3,12 @@
 Stereo Flanger
 
 ``` swift
-public class Flanger: Node, AudioUnitContainer, Toggleable 
+public class Flanger: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,10 +19,10 @@ Initialize this flanger node
 ``` swift
 public init(
         _ input: Node,
-        frequency: AUValue = kFlanger_DefaultFrequency,
-        depth: AUValue = kFlanger_DefaultDepth,
-        feedback: AUValue = kFlanger_DefaultFeedback,
-        dryWetMix: AUValue = kFlanger_DefaultDryWetMix
+        frequency: AUValue = frequencyDef.defaultValue,
+        depth: AUValue = depthDef.defaultValue,
+        feedback: AUValue = feedbackDef.defaultValue,
+        dryWetMix: AUValue = dryWetMixDef.defaultValue
     ) 
 ```
 
@@ -46,20 +36,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "flgr"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `frequencyDef`
@@ -75,7 +65,7 @@ public static let frequencyDef
 Modulation Frequency (Hz)
 
 ``` swift
-@Parameter public var frequency: AUValue
+@Parameter(frequencyDef) public var frequency: AUValue
 ```
 
 ### `depthDef`
@@ -91,7 +81,7 @@ public static let depthDef
 Modulation Depth (fraction)
 
 ``` swift
-@Parameter public var depth: AUValue
+@Parameter(depthDef) public var depth: AUValue
 ```
 
 ### `feedbackDef`
@@ -107,7 +97,7 @@ public static let feedbackDef
 Feedback (fraction)
 
 ``` swift
-@Parameter public var feedback: AUValue
+@Parameter(feedbackDef) public var feedback: AUValue
 ```
 
 ### `dryWetMixDef`
@@ -123,5 +113,5 @@ public static let dryWetMixDef
 Dry Wet Mix (fraction)
 
 ``` swift
-@Parameter public var dryWetMix: AUValue
+@Parameter(dryWetMixDef) public var dryWetMix: AUValue
 ```

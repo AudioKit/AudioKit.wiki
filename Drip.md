@@ -4,22 +4,12 @@ Physical model of the sound of dripping water.
 When triggered, it will produce a droplet of water.
 
 ``` swift
-public class Drip: Node, AudioUnitContainer, Toggleable 
+public class Drip: Node, Triggerable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Triggerable`](./Triggerable), [`Node`](./Node)
 
 ## Initializers
 
@@ -29,13 +19,13 @@ Initialize this drip node
 
 ``` swift
 public init(
-        intensity: AUValue = 10,
-        dampingFactor: AUValue = 0.2,
-        energyReturn: AUValue = 0,
-        mainResonantFrequency: AUValue = 450,
-        firstResonantFrequency: AUValue = 600,
-        secondResonantFrequency: AUValue = 750,
-        amplitude: AUValue = 0.3
+        intensity: AUValue = intensityDef.defaultValue,
+        dampingFactor: AUValue = dampingFactorDef.defaultValue,
+        energyReturn: AUValue = energyReturnDef.defaultValue,
+        mainResonantFrequency: AUValue = mainResonantFrequencyDef.defaultValue,
+        firstResonantFrequency: AUValue = firstResonantFrequencyDef.defaultValue,
+        secondResonantFrequency: AUValue = secondResonantFrequencyDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue
     ) 
 ```
 
@@ -51,20 +41,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "drip"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `intensityDef`
@@ -80,7 +70,7 @@ public static let intensityDef
 The intensity of the dripping sound.
 
 ``` swift
-@Parameter public var intensity: AUValue
+@Parameter(intensityDef) public var intensity: AUValue
 ```
 
 ### `dampingFactorDef`
@@ -96,7 +86,7 @@ public static let dampingFactorDef
 The damping factor. Maximum value is 2.0.
 
 ``` swift
-@Parameter public var dampingFactor: AUValue
+@Parameter(dampingFactorDef) public var dampingFactor: AUValue
 ```
 
 ### `energyReturnDef`
@@ -112,7 +102,7 @@ public static let energyReturnDef
 The amount of energy to add back into the system.
 
 ``` swift
-@Parameter public var energyReturn: AUValue
+@Parameter(energyReturnDef) public var energyReturn: AUValue
 ```
 
 ### `mainResonantFrequencyDef`
@@ -128,7 +118,7 @@ public static let mainResonantFrequencyDef
 Main resonant frequency.
 
 ``` swift
-@Parameter public var mainResonantFrequency: AUValue
+@Parameter(mainResonantFrequencyDef) public var mainResonantFrequency: AUValue
 ```
 
 ### `firstResonantFrequencyDef`
@@ -144,7 +134,7 @@ public static let firstResonantFrequencyDef
 The first resonant frequency.
 
 ``` swift
-@Parameter public var firstResonantFrequency: AUValue
+@Parameter(firstResonantFrequencyDef) public var firstResonantFrequency: AUValue
 ```
 
 ### `secondResonantFrequencyDef`
@@ -160,7 +150,7 @@ public static let secondResonantFrequencyDef
 The second resonant frequency.
 
 ``` swift
-@Parameter public var secondResonantFrequency: AUValue
+@Parameter(secondResonantFrequencyDef) public var secondResonantFrequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -176,15 +166,5 @@ public static let amplitudeDef
 Amplitude.
 
 ``` swift
-@Parameter public var amplitude: AUValue
-```
-
-## Methods
-
-### `trigger()`
-
-Trigger the sound with an optional set of parameters
-
-``` swift
-public func trigger() 
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```

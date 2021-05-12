@@ -3,22 +3,12 @@
 Karplus-Strong plucked string instrument.
 
 ``` swift
-public class PluckedString: Node, AudioUnitContainer, Toggleable 
+public class PluckedString: Node, Triggerable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Triggerable`](./Triggerable), [`Node`](./Node)
 
 ## Initializers
 
@@ -28,8 +18,8 @@ Initialize this pluck node
 
 ``` swift
 public init(
-        frequency: AUValue = 110,
-        amplitude: AUValue = 0.5,
+        frequency: AUValue = frequencyDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue,
         lowestFrequency: AUValue = 110
     ) 
 ```
@@ -42,20 +32,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "pluk"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `frequencyDef`
@@ -71,7 +61,7 @@ public static let frequencyDef
 Variable frequency. Values less than the initial frequency are doubled until greater than that.
 
 ``` swift
-@Parameter public var frequency: AUValue
+@Parameter(frequencyDef) public var frequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -87,25 +77,17 @@ public static let amplitudeDef
 Amplitude
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```
 
 ## Methods
-
-### `trigger()`
-
-Trigger the sound with current parameters
-
-``` swift
-open func trigger() 
-```
 
 ### `trigger(frequency:amplitude:)`
 
 Trigger the sound with a set of parameters
 
 ``` swift
-open func trigger(frequency: AUValue, amplitude: AUValue = 1) 
+public func trigger(frequency: AUValue, amplitude: AUValue = 1) 
 ```
 
 #### Parameters

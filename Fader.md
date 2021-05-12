@@ -3,22 +3,12 @@
 Stereo Fader.
 
 ``` swift
-public class Fader: Node, AudioUnitContainer, Toggleable 
+public class Fader: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -37,20 +27,20 @@ public init(_ input: Node, gain: AUValue = 1)
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "fder"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `gain`
@@ -82,7 +72,7 @@ public static let leftGainDef
 Left Channel Amplification Factor
 
 ``` swift
-@Parameter public var leftGain: AUValue
+@Parameter(leftGainDef) public var leftGain: AUValue
 ```
 
 ### `rightGainDef`
@@ -98,7 +88,7 @@ public static let rightGainDef
 Right Channel Amplification Factor
 
 ``` swift
-@Parameter public var rightGain: AUValue
+@Parameter(rightGainDef) public var rightGain: AUValue
 ```
 
 ### `dB`
@@ -122,7 +112,7 @@ public static let flipStereoDef
 Flip left and right signal
 
 ``` swift
-@Parameter public var flipStereo: Bool
+@Parameter(flipStereoDef) public var flipStereo: Bool
 ```
 
 ### `mixToMonoDef`
@@ -138,7 +128,7 @@ public static let mixToMonoDef
 Make the output on left and right both be the same combination of incoming left and mixed equally
 
 ``` swift
-@Parameter public var mixToMono: Bool
+@Parameter(mixToMonoDef) public var mixToMono: Bool
 ```
 
 ## Methods

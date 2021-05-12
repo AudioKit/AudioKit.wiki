@@ -3,22 +3,12 @@
 This will digitally degrade a signal.
 
 ``` swift
-public class BitCrusher: Node, AudioUnitContainer, Toggleable 
+public class BitCrusher: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,8 +19,8 @@ Initialize this bitcrusher node
 ``` swift
 public init(
         _ input: Node,
-        bitDepth: AUValue = 8,
-        sampleRate: AUValue = 10_000
+        bitDepth: AUValue = bitDepthDef.defaultValue,
+        sampleRate: AUValue = sampleRateDef.defaultValue
         ) 
 ```
 
@@ -42,20 +32,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "btcr"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `bitDepthDef`
@@ -71,7 +61,7 @@ public static let bitDepthDef
 The bit depth of signal output. Typically in range (1-24). Non-integer values are OK.
 
 ``` swift
-@Parameter public var bitDepth: AUValue
+@Parameter(bitDepthDef) public var bitDepth: AUValue
 ```
 
 ### `sampleRateDef`
@@ -87,5 +77,5 @@ public static let sampleRateDef
 The sample rate of signal output.
 
 ``` swift
-@Parameter public var sampleRate: AUValue
+@Parameter(sampleRateDef) public var sampleRate: AUValue
 ```

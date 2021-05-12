@@ -6,22 +6,12 @@ based on the work of Antti Huovilainen, described in the paper
 This implementation is probably a more accurate digital representation of the original analogue filter.
 
 ``` swift
-public class MoogLadder: Node, AudioUnitContainer, Toggleable 
+public class MoogLadder: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -32,8 +22,8 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        cutoffFrequency: AUValue = 1_000,
-        resonance: AUValue = 0.5
+        cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
+        resonance: AUValue = resonanceDef.defaultValue
         ) 
 ```
 
@@ -45,20 +35,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "mgld"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `cutoffFrequencyDef`
@@ -74,7 +64,7 @@ public static let cutoffFrequencyDef
 Filter cutoff frequency.
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
 ```
 
 ### `resonanceDef`
@@ -90,5 +80,5 @@ public static let resonanceDef
 Resonance, generally \< 1, but not limited to it. Higher than 1 resonance values might cause aliasing, analogue synths generally allow resonances to be above 1.
 
 ``` swift
-@Parameter public var resonance: AUValue
+@Parameter(resonanceDef) public var resonance: AUValue
 ```

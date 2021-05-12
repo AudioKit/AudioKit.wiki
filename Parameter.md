@@ -12,10 +12,10 @@ Instead of`osc.frequency.value = 440`, we have `osc.frequency = 440`
 Use the $ operator to access the underlying NodeParameter. For example:
 `osc.$frequency.maxValue`
 
-When writing an Node, use:
+When writing a Node, use:
 
 ``` 
-@Parameter var myParameterName: AUValue
+@Parameter(myParameterDef) var myParameterName: AUValue
 ```
 
 This syntax gives us additional flexibility for how parameters are implemented internally.
@@ -29,12 +29,12 @@ because we don't yet have an underlying AUParameter.
 
 ## Initializers
 
-### `init()`
+### `init(_:)`
 
-Empty initializer
+Create a parameter given a definition
 
 ``` swift
-public init() 
+public init(_ def: NodeParameterDef) 
 ```
 
 ## Properties

@@ -3,38 +3,38 @@
 AudioKit version of Apple's Distortion Audio Unit
 
 ``` swift
-open class Distortion: Node, Toggleable 
+public class Distortion: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
-### `init(_:delay:decay:delayMix:decimation:rounding:decimationMix:linearTerm:squaredTerm:cubicTerm:polynomialMix:ringModFreq1:ringModFreq2:ringModBalance:ringModMix:softClipGain:finalMix:)`
+### `init(_:delay:decay:delayMix:ringModFreq1:ringModFreq2:ringModBalance:ringModMix:decimation:rounding:decimationMix:linearTerm:squaredTerm:cubicTerm:polynomialMix:softClipGain:finalMix:)`
 
 Initialize the distortion node
 
 ``` swift
 public init(
         _ input: Node,
-        delay: AUValue = 0.1,
-        decay: AUValue = 1.0,
-        delayMix: AUValue = 50,
-        decimation: AUValue = 50,
-        rounding: AUValue = 0,
-        decimationMix: AUValue = 50,
-        linearTerm: AUValue = 50,
-        squaredTerm: AUValue = 50,
-        cubicTerm: AUValue = 50,
-        polynomialMix: AUValue = 50,
-        ringModFreq1: AUValue = 100,
-        ringModFreq2: AUValue = 100,
-        ringModBalance: AUValue = 50,
-        ringModMix: AUValue = 0,
-        softClipGain: AUValue = -6,
-        finalMix: AUValue = 50) 
+        delay: AUValue = delayDef.defaultValue,
+        decay: AUValue = decayDef.defaultValue,
+        delayMix: AUValue = delayMixDef.defaultValue,
+        ringModFreq1: AUValue = ringModFreq1Def.defaultValue,
+        ringModFreq2: AUValue = ringModFreq2Def.defaultValue,
+        ringModBalance: AUValue = ringModBalanceDef.defaultValue,
+        ringModMix: AUValue = ringModMixDef.defaultValue,
+        decimation: AUValue = decimationDef.defaultValue,
+        rounding: AUValue = roundingDef.defaultValue,
+        decimationMix: AUValue = decimationMixDef.defaultValue,
+        linearTerm: AUValue = linearTermDef.defaultValue,
+        squaredTerm: AUValue = squaredTermDef.defaultValue,
+        cubicTerm: AUValue = cubicTermDef.defaultValue,
+        polynomialMix: AUValue = polynomialMixDef.defaultValue,
+        softClipGain: AUValue = softClipGainDef.defaultValue,
+        finalMix: AUValue = finalMixDef.defaultValue) 
 ```
 
 #### Parameters
@@ -43,6 +43,10 @@ public init(
   - delay: Delay (Milliseconds) ranges from 0.1 to 500 (Default: 0.1)
   - decay: Decay (Rate) ranges from 0.1 to 50 (Default: 1.0)
   - delayMix: Delay Mix (Percent) ranges from 0 to 100 (Default: 50)
+  - ringModFreq1: Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default: 100)
+  - ringModFreq2: Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default: 100)
+  - ringModBalance: Ring Mod Balance (Percent) ranges from 0 to 100 (Default: 50)
+  - ringModMix: Ring Mod Mix (Percent) ranges from 0 to 100 (Default: 0)
   - decimation: Decimation (Percent) ranges from 0 to 100 (Default: 50)
   - rounding: Rounding (Percent) ranges from 0 to 100 (Default: 0)
   - decimationMix: Decimation Mix (Percent) ranges from 0 to 100 (Default: 50)
@@ -50,21 +54,49 @@ public init(
   - squaredTerm: Squared Term (Percent) ranges from 0 to 100 (Default: 50)
   - cubicTerm: Cubic Term (Percent) ranges from 0 to 100 (Default: 50)
   - polynomialMix: Polynomial Mix (Percent) ranges from 0 to 100 (Default: 50)
-  - ringModFreq1: Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default: 100)
-  - ringModFreq2: Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default: 100)
-  - ringModBalance: Ring Mod Balance (Percent) ranges from 0 to 100 (Default: 50)
-  - ringModMix: Ring Mod Mix (Percent) ranges from 0 to 100 (Default: 0)
-  - softClipGain: Soft Clip Gain (dB) ranges from -80 to 20 (Default: -6)
+  - softClipGain: Soft Clip Gain (decibels) ranges from -80 to 20 (Default: -6)
   - finalMix: Final Mix (Percent) ranges from 0 to 100 (Default: 50)
 
 ## Properties
+
+### `connections`
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `delayDef`
+
+Specification details for delay
+
+``` swift
+public static let delayDef 
+```
 
 ### `delay`
 
 Delay (Milliseconds) ranges from 0.1 to 500 (Default:​ 0.1)
 
 ``` swift
-@Parameter public var delay: AUValue
+@Parameter(delayDef) public var delay: AUValue
+```
+
+### `decayDef`
+
+Specification details for decay
+
+``` swift
+public static let decayDef 
 ```
 
 ### `decay`
@@ -72,7 +104,15 @@ Delay (Milliseconds) ranges from 0.1 to 500 (Default:​ 0.1)
 Decay (Rate) ranges from 0.1 to 50 (Default:​ 1.0)
 
 ``` swift
-@Parameter public var decay: AUValue
+@Parameter(decayDef) public var decay: AUValue
+```
+
+### `delayMixDef`
+
+Specification details for delayMix
+
+``` swift
+public static let delayMixDef 
 ```
 
 ### `delayMix`
@@ -80,63 +120,15 @@ Decay (Rate) ranges from 0.1 to 50 (Default:​ 1.0)
 Delay Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var delayMix: AUValue
+@Parameter(delayMixDef) public var delayMix: AUValue
 ```
 
-### `decimation`
+### `ringModFreq1Def`
 
-Decimation (Percent) ranges from 0 to 100 (Default:​ 50)
-
-``` swift
-@Parameter public var decimation: AUValue
-```
-
-### `rounding`
-
-Rounding (Percent) ranges from 0 to 100 (Default:​ 0)
+Specification details for ringModFreq1
 
 ``` swift
-@Parameter public var rounding: AUValue
-```
-
-### `decimationMix`
-
-Decimation Mix (Percent) ranges from 0 to 100 (Default:​ 50)
-
-``` swift
-@Parameter public var decimationMix: AUValue
-```
-
-### `linearTerm`
-
-Linear Term (Percent) ranges from 0 to 100 (Default:​ 50)
-
-``` swift
-@Parameter public var linearTerm: AUValue
-```
-
-### `squaredTerm`
-
-Squared Term (Percent) ranges from 0 to 100 (Default:​ 50)
-
-``` swift
-@Parameter public var squaredTerm: AUValue
-```
-
-### `cubicTerm`
-
-Cubic Term (Percent) ranges from 0 to 100 (Default:​ 50)
-
-``` swift
-@Parameter public var cubicTerm: AUValue
-```
-
-### `polynomialMix`
-
-Polynomial Mix (Percent) ranges from 0 to 100 (Default:​ 50)
-
-``` swift
-@Parameter public var polynomialMix: AUValue
+public static let ringModFreq1Def 
 ```
 
 ### `ringModFreq1`
@@ -144,7 +136,15 @@ Polynomial Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-@Parameter public var ringModFreq1: AUValue
+@Parameter(ringModFreq1Def) public var ringModFreq1: AUValue
+```
+
+### `ringModFreq2Def`
+
+Specification details for ringModFreq2
+
+``` swift
+public static let ringModFreq2Def 
 ```
 
 ### `ringModFreq2`
@@ -152,7 +152,15 @@ Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-@Parameter public var ringModFreq2: AUValue
+@Parameter(ringModFreq2Def) public var ringModFreq2: AUValue
+```
+
+### `ringModBalanceDef`
+
+Specification details for ringModBalance
+
+``` swift
+public static let ringModBalanceDef 
 ```
 
 ### `ringModBalance`
@@ -160,7 +168,15 @@ Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 Ring Mod Balance (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var ringModBalance: AUValue
+@Parameter(ringModBalanceDef) public var ringModBalance: AUValue
+```
+
+### `ringModMixDef`
+
+Specification details for ringModMix
+
+``` swift
+public static let ringModMixDef 
 ```
 
 ### `ringModMix`
@@ -168,15 +184,143 @@ Ring Mod Balance (Percent) ranges from 0 to 100 (Default:​ 50)
 Ring Mod Mix (Percent) ranges from 0 to 100 (Default:​ 0)
 
 ``` swift
-@Parameter public var ringModMix: AUValue
+@Parameter(ringModMixDef) public var ringModMix: AUValue
+```
+
+### `decimationDef`
+
+Specification details for decimation
+
+``` swift
+public static let decimationDef 
+```
+
+### `decimation`
+
+Decimation (Percent) ranges from 0 to 100 (Default:​ 50)
+
+``` swift
+@Parameter(decimationDef) public var decimation: AUValue
+```
+
+### `roundingDef`
+
+Specification details for rounding
+
+``` swift
+public static let roundingDef 
+```
+
+### `rounding`
+
+Rounding (Percent) ranges from 0 to 100 (Default:​ 0)
+
+``` swift
+@Parameter(roundingDef) public var rounding: AUValue
+```
+
+### `decimationMixDef`
+
+Specification details for decimationMix
+
+``` swift
+public static let decimationMixDef 
+```
+
+### `decimationMix`
+
+Decimation Mix (Percent) ranges from 0 to 100 (Default:​ 50)
+
+``` swift
+@Parameter(decimationMixDef) public var decimationMix: AUValue
+```
+
+### `linearTermDef`
+
+Specification details for linearTerm
+
+``` swift
+public static let linearTermDef 
+```
+
+### `linearTerm`
+
+Linear Term (Percent) ranges from 0 to 100 (Default:​ 50)
+
+``` swift
+@Parameter(linearTermDef) public var linearTerm: AUValue
+```
+
+### `squaredTermDef`
+
+Specification details for squaredTerm
+
+``` swift
+public static let squaredTermDef 
+```
+
+### `squaredTerm`
+
+Squared Term (Percent) ranges from 0 to 100 (Default:​ 50)
+
+``` swift
+@Parameter(squaredTermDef) public var squaredTerm: AUValue
+```
+
+### `cubicTermDef`
+
+Specification details for cubicTerm
+
+``` swift
+public static let cubicTermDef 
+```
+
+### `cubicTerm`
+
+Cubic Term (Percent) ranges from 0 to 100 (Default:​ 50)
+
+``` swift
+@Parameter(cubicTermDef) public var cubicTerm: AUValue
+```
+
+### `polynomialMixDef`
+
+Specification details for polynomialMix
+
+``` swift
+public static let polynomialMixDef 
+```
+
+### `polynomialMix`
+
+Polynomial Mix (Percent) ranges from 0 to 100 (Default:​ 50)
+
+``` swift
+@Parameter(polynomialMixDef) public var polynomialMix: AUValue
+```
+
+### `softClipGainDef`
+
+Specification details for softClipGain
+
+``` swift
+public static let softClipGainDef 
 ```
 
 ### `softClipGain`
 
-Soft Clip Gain (dB) ranges from -80 to 20 (Default:​ -6)
+Soft Clip Gain (decibels) ranges from -80 to 20 (Default:​ -6)
 
 ``` swift
-@Parameter public var softClipGain: AUValue
+@Parameter(softClipGainDef) public var softClipGain: AUValue
+```
+
+### `finalMixDef`
+
+Specification details for finalMix
+
+``` swift
+public static let finalMixDef 
 ```
 
 ### `finalMix`
@@ -184,7 +328,7 @@ Soft Clip Gain (dB) ranges from -80 to 20 (Default:​ -6)
 Final Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var finalMix: AUValue
+@Parameter(finalMixDef) public var finalMix: AUValue
 ```
 
 ### `isStarted`

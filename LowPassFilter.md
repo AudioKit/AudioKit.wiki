@@ -3,12 +3,12 @@
 AudioKit version of Apple's LowPassFilter Audio Unit
 
 ``` swift
-open class LowPassFilter: Node, Toggleable 
+public class LowPassFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,32 +19,64 @@ Initialize the low pass filter node
 ``` swift
 public init(
         _ input: Node,
-        cutoffFrequency: AUValue = 6900,
-        resonance: AUValue = 0) 
+        cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
+        resonance: AUValue = resonanceDef.defaultValue) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - cutoffFrequency: Cutoff Frequency (Hz) ranges from 10 to 22050 (Default: 6900)
-  - resonance: Resonance (dB) ranges from -20 to 40 (Default: 0)
+  - cutoffFrequency: Cutoff Frequency (Hertz) ranges from 10 to 22050 (Default: 6900)
+  - resonance: Resonance (decibels) ranges from -20 to 40 (Default: 0)
 
 ## Properties
 
-### `cutoffFrequency`
+### `connections`
 
-Cutoff Frequency (Hz) ranges from 10 to 22050 (Default:​ 6900)
+Connected nodes
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `cutoffFrequencyDef`
+
+Specification details for cutoffFrequency
+
+``` swift
+public static let cutoffFrequencyDef 
+```
+
+### `cutoffFrequency`
+
+Cutoff Frequency (Hertz) ranges from 10 to 22050 (Default:​ 6900)
+
+``` swift
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
+```
+
+### `resonanceDef`
+
+Specification details for resonance
+
+``` swift
+public static let resonanceDef 
 ```
 
 ### `resonance`
 
-Resonance (dB) ranges from -20 to 40 (Default:​ 0)
+Resonance (decibels) ranges from -20 to 40 (Default:​ 0)
 
 ``` swift
-@Parameter public var resonance: AUValue
+@Parameter(resonanceDef) public var resonance: AUValue
 ```
 
 ### `isStarted`

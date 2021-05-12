@@ -3,12 +3,12 @@
 AudioKit version of Apple's DynamicsProcessor Audio Unit
 
 ``` swift
-open class DynamicsProcessor: Node, Toggleable 
+public class DynamicsProcessor: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,42 +19,82 @@ Initialize the dynamics processor node
 ``` swift
 public init(
         _ input: Node,
-        threshold: AUValue = -20,
-        headRoom: AUValue = 5,
-        expansionRatio: AUValue = 2,
-        expansionThreshold: AUValue = 2,
-        attackTime: AUValue = 0.001,
-        releaseTime: AUValue = 0.05,
-        masterGain: AUValue = 0) 
+        threshold: AUValue = thresholdDef.defaultValue,
+        headRoom: AUValue = headRoomDef.defaultValue,
+        expansionRatio: AUValue = expansionRatioDef.defaultValue,
+        expansionThreshold: AUValue = expansionThresholdDef.defaultValue,
+        attackTime: AUValue = attackTimeDef.defaultValue,
+        releaseTime: AUValue = releaseTimeDef.defaultValue,
+        masterGain: AUValue = masterGainDef.defaultValue) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - threshold: Threshold (dB) ranges from -40 to 20 (Default: -20)
-  - headRoom: Head Room (dB) ranges from 0.1 to 40.0 (Default: 5)
+  - threshold: Threshold (decibels) ranges from -40 to 20 (Default: -20)
+  - headRoom: Head Room (decibels) ranges from 0.1 to 40.0 (Default: 5)
   - expansionRatio: Expansion Ratio (rate) ranges from 1 to 50.0 (Default: 2)
-  - expansionThreshold: Expansion Threshold (rate) ranges from 1 to 50.0 (Default: 2)
-  - attackTime: Attack Time (secs) ranges from 0.0001 to 0.2 (Default: 0.001)
-  - releaseTime: Release Time (secs) ranges from 0.01 to 3 (Default: 0.05)
-  - masterGain: Master Gain (dB) ranges from -40 to 40 (Default: 0)
+  - expansionThreshold: Expansion Threshold (decibels) ranges from 1 to 50.0 (Default: 2)
+  - attackTime: Attack Time (seconds) ranges from 0.0001 to 0.2 (Default: 0.001)
+  - releaseTime: Release Time (seconds) ranges from 0.01 to 3 (Default: 0.05)
+  - masterGain: Master Gain (decibels) ranges from -40 to 40 (Default: 0)
 
 ## Properties
 
-### `threshold`
+### `connections`
 
-Threshold (dB) ranges from -40 to 20 (Default:​ -20)
+Connected nodes
 
 ``` swift
-@Parameter public var threshold: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `thresholdDef`
+
+Specification details for threshold
+
+``` swift
+public static let thresholdDef 
+```
+
+### `threshold`
+
+Threshold (decibels) ranges from -40 to 20 (Default:​ -20)
+
+``` swift
+@Parameter(thresholdDef) public var threshold: AUValue
+```
+
+### `headRoomDef`
+
+Specification details for headRoom
+
+``` swift
+public static let headRoomDef 
 ```
 
 ### `headRoom`
 
-Head Room (dB) ranges from 0.1 to 40.0 (Default:​ 5)
+Head Room (decibels) ranges from 0.1 to 40.0 (Default:​ 5)
 
 ``` swift
-@Parameter public var headRoom: AUValue
+@Parameter(headRoomDef) public var headRoom: AUValue
+```
+
+### `expansionRatioDef`
+
+Specification details for expansionRatio
+
+``` swift
+public static let expansionRatioDef 
 ```
 
 ### `expansionRatio`
@@ -62,39 +102,71 @@ Head Room (dB) ranges from 0.1 to 40.0 (Default:​ 5)
 Expansion Ratio (rate) ranges from 1 to 50.0 (Default:​ 2)
 
 ``` swift
-@Parameter public var expansionRatio: AUValue
+@Parameter(expansionRatioDef) public var expansionRatio: AUValue
+```
+
+### `expansionThresholdDef`
+
+Specification details for expansionThreshold
+
+``` swift
+public static let expansionThresholdDef 
 ```
 
 ### `expansionThreshold`
 
-Expansion Threshold (rate) ranges from 1 to 50.0 (Default:​ 2)
+Expansion Threshold (decibels) ranges from 1 to 50.0 (Default:​ 2)
 
 ``` swift
-@Parameter public var expansionThreshold: AUValue
+@Parameter(expansionThresholdDef) public var expansionThreshold: AUValue
+```
+
+### `attackTimeDef`
+
+Specification details for attackTime
+
+``` swift
+public static let attackTimeDef 
 ```
 
 ### `attackTime`
 
-Attack Time (secs) ranges from 0.0001 to 0.2 (Default:​ 0.001)
+Attack Time (seconds) ranges from 0.0001 to 0.2 (Default:​ 0.001)
 
 ``` swift
-@Parameter public var attackTime: AUValue
+@Parameter(attackTimeDef) public var attackTime: AUValue
+```
+
+### `releaseTimeDef`
+
+Specification details for releaseTime
+
+``` swift
+public static let releaseTimeDef 
 ```
 
 ### `releaseTime`
 
-Release Time (secs) ranges from 0.01 to 3 (Default:​ 0.05)
+Release Time (seconds) ranges from 0.01 to 3 (Default:​ 0.05)
 
 ``` swift
-@Parameter public var releaseTime: AUValue
+@Parameter(releaseTimeDef) public var releaseTime: AUValue
+```
+
+### `masterGainDef`
+
+Specification details for masterGain
+
+``` swift
+public static let masterGainDef 
 ```
 
 ### `masterGain`
 
-Master Gain (dB) ranges from -40 to 40 (Default:​ 0)
+Master Gain (decibels) ranges from -40 to 40 (Default:​ 0)
 
 ``` swift
-@Parameter public var masterGain: AUValue
+@Parameter(masterGainDef) public var masterGain: AUValue
 ```
 
 ### `compressionAmount`

@@ -3,22 +3,12 @@
 Guitar head and cab simulator.
 
 ``` swift
-public class RhinoGuitarProcessor: Node, AudioUnitContainer, Toggleable 
+public class RhinoGuitarProcessor: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,12 +19,12 @@ Initialize this Rhino head and cab simulator node
 ``` swift
 public init(
         _ input: Node,
-        preGain: AUValue = 5.0,
-        postGain: AUValue = 0.7,
-        lowGain: AUValue = 0.0,
-        midGain: AUValue = 0.0,
-        highGain: AUValue = 0.0,
-        distortion: AUValue = 1.0
+        preGain: AUValue = preGainDef.defaultValue,
+        postGain: AUValue = postGainDef.defaultValue,
+        lowGain: AUValue = lowGainDef.defaultValue,
+        midGain: AUValue = midGainDef.defaultValue,
+        highGain: AUValue = highGainDef.defaultValue,
+        distortion: AUValue = distortionDef.defaultValue
     ) 
 ```
 
@@ -50,20 +40,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "rhgp"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `preGainDef`
@@ -79,7 +69,7 @@ public static let preGainDef
 Gain applied before processing.
 
 ``` swift
-@Parameter public var preGain: AUValue
+@Parameter(preGainDef) public var preGain: AUValue
 ```
 
 ### `postGainDef`
@@ -95,7 +85,7 @@ public static let postGainDef
 Gain applied after processing.
 
 ``` swift
-@Parameter public var postGain: AUValue
+@Parameter(postGainDef) public var postGain: AUValue
 ```
 
 ### `lowGainDef`
@@ -111,7 +101,7 @@ public static let lowGainDef
 Amount of Low frequencies.
 
 ``` swift
-@Parameter public var lowGain: AUValue
+@Parameter(lowGainDef) public var lowGain: AUValue
 ```
 
 ### `midGainDef`
@@ -127,7 +117,7 @@ public static let midGainDef
 Amount of Middle frequencies.
 
 ``` swift
-@Parameter public var midGain: AUValue
+@Parameter(midGainDef) public var midGain: AUValue
 ```
 
 ### `highGainDef`
@@ -143,7 +133,7 @@ public static let highGainDef
 Amount of High frequencies.
 
 ``` swift
-@Parameter public var highGain: AUValue
+@Parameter(highGainDef) public var highGain: AUValue
 ```
 
 ### `distortionDef`
@@ -159,5 +149,5 @@ public static let distortionDef
 Distortion Amount
 
 ``` swift
-@Parameter public var distortion: AUValue
+@Parameter(distortionDef) public var distortion: AUValue
 ```

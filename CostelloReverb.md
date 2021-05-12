@@ -4,22 +4,12 @@
 modeling scattering junction of 8 lossless waveguides of equal characteristic impedance.
 
 ``` swift
-public class CostelloReverb: Node, AudioUnitContainer, Toggleable 
+public class CostelloReverb: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -30,8 +20,8 @@ Initialize this reverb node
 ``` swift
 public init(
         _ input: Node,
-        feedback: AUValue = 0.6,
-        cutoffFrequency: AUValue = 4_000.0
+        feedback: AUValue = feedbackDef.defaultValue,
+        cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue
         ) 
 ```
 
@@ -43,20 +33,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "rvsc"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `feedbackDef`
@@ -72,7 +62,7 @@ public static let feedbackDef
 Feedback level in the range 0 to 1. 0.6 gives a good small 'live' room sound, 0.8 a small hall, and 0.9 a large hall. A setting of exactly 1 means infinite length, while higher values will make the opcode unstable.
 
 ``` swift
-@Parameter public var feedback: AUValue
+@Parameter(feedbackDef) public var feedback: AUValue
 ```
 
 ### `cutoffFrequencyDef`
@@ -88,5 +78,5 @@ public static let cutoffFrequencyDef
 Low-pass cutoff frequency.
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
 ```

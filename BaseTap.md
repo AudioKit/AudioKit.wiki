@@ -3,12 +3,8 @@
 Base class for AudioKit taps using AVAudioEngine installTap
 
 ``` swift
-open class BaseTap: Toggleable 
+open class BaseTap 
 ```
-
-## Inheritance
-
-[`Toggleable`](./Toggleable)
 
 ## Initializers
 

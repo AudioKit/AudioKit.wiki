@@ -3,22 +3,14 @@
 Sampler
 
 ``` swift
-public class Sampler: PolyphonicNode, AudioUnitContainer 
+public class Sampler: Node 
 ```
 
 ## Inheritance
 
-[`PolyphonicNode`](./PolyphonicNode), [`AudioUnitContainer`](./AudioUnitContainer)
+[`Node`](./Node)
 
 ## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = SamplerAudioUnit
-```
 
 ### `FileWithSampleDescriptor`
 
@@ -90,28 +82,44 @@ public convenience init(sfzPath: String, sfzFileName: String)
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "samp"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public var internalAU: AudioUnitType?
+public var avAudioNode: AVAudioNode 
+```
+
+### `masterVolumeDef`
+
+Specification details for master volume
+
+``` swift
+public static let masterVolumeDef 
 ```
 
 ### `masterVolume`
 
-Master volume (fraction)
+Master Volume (fraction)
 
 ``` swift
-open var masterVolume: AUValue = 1.0 
+@Parameter(masterVolumeDef) public var masterVolume: AUValue
+```
+
+### `pitchBendDef`
+
+Specification details for pitchBend
+
+``` swift
+public static let pitchBendDef 
 ```
 
 ### `pitchBend`
@@ -119,7 +127,15 @@ open var masterVolume: AUValue = 1.0
 Pitch offset (semitones)
 
 ``` swift
-open var pitchBend: AUValue = 0.0 
+@Parameter(pitchBendDef) public var pitchBend: AUValue
+```
+
+### `vibratoDepthDef`
+
+Specification details for vibratoDepth
+
+``` swift
+public static let vibratoDepthDef 
 ```
 
 ### `vibratoDepth`
@@ -127,7 +143,15 @@ open var pitchBend: AUValue = 0.0
 Vibrato amount (semitones)
 
 ``` swift
-open var vibratoDepth: AUValue = 0.0 
+@Parameter(vibratoDepthDef) public var vibratoDepth: AUValue
+```
+
+### `vibratoFrequencyDef`
+
+Specification details for vibratoFrequency
+
+``` swift
+public static let vibratoFrequencyDef 
 ```
 
 ### `vibratoFrequency`
@@ -135,7 +159,15 @@ open var vibratoDepth: AUValue = 0.0
 Vibrato speed (hz)
 
 ``` swift
-open var vibratoFrequency: AUValue = 5.0 
+@Parameter(vibratoFrequencyDef) public var vibratoFrequency: AUValue
+```
+
+### `voiceVibratoDepthDef`
+
+Specification details for voiceVibratoDepth
+
+``` swift
+public static let voiceVibratoDepthDef 
 ```
 
 ### `voiceVibratoDepth`
@@ -143,15 +175,31 @@ open var vibratoFrequency: AUValue = 5.0
 Voice Vibrato amount (semitones)
 
 ``` swift
-open var voiceVibratoDepth: AUValue = 0.0 
+@Parameter(voiceVibratoDepthDef) public var voiceVibratoDepth: AUValue
+```
+
+### `voiceVibratoFrequencyDef`
+
+Specification details for voiceVibratoFrequency
+
+``` swift
+public static let voiceVibratoFrequencyDef 
 ```
 
 ### `voiceVibratoFrequency`
 
-VoiceVibrato speed (hz)
+Voice Vibrato speed (Hz)
 
 ``` swift
-open var voiceVibratoFrequency: AUValue = 5.0 
+@Parameter(voiceVibratoFrequencyDef) public var voiceVibratoFrequency: AUValue
+```
+
+### `filterCutoffDef`
+
+Specification details for filterCutoff
+
+``` swift
+public static let filterCutoffDef 
 ```
 
 ### `filterCutoff`
@@ -159,15 +207,31 @@ open var voiceVibratoFrequency: AUValue = 5.0
 Filter cutoff (harmonic ratio)
 
 ``` swift
-open var filterCutoff: AUValue = 4.0 
+@Parameter(filterCutoffDef) public var filterCutoff: AUValue
+```
+
+### `filterStrengthDef`
+
+Specification details for filterStrength
+
+``` swift
+public static let filterStrengthDef 
 ```
 
 ### `filterStrength`
 
-Filter EG strength (harmonic ratio)
+filterStrength
 
 ``` swift
-open var filterStrength: AUValue = 20.0 
+@Parameter(filterStrengthDef) public var filterStrength: AUValue
+```
+
+### `filterResonanceDef`
+
+Specification details for filterResonance
+
+``` swift
+public static let filterResonanceDef 
 ```
 
 ### `filterResonance`
@@ -175,7 +239,15 @@ open var filterStrength: AUValue = 20.0
 Filter resonance (dB)
 
 ``` swift
-open var filterResonance: AUValue = 0.0 
+@Parameter(filterResonanceDef) public var filterResonance: AUValue
+```
+
+### `glideRateDef`
+
+Specification details for glideRate
+
+``` swift
+public static let glideRateDef 
 ```
 
 ### `glideRate`
@@ -183,7 +255,15 @@ open var filterResonance: AUValue = 0.0
 Glide rate (seconds per octave)
 
 ``` swift
-open var glideRate: AUValue = 0.0 
+@Parameter(glideRateDef) public var glideRate: AUValue
+```
+
+### `attackDurationDef`
+
+Specification details for attackDuration
+
+``` swift
+public static let attackDurationDef 
 ```
 
 ### `attackDuration`
@@ -191,7 +271,15 @@ open var glideRate: AUValue = 0.0
 Amplitude attack duration (seconds)
 
 ``` swift
-open var attackDuration: AUValue = 0.0 
+@Parameter(attackDurationDef) public var attackDuration: AUValue
+```
+
+### `holdDurationDef`
+
+Specification details for holdDuration
+
+``` swift
+public static let holdDurationDef 
 ```
 
 ### `holdDuration`
@@ -199,15 +287,31 @@ open var attackDuration: AUValue = 0.0
 Amplitude hold duration (seconds)
 
 ``` swift
-open var holdDuration: AUValue = 0.0 
+@Parameter(holdDurationDef) public var holdDuration: AUValue
+```
+
+### `decayDurationDef`
+
+Specification details for decayDuration
+
+``` swift
+public static let decayDurationDef 
 ```
 
 ### `decayDuration`
 
-Amplitude Decay duration (seconds)
+Amplitude decay duration (seconds)
 
 ``` swift
-open var decayDuration: AUValue = 0.0 
+@Parameter(decayDurationDef) public var decayDuration: AUValue
+```
+
+### `sustainLevelDef`
+
+Specification details for sustainLevel
+
+``` swift
+public static let sustainLevelDef 
 ```
 
 ### `sustainLevel`
@@ -215,87 +319,159 @@ open var decayDuration: AUValue = 0.0
 Amplitude sustain level (fraction)
 
 ``` swift
-open var sustainLevel: AUValue = 1.0 
+@Parameter(sustainLevelDef) public var sustainLevel: AUValue
 ```
 
-### `releaseHoldDuration`
+### `releaseDurationDef`
 
-Amplitude Release Hold duration (seconds)
+Specification details for releaseDuration
 
 ``` swift
-open var releaseHoldDuration: AUValue = 0.0 
+public static let releaseDurationDef 
 ```
 
 ### `releaseDuration`
 
-Amplitude Release duration (seconds)
+Amplitude release duration (seconds)
 
 ``` swift
-open var releaseDuration: AUValue = 0.0 
+@Parameter(releaseDurationDef) public var releaseDuration: AUValue
+```
+
+### `filterAttackDurationDef`
+
+Specification details for filterAttackDuration
+
+``` swift
+public static let filterAttackDurationDef 
 ```
 
 ### `filterAttackDuration`
 
-Filter attack duration (seconds)
+Filter Amplitude attack duration (seconds)
 
 ``` swift
-open var filterAttackDuration: AUValue = 0.0 
+@Parameter(filterAttackDurationDef) public var filterAttackDuration: AUValue
+```
+
+### `filterDecayDurationDef`
+
+Specification details for filterDecayDuration
+
+``` swift
+public static let filterDecayDurationDef 
 ```
 
 ### `filterDecayDuration`
 
-Filter Decay duration (seconds)
+Filter Amplitude decay duration (seconds)
 
 ``` swift
-open var filterDecayDuration: AUValue = 0.0 
+@Parameter(filterDecayDurationDef) public var filterDecayDuration: AUValue
+```
+
+### `filterSustainLevelDef`
+
+Specification details for filterSustainLevel
+
+``` swift
+public static let filterSustainLevelDef 
 ```
 
 ### `filterSustainLevel`
 
-Filter sustain level (fraction)
+Filter Amplitude sustain level (fraction)
 
 ``` swift
-open var filterSustainLevel: AUValue = 1.0 
+@Parameter(filterSustainLevelDef) public var filterSustainLevel: AUValue
+```
+
+### `filterReleaseDurationDef`
+
+Specification details for filterReleaseDuration
+
+``` swift
+public static let filterReleaseDurationDef 
 ```
 
 ### `filterReleaseDuration`
 
-Filter Release duration (seconds)
+Filter Amplitude release duration (seconds)
 
 ``` swift
-open var filterReleaseDuration: AUValue = 0.0 
+@Parameter(filterReleaseDurationDef) public var filterReleaseDuration: AUValue
+```
+
+### `pitchAttackDurationDef`
+
+Specification details for pitchAttackDuration
+
+``` swift
+public static let pitchAttackDurationDef 
 ```
 
 ### `pitchAttackDuration`
 
-Pitch attack duration (seconds)
+Pitch Amplitude attack duration (seconds)
 
 ``` swift
-open var pitchAttackDuration: AUValue = 0.0 
+@Parameter(pitchAttackDurationDef) public var pitchAttackDuration: AUValue
+```
+
+### `pitchDecayDurationDef`
+
+Specification details for pitchDecayDuration
+
+``` swift
+public static let pitchDecayDurationDef 
 ```
 
 ### `pitchDecayDuration`
 
-Pitch Decay duration (seconds)
+Pitch Amplitude decay duration (seconds)
 
 ``` swift
-open var pitchDecayDuration: AUValue = 0.0 
+@Parameter(pitchDecayDurationDef) public var pitchDecayDuration: AUValue
+```
+
+### `pitchSustainLevelDef`
+
+Specification details for pitchSustainLevel
+
+``` swift
+public static let pitchSustainLevelDef 
 ```
 
 ### `pitchSustainLevel`
 
-Pitch sustain level (fraction)
+Pitch Amplitude sustain level (fraction)
 
 ``` swift
-open var pitchSustainLevel: AUValue = 1.0 
+@Parameter(pitchSustainLevelDef) public var pitchSustainLevel: AUValue
+```
+
+### `pitchReleaseDurationDef`
+
+Specification details for pitchReleaseDuration
+
+``` swift
+public static let pitchReleaseDurationDef 
 ```
 
 ### `pitchReleaseDuration`
 
-Pitch Release duration (seconds)
+Pitch Amplitude release duration (seconds)
 
 ``` swift
-open var pitchReleaseDuration: AUValue = 0.0 
+@Parameter(pitchReleaseDurationDef) public var pitchReleaseDuration: AUValue
+```
+
+### `pitchADSRSemitonesDef`
+
+Specification details for pitchADSRSemitones
+
+``` swift
+public static let pitchADSRSemitonesDef 
 ```
 
 ### `pitchADSRSemitones`
@@ -303,7 +479,15 @@ open var pitchReleaseDuration: AUValue = 0.0
 Pitch EG Amount duration (semitones)
 
 ``` swift
-open var pitchADSRSemitones: AUValue = 0.0 
+@Parameter(pitchADSRSemitonesDef) public var pitchADSRSemitones: AUValue
+```
+
+### `restartVoiceLFODef`
+
+Specification details for restartVoiceLFO
+
+``` swift
+public static let restartVoiceLFODef 
 ```
 
 ### `restartVoiceLFO`
@@ -311,15 +495,31 @@ open var pitchADSRSemitones: AUValue = 0.0
 Voice LFO restart (boolean, 0.0 for false or 1.0 for true) - resets the phase of each voice lfo on keydown
 
 ``` swift
-public var restartVoiceLFO: Bool = false 
+@Parameter(restartVoiceLFODef) public var restartVoiceLFO: AUValue
+```
+
+### `filterEnableDef`
+
+Specification details for filterEnable
+
+``` swift
+public static let filterEnableDef 
 ```
 
 ### `filterEnable`
 
-Filter Enable (boolean, 0.0 for false or 1.0 for true)
+Enale Filter Flag
 
 ``` swift
-open var filterEnable: Bool = false 
+@Parameter(filterEnableDef) public var filterEnable: AUValue
+```
+
+### `loopThruReleaseDef`
+
+Specification details for loopThruRelease
+
+``` swift
+public static let loopThruReleaseDef 
 ```
 
 ### `loopThruRelease`
@@ -327,7 +527,15 @@ open var filterEnable: Bool = false
 Loop Thru Release (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-open var loopThruRelease: Bool = false 
+@Parameter(loopThruReleaseDef) public var loopThruRelease: AUValue
+```
+
+### `isMonophonicDef`
+
+Specification details for isMonophonic
+
+``` swift
+public static let isMonophonicDef 
 ```
 
 ### `isMonophonic`
@@ -335,7 +543,15 @@ open var loopThruRelease: Bool = false
 isMonophonic (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-open var isMonophonic: Bool = false 
+@Parameter(isMonophonicDef) public var isMonophonic: AUValue
+```
+
+### `isLegatoDef`
+
+Specification details for isLegato
+
+``` swift
+public static let isLegatoDef 
 ```
 
 ### `isLegato`
@@ -343,7 +559,15 @@ open var isMonophonic: Bool = false
 isLegato (boolean, 0.0 for false or 1.0 for true)
 
 ``` swift
-open var isLegato: Bool = false 
+@Parameter(isLegatoDef) public var isLegato: AUValue
+```
+
+### `keyTrackingFractionDef`
+
+Specification details for keyTrackingFraction
+
+``` swift
+public static let keyTrackingFractionDef 
 ```
 
 ### `keyTrackingFraction`
@@ -351,7 +575,15 @@ open var isLegato: Bool = false
 keyTrackingFraction (-2.0 to +2.0, normal range 0.0 to 1.0)
 
 ``` swift
-open var keyTrackingFraction: AUValue = 1.0 
+@Parameter(keyTrackingFractionDef) public var keyTrackingFraction: AUValue
+```
+
+### `filterEnvelopeVelocityScalingDef`
+
+Specification details for filterEnvelopeVelocityScaling
+
+``` swift
+public static let filterEnvelopeVelocityScalingDef 
 ```
 
 ### `filterEnvelopeVelocityScaling`
@@ -359,7 +591,7 @@ open var keyTrackingFraction: AUValue = 1.0
 filterEnvelopeVelocityScaling (fraction 0.0 to 1.0)
 
 ``` swift
-open var filterEnvelopeVelocityScaling: AUValue = 0.0 
+@Parameter(filterEnvelopeVelocityScalingDef) public var filterEnvelopeVelocityScaling: AUValue
 ```
 
 ## Methods
@@ -470,9 +702,9 @@ public func setLoop(thruRelease: Bool)
 Play the sampler
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber,
-                              velocity: MIDIVelocity,
-                              channel: MIDIChannel = 0) 
+public func play(noteNumber: MIDINoteNumber,
+                     velocity: MIDIVelocity,
+                     channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -486,7 +718,7 @@ public override func play(noteNumber: MIDINoteNumber,
 Stop the sampler playback of a specific note
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
+public func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters

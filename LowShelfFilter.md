@@ -3,12 +3,12 @@
 AudioKit version of Apple's LowShelfFilter Audio Unit
 
 ``` swift
-open class LowShelfFilter: Node, Toggleable 
+public class LowShelfFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,32 +19,64 @@ Initialize the low shelf filter node
 ``` swift
 public init(
         _ input: Node,
-        cutoffFrequency: AUValue = 80,
-        gain: AUValue = 0) 
+        cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
+        gain: AUValue = gainDef.defaultValue) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - cutoffFrequency: Cutoff Frequency (Hz) ranges from 10 to 200 (Default: 80)
-  - gain: Gain (dB) ranges from -40 to 40 (Default: 0)
+  - cutoffFrequency: Cutoff Frequency (Hertz) ranges from 10 to 200 (Default: 80)
+  - gain: Gain (decibels) ranges from -40 to 40 (Default: 0)
 
 ## Properties
 
-### `cutoffFrequency`
+### `connections`
 
-Cutoff Frequency (Hz) ranges from 10 to 200 (Default:​ 80)
+Connected nodes
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `cutoffFrequencyDef`
+
+Specification details for cutoffFrequency
+
+``` swift
+public static let cutoffFrequencyDef 
+```
+
+### `cutoffFrequency`
+
+Cutoff Frequency (Hertz) ranges from 10 to 200 (Default:​ 80)
+
+``` swift
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
+```
+
+### `gainDef`
+
+Specification details for gain
+
+``` swift
+public static let gainDef 
 ```
 
 ### `gain`
 
-Gain (dB) ranges from -40 to 40 (Default:​ 0)
+Gain (decibels) ranges from -40 to 40 (Default:​ 0)
 
 ``` swift
-@Parameter public var gain: AUValue
+@Parameter(gainDef) public var gain: AUValue
 ```
 
 ### `isStarted`

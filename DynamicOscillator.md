@@ -4,64 +4,52 @@ Reads from the table sequentially and repeatedly at given frequency.
 Linear interpolation is applied for table look up from internal phase values.
 
 ``` swift
-public class DynamicOscillator: Node, AudioUnitContainer, Toggleable 
+public class DynamicOscillator: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
-### `init(waveform:frequency:tremoloFrequency:amplitude:detuningOffset:detuningMultiplier:)`
+### `init(waveform:frequency:amplitude:detuningOffset:detuningMultiplier:)`
 
 Initialize this DynamicOscillator node
 
 ``` swift
 public init(
         waveform: Table = Table(.sawtooth),
-        frequency: AUValue = 440.0,
-        tremoloFrequency: AUValue = 1.0,
-        amplitude: AUValue = 1.0,
-        detuningOffset: AUValue = 0.0,
-        detuningMultiplier: AUValue = 1.0)
+        frequency: AUValue = frequencyDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue,
+        detuningOffset: AUValue = detuningOffsetDef.defaultValue,
+        detuningMultiplier: AUValue = detuningMultiplierDef.defaultValue)
 ```
 
 #### Parameters
 
   - waveform: The waveform of oscillation
   - frequency: Frequency in cycles per second
-  - tremoloFrequency: Tremolo frequency in cycles per second
   - amplitude: Output Amplitude.
   - detuningOffset: Frequency offset in Hz.
   - detuningMultiplier: Frequency detuning multiplier
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "csto"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `wavetableUpdateHandler`
@@ -85,7 +73,7 @@ public static let frequencyDef
 Frequency in cycles per second
 
 ``` swift
-@Parameter public var frequency: AUValue
+@Parameter(frequencyDef) public var frequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -101,7 +89,7 @@ public static let amplitudeDef
 Output Amplitude.
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```
 
 ### `detuningOffsetDef`
@@ -117,7 +105,7 @@ public static let detuningOffsetDef
 Frequency offset in Hz.
 
 ``` swift
-@Parameter public var detuningOffset: AUValue
+@Parameter(detuningOffsetDef) public var detuningOffset: AUValue
 ```
 
 ### `detuningMultiplierDef`
@@ -133,7 +121,7 @@ public static let detuningMultiplierDef
 Frequency detuning multiplier
 
 ``` swift
-@Parameter public var detuningMultiplier: AUValue
+@Parameter(detuningMultiplierDef) public var detuningMultiplier: AUValue
 ```
 
 ## Methods

@@ -3,12 +3,12 @@
 AudioKit version of Apple's RingModulator Audio Unit
 
 ``` swift
-open class RingModulator: Node, Toggleable 
+public class RingModulator: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,10 +19,10 @@ Initialize the ring modulator node
 ``` swift
 public init(
         _ input: Node,
-        ringModFreq1: AUValue = 100,
-        ringModFreq2: AUValue = 100,
-        ringModBalance: AUValue = 50,
-        finalMix: AUValue = 50) 
+        ringModFreq1: AUValue = ringModFreq1Def.defaultValue,
+        ringModFreq2: AUValue = ringModFreq2Def.defaultValue,
+        ringModBalance: AUValue = ringModBalanceDef.defaultValue,
+        finalMix: AUValue = finalMixDef.defaultValue) 
 ```
 
 #### Parameters
@@ -35,12 +35,44 @@ public init(
 
 ## Properties
 
+### `connections`
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `ringModFreq1Def`
+
+Specification details for ringModFreq1
+
+``` swift
+public static let ringModFreq1Def 
+```
+
 ### `ringModFreq1`
 
 Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-@Parameter public var ringModFreq1: AUValue
+@Parameter(ringModFreq1Def) public var ringModFreq1: AUValue
+```
+
+### `ringModFreq2Def`
+
+Specification details for ringModFreq2
+
+``` swift
+public static let ringModFreq2Def 
 ```
 
 ### `ringModFreq2`
@@ -48,7 +80,15 @@ Ring Mod Freq1 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 
 ``` swift
-@Parameter public var ringModFreq2: AUValue
+@Parameter(ringModFreq2Def) public var ringModFreq2: AUValue
+```
+
+### `ringModBalanceDef`
+
+Specification details for ringModBalance
+
+``` swift
+public static let ringModBalanceDef 
 ```
 
 ### `ringModBalance`
@@ -56,7 +96,15 @@ Ring Mod Freq2 (Hertz) ranges from 0.5 to 8000 (Default:​ 100)
 Ring Mod Balance (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var ringModBalance: AUValue
+@Parameter(ringModBalanceDef) public var ringModBalance: AUValue
+```
+
+### `finalMixDef`
+
+Specification details for finalMix
+
+``` swift
+public static let finalMixDef 
 ```
 
 ### `finalMix`
@@ -64,7 +112,7 @@ Ring Mod Balance (Percent) ranges from 0 to 100 (Default:​ 50)
 Final Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var finalMix: AUValue
+@Parameter(finalMixDef) public var finalMix: AUValue
 ```
 
 ### `isStarted`

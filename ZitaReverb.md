@@ -3,22 +3,12 @@
 8 FDN stereo zitareverb algorithm, imported from Faust.
 
 ``` swift
-public class ZitaReverb: Node, AudioUnitContainer, Toggleable 
+public class ZitaReverb: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,16 +19,16 @@ Initialize this reverb node
 ``` swift
 public init(
         _ input: Node,
-        predelay: AUValue = 60.0,
-        crossoverFrequency: AUValue = 200.0,
-        lowReleaseTime: AUValue = 3.0,
-        midReleaseTime: AUValue = 2.0,
-        dampingFrequency: AUValue = 6_000.0,
-        equalizerFrequency1: AUValue = 315.0,
-        equalizerLevel1: AUValue = 0.0,
-        equalizerFrequency2: AUValue = 1_500.0,
-        equalizerLevel2: AUValue = 0.0,
-        dryWetMix: AUValue = 1.0
+        predelay: AUValue = predelayDef.defaultValue,
+        crossoverFrequency: AUValue = crossoverFrequencyDef.defaultValue,
+        lowReleaseTime: AUValue = lowReleaseTimeDef.defaultValue,
+        midReleaseTime: AUValue = midReleaseTimeDef.defaultValue,
+        dampingFrequency: AUValue = dampingFrequencyDef.defaultValue,
+        equalizerFrequency1: AUValue = equalizerFrequency1Def.defaultValue,
+        equalizerLevel1: AUValue = equalizerLevel1Def.defaultValue,
+        equalizerFrequency2: AUValue = equalizerFrequency2Def.defaultValue,
+        equalizerLevel2: AUValue = equalizerLevel2Def.defaultValue,
+        dryWetMix: AUValue = dryWetMixDef.defaultValue
         ) 
 ```
 
@@ -58,20 +48,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "zita"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `predelayDef`
@@ -87,7 +77,7 @@ public static let predelayDef
 Delay in ms before reverberation begins.
 
 ``` swift
-@Parameter public var predelay: AUValue
+@Parameter(predelayDef) public var predelay: AUValue
 ```
 
 ### `crossoverFrequencyDef`
@@ -103,7 +93,7 @@ public static let crossoverFrequencyDef
 Crossover frequency separating low and middle frequencies (Hz).
 
 ``` swift
-@Parameter public var crossoverFrequency: AUValue
+@Parameter(crossoverFrequencyDef) public var crossoverFrequency: AUValue
 ```
 
 ### `lowReleaseTimeDef`
@@ -119,7 +109,7 @@ public static let lowReleaseTimeDef
 Time (in seconds) to decay 60db in low-frequency band.
 
 ``` swift
-@Parameter public var lowReleaseTime: AUValue
+@Parameter(lowReleaseTimeDef) public var lowReleaseTime: AUValue
 ```
 
 ### `midReleaseTimeDef`
@@ -135,7 +125,7 @@ public static let midReleaseTimeDef
 Time (in seconds) to decay 60db in mid-frequency band.
 
 ``` swift
-@Parameter public var midReleaseTime: AUValue
+@Parameter(midReleaseTimeDef) public var midReleaseTime: AUValue
 ```
 
 ### `dampingFrequencyDef`
@@ -151,7 +141,7 @@ public static let dampingFrequencyDef
 Frequency (Hz) at which the high-frequency T60 is half the middle-band's T60.
 
 ``` swift
-@Parameter public var dampingFrequency: AUValue
+@Parameter(dampingFrequencyDef) public var dampingFrequency: AUValue
 ```
 
 ### `equalizerFrequency1Def`
@@ -167,7 +157,7 @@ public static let equalizerFrequency1Def
 Center frequency of second-order Regalia Mitra peaking equalizer section 1.
 
 ``` swift
-@Parameter public var equalizerFrequency1: AUValue
+@Parameter(equalizerFrequency1Def) public var equalizerFrequency1: AUValue
 ```
 
 ### `equalizerLevel1Def`
@@ -183,7 +173,7 @@ public static let equalizerLevel1Def
 Peak level in dB of second-order Regalia-Mitra peaking equalizer section 1
 
 ``` swift
-@Parameter public var equalizerLevel1: AUValue
+@Parameter(equalizerLevel1Def) public var equalizerLevel1: AUValue
 ```
 
 ### `equalizerFrequency2Def`
@@ -199,7 +189,7 @@ public static let equalizerFrequency2Def
 Center frequency of second-order Regalia Mitra peaking equalizer section 2.
 
 ``` swift
-@Parameter public var equalizerFrequency2: AUValue
+@Parameter(equalizerFrequency2Def) public var equalizerFrequency2: AUValue
 ```
 
 ### `equalizerLevel2Def`
@@ -215,7 +205,7 @@ public static let equalizerLevel2Def
 Peak level in dB of second-order Regalia-Mitra peaking equalizer section 2
 
 ``` swift
-@Parameter public var equalizerLevel2: AUValue
+@Parameter(equalizerLevel2Def) public var equalizerLevel2: AUValue
 ```
 
 ### `dryWetMixDef`
@@ -231,5 +221,5 @@ public static let dryWetMixDef
 0 = all dry, 1 = all wet
 
 ``` swift
-@Parameter public var dryWetMix: AUValue
+@Parameter(dryWetMixDef) public var dryWetMix: AUValue
 ```

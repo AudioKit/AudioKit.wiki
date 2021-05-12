@@ -3,22 +3,12 @@
 Stereo StereoFieldLimiter
 
 ``` swift
-public class StereoFieldLimiter: Node, AudioUnitContainer, Toggleable 
+public class StereoFieldLimiter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -27,7 +17,7 @@ public typealias AudioUnitType = InternalAU
 Initialize this stereo field limiter node
 
 ``` swift
-public init(_ input: Node, amount: AUValue = 1) 
+public init(_ input: Node, amount: AUValue = amountDef.defaultValue) 
 ```
 
 #### Parameters
@@ -37,20 +27,20 @@ public init(_ input: Node, amount: AUValue = 1)
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "sflm"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `amountDef`
@@ -66,5 +56,5 @@ public static let amountDef
 Limiting Factor
 
 ``` swift
-@Parameter public var amount: AUValue
+@Parameter(amountDef) public var amount: AUValue
 ```

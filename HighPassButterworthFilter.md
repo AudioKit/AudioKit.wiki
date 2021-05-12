@@ -4,22 +4,12 @@ These filters are Butterworth second-order IIR filters. They offer an almost fla
 passband and very good precision and stopband attenuation.
 
 ``` swift
-public class HighPassButterworthFilter: Node, AudioUnitContainer, Toggleable 
+public class HighPassButterworthFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -30,7 +20,7 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        cutoffFrequency: AUValue = 500.0
+        cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue
         ) 
 ```
 
@@ -41,20 +31,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "bthp"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `cutoffFrequencyDef`
@@ -70,5 +60,5 @@ public static let cutoffFrequencyDef
 Cutoff frequency. (in Hertz)
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
 ```

@@ -3,22 +3,12 @@
 Balanceable Mix between two signals, usually used for a dry signal and wet signal
 
 ``` swift
-public class DryWetMixer: Node, AudioUnitContainer, Toggleable 
+public class DryWetMixer: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -27,7 +17,7 @@ public typealias AudioUnitType = InternalAU
 Initialize this dry wet mixer node
 
 ``` swift
-public init(_ input1: Node, _ input2: Node, balance: AUValue = 0.5) 
+public init(_ input1: Node, _ input2: Node, balance: AUValue = balanceDef.defaultValue) 
 ```
 
 #### Parameters
@@ -52,20 +42,20 @@ public convenience init(dry: Node, wet: Node, balance: AUValue = 0.5)
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "dwmx"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `balanceDef`
@@ -81,5 +71,5 @@ public static let balanceDef
 Balance between input signals
 
 ``` swift
-@Parameter public var balance: AUValue
+@Parameter(balanceDef) public var balance: AUValue
 ```

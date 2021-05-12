@@ -4,22 +4,12 @@ This is an oscillator with linear interpolation that is capable of morphing
 between an arbitrary number of wavetables.
 
 ``` swift
-public class MorphingOscillator: Node, AudioUnitContainer, Toggleable 
+public class MorphingOscillator: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -30,11 +20,11 @@ Initialize this Morpher node
 ``` swift
 public init(
         waveformArray: [Table] = [Table(.triangle), Table(.square), Table(.sine), Table(.sawtooth)],
-        frequency: AUValue = 440,
-        amplitude: AUValue = 0.5,
-        index: AUValue = 0.0,
-        detuningOffset: AUValue = 0,
-        detuningMultiplier: AUValue = 1
+        frequency: AUValue = frequencyDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue,
+        index: AUValue = indexDef.defaultValue,
+        detuningOffset: AUValue = detuningOffsetDef.defaultValue,
+        detuningMultiplier: AUValue = detuningMultiplierDef.defaultValue
     ) 
 ```
 
@@ -49,20 +39,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "morf"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `frequencyDef`
@@ -78,7 +68,7 @@ public static let frequencyDef
 Frequency (in Hz)
 
 ``` swift
-@Parameter public var frequency: AUValue
+@Parameter(frequencyDef) public var frequency: AUValue
 ```
 
 ### `amplitudeDef`
@@ -94,7 +84,7 @@ public static let amplitudeDef
 Amplitude (typically a value between 0 and 1).
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```
 
 ### `indexDef`
@@ -110,7 +100,7 @@ public static let indexDef
 Index of the wavetable to use (fractional are okay).
 
 ``` swift
-@Parameter public var index: AUValue
+@Parameter(indexDef) public var index: AUValue
 ```
 
 ### `detuningOffsetDef`
@@ -126,7 +116,7 @@ public static let detuningOffsetDef
 Frequency offset in Hz.
 
 ``` swift
-@Parameter public var detuningOffset: AUValue
+@Parameter(detuningOffsetDef) public var detuningOffset: AUValue
 ```
 
 ### `detuningMultiplierDef`
@@ -142,5 +132,5 @@ public static let detuningMultiplierDef
 Frequency detuning multiplier
 
 ``` swift
-@Parameter public var detuningMultiplier: AUValue
+@Parameter(detuningMultiplierDef) public var detuningMultiplier: AUValue
 ```

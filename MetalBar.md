@@ -3,22 +3,12 @@
 Physical model approximating the sound of a struck metal bar
 
 ``` swift
-public class MetalBar: Node, AudioUnitContainer, Toggleable 
+public class MetalBar: Node, Triggerable 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Triggerable`](./Triggerable), [`Node`](./Node)
 
 ## Initializers
 
@@ -28,13 +18,13 @@ Initialize this Bar node
 
 ``` swift
 public init(
-        leftBoundaryCondition: AUValue = 1,
-        rightBoundaryCondition: AUValue = 1,
-        decayDuration: AUValue = 3,
-        scanSpeed: AUValue = 0.25,
-        position: AUValue = 0.2,
-        strikeVelocity: AUValue = 500,
-        strikeWidth: AUValue = 0.05,
+        leftBoundaryCondition: AUValue = leftBoundaryConditionDef.defaultValue,
+        rightBoundaryCondition: AUValue = rightBoundaryConditionDef.defaultValue,
+        decayDuration: AUValue = decayDurationDef.defaultValue,
+        scanSpeed: AUValue = scanSpeedDef.defaultValue,
+        position: AUValue = positionDef.defaultValue,
+        strikeVelocity: AUValue = strikeVelocityDef.defaultValue,
+        strikeWidth: AUValue = strikeWidthDef.defaultValue,
         stiffness: AUValue = 3,
         highFrequencyDamping: AUValue = 0.001
     ) 
@@ -54,20 +44,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "mbar"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `leftBoundaryConditionDef`
@@ -83,7 +73,7 @@ public static let leftBoundaryConditionDef
 Boundary condition at left end of bar. 1 = clamped, 2 = pivoting, 3 = free
 
 ``` swift
-@Parameter public var leftBoundaryCondition: AUValue
+@Parameter(leftBoundaryConditionDef) public var leftBoundaryCondition: AUValue
 ```
 
 ### `rightBoundaryConditionDef`
@@ -99,7 +89,7 @@ public static let rightBoundaryConditionDef
 Boundary condition at right end of bar. 1 = clamped, 2 = pivoting, 3 = free
 
 ``` swift
-@Parameter public var rightBoundaryCondition: AUValue
+@Parameter(rightBoundaryConditionDef) public var rightBoundaryCondition: AUValue
 ```
 
 ### `decayDurationDef`
@@ -115,7 +105,7 @@ public static let decayDurationDef
 30db decay time (in seconds).
 
 ``` swift
-@Parameter public var decayDuration: AUValue
+@Parameter(decayDurationDef) public var decayDuration: AUValue
 ```
 
 ### `scanSpeedDef`
@@ -131,7 +121,7 @@ public static let scanSpeedDef
 Speed of scanning the output location.
 
 ``` swift
-@Parameter public var scanSpeed: AUValue
+@Parameter(scanSpeedDef) public var scanSpeed: AUValue
 ```
 
 ### `positionDef`
@@ -147,7 +137,7 @@ public static let positionDef
 Position along bar that strike occurs.
 
 ``` swift
-@Parameter public var position: AUValue
+@Parameter(positionDef) public var position: AUValue
 ```
 
 ### `strikeVelocityDef`
@@ -163,7 +153,7 @@ public static let strikeVelocityDef
 Normalized strike velocity
 
 ``` swift
-@Parameter public var strikeVelocity: AUValue
+@Parameter(strikeVelocityDef) public var strikeVelocity: AUValue
 ```
 
 ### `strikeWidthDef`
@@ -179,15 +169,5 @@ public static let strikeWidthDef
 Spatial width of strike.
 
 ``` swift
-@Parameter public var strikeWidth: AUValue
-```
-
-## Methods
-
-### `trigger()`
-
-Trigger the sound with current parameters
-
-``` swift
-open func trigger() 
+@Parameter(strikeWidthDef) public var strikeWidth: AUValue
 ```

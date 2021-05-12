@@ -3,12 +3,12 @@
 AudioKit version of Apple's PeakLimiter Audio Unit
 
 ``` swift
-open class PeakLimiter: Node, Toggleable 
+public class PeakLimiter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,42 +19,82 @@ Initialize the peak limiter node
 ``` swift
 public init(
         _ input: Node,
-        attackTime: AUValue = 0.012,
-        decayTime: AUValue = 0.024,
-        preGain: AUValue = 0) 
+        attackTime: AUValue = attackTimeDef.defaultValue,
+        decayTime: AUValue = decayTimeDef.defaultValue,
+        preGain: AUValue = preGainDef.defaultValue) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - attackTime: Attack Time (Secs) ranges from 0.001 to 0.03 (Default: 0.012)
-  - decayTime: Decay Time (Secs) ranges from 0.001 to 0.06 (Default: 0.024)
-  - preGain: Pre Gain (dB) ranges from -40 to 40 (Default: 0)
+  - attackTime: Attack Time (seconds) ranges from 0.001 to 0.03 (Default: 0.012)
+  - decayTime: Decay Time (seconds) ranges from 0.001 to 0.06 (Default: 0.024)
+  - preGain: Pre Gain (decibels) ranges from -40 to 40 (Default: 0)
 
 ## Properties
 
-### `attackTime`
+### `connections`
 
-Attack Time (Secs) ranges from 0.001 to 0.03 (Default:​ 0.012)
+Connected nodes
 
 ``` swift
-@Parameter public var attackTime: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `attackTimeDef`
+
+Specification details for attackTime
+
+``` swift
+public static let attackTimeDef 
+```
+
+### `attackTime`
+
+Attack Time (seconds) ranges from 0.001 to 0.03 (Default:​ 0.012)
+
+``` swift
+@Parameter(attackTimeDef) public var attackTime: AUValue
+```
+
+### `decayTimeDef`
+
+Specification details for decayTime
+
+``` swift
+public static let decayTimeDef 
 ```
 
 ### `decayTime`
 
-Decay Time (Secs) ranges from 0.001 to 0.06 (Default:​ 0.024)
+Decay Time (seconds) ranges from 0.001 to 0.06 (Default:​ 0.024)
 
 ``` swift
-@Parameter public var decayTime: AUValue
+@Parameter(decayTimeDef) public var decayTime: AUValue
+```
+
+### `preGainDef`
+
+Specification details for preGain
+
+``` swift
+public static let preGainDef 
 ```
 
 ### `preGain`
 
-Pre Gain (dB) ranges from -40 to 40 (Default:​ 0)
+Pre Gain (decibels) ranges from -40 to 40 (Default:​ 0)
 
 ``` swift
-@Parameter public var preGain: AUValue
+@Parameter(preGainDef) public var preGain: AUValue
 ```
 
 ### `isStarted`

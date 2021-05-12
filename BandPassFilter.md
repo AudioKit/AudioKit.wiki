@@ -3,12 +3,12 @@
 AudioKit version of Apple's BandPassFilter Audio Unit
 
 ``` swift
-open class BandPassFilter: Node, Toggleable 
+public class BandPassFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,24 +19,56 @@ Initialize the band pass filter node
 ``` swift
 public init(
         _ input: Node,
-        centerFrequency: AUValue = 5000,
-        bandwidth: AUValue = 600) 
+        centerFrequency: AUValue = centerFrequencyDef.defaultValue,
+        bandwidth: AUValue = bandwidthDef.defaultValue) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - centerFrequency: Center Frequency (Hz) ranges from 20 to 22050 (Default: 5000)
+  - centerFrequency: Center Frequency (Hertz) ranges from 20 to 22050 (Default: 5000)
   - bandwidth: Bandwidth (Cents) ranges from 100 to 12000 (Default: 600)
 
 ## Properties
 
-### `centerFrequency`
+### `connections`
 
-Center Frequency (Hz) ranges from 20 to 22050 (Default:​ 5000)
+Connected nodes
 
 ``` swift
-@Parameter public var centerFrequency: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `centerFrequencyDef`
+
+Specification details for centerFrequency
+
+``` swift
+public static let centerFrequencyDef 
+```
+
+### `centerFrequency`
+
+Center Frequency (Hertz) ranges from 20 to 22050 (Default:​ 5000)
+
+``` swift
+@Parameter(centerFrequencyDef) public var centerFrequency: AUValue
+```
+
+### `bandwidthDef`
+
+Specification details for bandwidth
+
+``` swift
+public static let bandwidthDef 
 ```
 
 ### `bandwidth`
@@ -44,7 +76,7 @@ Center Frequency (Hz) ranges from 20 to 22050 (Default:​ 5000)
 Bandwidth (Cents) ranges from 100 to 12000 (Default:​ 600)
 
 ``` swift
-@Parameter public var bandwidth: AUValue
+@Parameter(bandwidthDef) public var bandwidth: AUValue
 ```
 
 ### `isStarted`

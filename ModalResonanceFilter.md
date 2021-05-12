@@ -4,22 +4,12 @@ A modal resonance filter used for modal synthesis. Plucked and bell sounds can b
 using  passing an impulse through a combination of modal filters.
 
 ``` swift
-public class ModalResonanceFilter: Node, AudioUnitContainer, Toggleable 
+public class ModalResonanceFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -30,8 +20,8 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        frequency: AUValue = 500.0,
-        qualityFactor: AUValue = 50.0
+        frequency: AUValue = frequencyDef.defaultValue,
+        qualityFactor: AUValue = qualityFactorDef.defaultValue
         ) 
 ```
 
@@ -43,20 +33,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "modf"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `frequencyDef`
@@ -72,7 +62,7 @@ public static let frequencyDef
 Resonant frequency of the filter.
 
 ``` swift
-@Parameter public var frequency: AUValue
+@Parameter(frequencyDef) public var frequency: AUValue
 ```
 
 ### `qualityFactorDef`
@@ -88,5 +78,5 @@ public static let qualityFactorDef
 Quality factor of the filter. Roughly equal to Q/frequency.
 
 ``` swift
-@Parameter public var qualityFactor: AUValue
+@Parameter(qualityFactorDef) public var qualityFactor: AUValue
 ```

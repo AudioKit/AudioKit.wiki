@@ -3,7 +3,7 @@
 Sampler audio generation.
 
 ``` swift
-open class AppleSampler: PolyphonicNode 
+open class AppleSampler: Node 
 ```
 
 1.  init the audio unit like this: var sampler = AppleSampler()
@@ -13,7 +13,7 @@ open class AppleSampler: PolyphonicNode
 
 ## Inheritance
 
-[`PolyphonicNode`](./PolyphonicNode)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -49,6 +49,22 @@ Sampler AV Audio Unit
 
 ``` swift
 public var samplerUnit 
+```
+
+### `connections`
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
 ```
 
 ### `tuning`
@@ -159,9 +175,9 @@ public func loadPath(_ filePath: String) throws
 Play a MIDI Note or trigger a sample
 
 ``` swift
-override open func play(noteNumber: MIDINoteNumber = 60,
-                            velocity: MIDIVelocity = 127,
-                            channel: MIDIChannel = 0) 
+open func play(noteNumber: MIDINoteNumber = 60,
+                   velocity: MIDIVelocity = 127,
+                   channel: MIDIChannel = 0) 
 ```
 
 NB: when using an audio file, noteNumber 60 will play back the file at normal
@@ -179,7 +195,7 @@ half speed (1 octave lower) and so on
 Stop a MIDI Note
 
 ``` swift
-override open func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0) 
+open func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters

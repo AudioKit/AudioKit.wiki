@@ -3,22 +3,12 @@
 This is an implementation of Zoelzer's parametric equalizer filter.
 
 ``` swift
-public class HighShelfParametricEqualizerFilter: Node, AudioUnitContainer, Toggleable 
+public class HighShelfParametricEqualizerFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,9 +19,9 @@ Initialize this equalizer node
 ``` swift
 public init(
         _ input: Node,
-        centerFrequency: AUValue = 1_000,
-        gain: AUValue = 1.0,
-        q: AUValue = 0.707
+        centerFrequency: AUValue = centerFrequencyDef.defaultValue,
+        gain: AUValue = gainDef.defaultValue,
+        q: AUValue = qDef.defaultValue
         ) 
 ```
 
@@ -44,20 +34,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "peq2"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `centerFrequencyDef`
@@ -73,7 +63,7 @@ public static let centerFrequencyDef
 Corner frequency.
 
 ``` swift
-@Parameter public var centerFrequency: AUValue
+@Parameter(centerFrequencyDef) public var centerFrequency: AUValue
 ```
 
 ### `gainDef`
@@ -89,7 +79,7 @@ public static let gainDef
 Amount at which the corner frequency value shall be changed. A value of 1 is a flat response.
 
 ``` swift
-@Parameter public var gain: AUValue
+@Parameter(gainDef) public var gain: AUValue
 ```
 
 ### `qDef`
@@ -105,5 +95,5 @@ public static let qDef
 Q of the filter. sqrt(0.5) is no resonance.
 
 ``` swift
-@Parameter public var q: AUValue
+@Parameter(qDef) public var q: AUValue
 ```

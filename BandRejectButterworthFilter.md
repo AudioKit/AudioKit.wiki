@@ -4,22 +4,12 @@ These filters are Butterworth second-order IIR filters.
 They offer an almost flat passband and very good precision and stopband attenuation.
 
 ``` swift
-public class BandRejectButterworthFilter: Node, AudioUnitContainer, Toggleable 
+public class BandRejectButterworthFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -30,8 +20,8 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        centerFrequency: AUValue = 3_000.0,
-        bandwidth: AUValue = 2_000.0
+        centerFrequency: AUValue = centerFrequencyDef.defaultValue,
+        bandwidth: AUValue = bandwidthDef.defaultValue
         ) 
 ```
 
@@ -43,20 +33,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "btbr"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `centerFrequencyDef`
@@ -72,7 +62,7 @@ public static let centerFrequencyDef
 Center frequency. (in Hertz)
 
 ``` swift
-@Parameter public var centerFrequency: AUValue
+@Parameter(centerFrequencyDef) public var centerFrequency: AUValue
 ```
 
 ### `bandwidthDef`
@@ -88,5 +78,5 @@ public static let bandwidthDef
 Bandwidth. (in Hertz)
 
 ``` swift
-@Parameter public var bandwidth: AUValue
+@Parameter(bandwidthDef) public var bandwidth: AUValue
 ```

@@ -3,22 +3,12 @@
 3-pole (18 db/oct slope) Low-Pass filter with resonance and tanh distortion.
 
 ``` swift
-public class ThreePoleLowpassFilter: Node, AudioUnitContainer, Toggleable 
+public class ThreePoleLowpassFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,9 +19,9 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        distortion: AUValue = 0.5,
-        cutoffFrequency: AUValue = 1_500,
-        resonance: AUValue = 0.5
+        distortion: AUValue = distortionDef.defaultValue,
+        cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
+        resonance: AUValue = resonanceDef.defaultValue
         ) 
 ```
 
@@ -44,20 +34,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "lp18"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `distortionDef`
@@ -73,7 +63,7 @@ public static let distortionDef
 Distortion amount.  Zero gives a clean output. Greater than zero adds tanh distortion controlled by the filter parameters, in such a way that both low cutoff and high resonance increase the distortion amount.
 
 ``` swift
-@Parameter public var distortion: AUValue
+@Parameter(distortionDef) public var distortion: AUValue
 ```
 
 ### `cutoffFrequencyDef`
@@ -89,7 +79,7 @@ public static let cutoffFrequencyDef
 Filter cutoff frequency in Hertz.
 
 ``` swift
-@Parameter public var cutoffFrequency: AUValue
+@Parameter(cutoffFrequencyDef) public var cutoffFrequency: AUValue
 ```
 
 ### `resonanceDef`
@@ -105,5 +95,5 @@ public static let resonanceDef
 Resonance. Usually a value in the range 0-1. A value of 1.0 will self oscillate at the cutoff frequency. Values slightly greater than 1 are possible for more sustained oscillation and an “overdrive” effect.
 
 ``` swift
-@Parameter public var resonance: AUValue
+@Parameter(resonanceDef) public var resonance: AUValue
 ```

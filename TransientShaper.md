@@ -3,22 +3,12 @@
 Transient shaper
 
 ``` swift
-public class TransientShaper: Node, AudioUnitContainer, Toggleable 
+public class TransientShaper: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,10 +19,10 @@ Initialize this delay node
 ``` swift
 public init(
         _ input: Node,
-        inputAmount: AUValue = 0.0,
-        attackAmount: AUValue = 0.0,
-        releaseAmount: AUValue = 0.0,
-        outputAmount: AUValue = 0.0
+        inputAmount: AUValue = inputAmountDef.defaultValue,
+        attackAmount: AUValue = attackAmountDef.defaultValue,
+        releaseAmount: AUValue = releaseAmountDef.defaultValue,
+        outputAmount: AUValue = outputAmountDef.defaultValue
     ) 
 ```
 
@@ -48,20 +38,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "trsh"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `inputAmountDef`
@@ -77,7 +67,7 @@ public static let inputAmountDef
 Input Amount
 
 ``` swift
-@Parameter public var inputAmount: AUValue
+@Parameter(inputAmountDef) public var inputAmount: AUValue
 ```
 
 ### `attackAmountDef`
@@ -93,7 +83,7 @@ public static let attackAmountDef
 Attack Amount
 
 ``` swift
-@Parameter public var attackAmount: AUValue
+@Parameter(attackAmountDef) public var attackAmount: AUValue
 ```
 
 ### `releaseAmountDef`
@@ -109,7 +99,7 @@ public static let releaseAmountDef
 Release Amount
 
 ``` swift
-@Parameter public var releaseAmount: AUValue
+@Parameter(releaseAmountDef) public var releaseAmount: AUValue
 ```
 
 ### `outputAmountDef`
@@ -125,5 +115,5 @@ public static let outputAmountDef
 Output Amount
 
 ``` swift
-@Parameter public var outputAmount: AUValue
+@Parameter(outputAmountDef) public var outputAmount: AUValue
 ```

@@ -1,48 +1,49 @@
 # Synth
 
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
 Synth
 
 ``` swift
-public class Synth: PolyphonicNode, AudioUnitContainer 
+public class Synth: Node 
 ```
+
+</dd>
+</dl>
 
 ## Inheritance
 
-[`PolyphonicNode`](./PolyphonicNode), [`AudioUnitContainer`](./AudioUnitContainer)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = SynthAudioUnit
-```
+[`Node`](./Node)
 
 ## Initializers
 
 ### `init(masterVolume:pitchBend:vibratoDepth:filterCutoff:filterStrength:filterResonance:attackDuration:decayDuration:sustainLevel:releaseDuration:filterEnable:filterAttackDuration:filterDecayDuration:filterSustainLevel:filterReleaseDuration:)`
 
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
 Initialize this synth node
 
 ``` swift
 public init(
-        masterVolume: AUValue = 1.0,
-        pitchBend: AUValue = 0.0,
-        vibratoDepth: AUValue = 0.0,
-        filterCutoff: AUValue = 4.0,
-        filterStrength: AUValue = 20.0,
-        filterResonance: AUValue = 0.0,
-        attackDuration: AUValue = 0.0,
-        decayDuration: AUValue = 0.0,
-        sustainLevel: AUValue = 1.0,
-        releaseDuration: AUValue = 0.0,
+        masterVolume: AUValue = masterVolumeDef.defaultValue,
+        pitchBend: AUValue = pitchBendDef.defaultValue,
+        vibratoDepth: AUValue = vibratoDepthDef.defaultValue,
+        filterCutoff: AUValue = filterCutoffDef.defaultValue,
+        filterStrength: AUValue = filterStrengthDef.defaultValue,
+        filterResonance: AUValue = filterResonanceDef.defaultValue,
+        attackDuration: AUValue = attackDurationDef.defaultValue,
+        decayDuration: AUValue = decayDurationDef.defaultValue,
+        sustainLevel: AUValue = sustainLevelDef.defaultValue,
+        releaseDuration: AUValue = releaseDurationDef.defaultValue,
         filterEnable: Bool = false,
-        filterAttackDuration: AUValue = 0.0,
-        filterDecayDuration: AUValue = 0.0,
-        filterSustainLevel: AUValue = 1.0,
-        filterReleaseDuration: AUValue = 0.0
+        filterAttackDuration: AUValue = filterAttackDurationDef.defaultValue,
+        filterDecayDuration: AUValue = filterDecayDurationDef.defaultValue,
+        filterSustainLevel: AUValue = filterSustainLevelDef.defaultValue,
+        filterReleaseDuration: AUValue = filterReleaseDurationDef.defaultValue
     ) 
 ```
 
@@ -64,162 +65,496 @@ public init(
   - filterSustainLevel: 0.0 - 1.0
   - filterReleaseDuration: seconds, 0.0 - 10.0
 
+</dd>
+</dl>
+
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Four letter unique description "snth""
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
-``` swift
-public static let ComponentDescription 
-```
-
-### `internalAU`
-
-Internal audio unit
+Connected nodes
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var connections: [Node] 
 ```
+
+</dd>
+</dl>
+
+### `avAudioNode`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+</dd>
+</dl>
+
+### `masterVolumeDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for master volume
+
+``` swift
+public static let masterVolumeDef 
+```
+
+</dd>
+</dl>
 
 ### `masterVolume`
 
-Master volume (fraction)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Master Volume (fraction)
 
 ``` swift
-open var masterVolume: AUValue = 1.0 
+@Parameter(masterVolumeDef) public var masterVolume: AUValue
 ```
 
+</dd>
+</dl>
+
+### `pitchBendDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for pitchBend
+
+``` swift
+public static let pitchBendDef 
+```
+
+</dd>
+</dl>
+
 ### `pitchBend`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Pitch offset (semitones)
 
 ``` swift
-open var pitchBend: AUValue = 0.0 
+@Parameter(pitchBendDef) public var pitchBend: AUValue
 ```
 
+</dd>
+</dl>
+
+### `vibratoDepthDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for vibratoDepth
+
+``` swift
+public static let vibratoDepthDef 
+```
+
+</dd>
+</dl>
+
 ### `vibratoDepth`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Vibrato amount (semitones)
 
 ``` swift
-open var vibratoDepth: AUValue = 1.0 
+@Parameter(vibratoDepthDef) public var vibratoDepth: AUValue
 ```
 
+</dd>
+</dl>
+
+### `filterCutoffDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterCutoff
+
+``` swift
+public static let filterCutoffDef 
+```
+
+</dd>
+</dl>
+
 ### `filterCutoff`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Filter cutoff (harmonic ratio)
 
 ``` swift
-open var filterCutoff: AUValue = 4.0 
+@Parameter(filterCutoffDef) public var filterCutoff: AUValue
 ```
+
+</dd>
+</dl>
+
+### `filterStrengthDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterStrength
+
+``` swift
+public static let filterStrengthDef 
+```
+
+</dd>
+</dl>
 
 ### `filterStrength`
 
-Filter EG strength (harmonic ratio)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+filterStrength
 
 ``` swift
-open var filterStrength: AUValue = 20.0 
+@Parameter(filterStrengthDef) public var filterStrength: AUValue
 ```
 
+</dd>
+</dl>
+
+### `filterResonanceDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterResonance
+
+``` swift
+public static let filterResonanceDef 
+```
+
+</dd>
+</dl>
+
 ### `filterResonance`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Filter resonance (dB)
 
 ``` swift
-open var filterResonance: AUValue = 0.0 
+@Parameter(filterResonanceDef) public var filterResonance: AUValue
 ```
 
+</dd>
+</dl>
+
+### `attackDurationDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for attackDuration
+
+``` swift
+public static let attackDurationDef 
+```
+
+</dd>
+</dl>
+
 ### `attackDuration`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Amplitude attack duration (seconds)
 
 ``` swift
-open var attackDuration: AUValue = 0.0 
+@Parameter(attackDurationDef) public var attackDuration: AUValue
 ```
+
+</dd>
+</dl>
+
+### `decayDurationDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for decayDuration
+
+``` swift
+public static let decayDurationDef 
+```
+
+</dd>
+</dl>
 
 ### `decayDuration`
 
-Amplitude Decay duration (seconds)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Amplitude decay duration (seconds)
 
 ``` swift
-open var decayDuration: AUValue = 0.0 
+@Parameter(decayDurationDef) public var decayDuration: AUValue
 ```
 
+</dd>
+</dl>
+
+### `sustainLevelDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for sustainLevel
+
+``` swift
+public static let sustainLevelDef 
+```
+
+</dd>
+</dl>
+
 ### `sustainLevel`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Amplitude sustain level (fraction)
 
 ``` swift
-open var sustainLevel: AUValue = 1.0 
+@Parameter(sustainLevelDef) public var sustainLevel: AUValue
 ```
+
+</dd>
+</dl>
+
+### `releaseDurationDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for releaseDuration
+
+``` swift
+public static let releaseDurationDef 
+```
+
+</dd>
+</dl>
 
 ### `releaseDuration`
 
-Amplitude Release duration (seconds)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Amplitude release duration (seconds)
 
 ``` swift
-open var releaseDuration: AUValue = 0.0 
+@Parameter(releaseDurationDef) public var releaseDuration: AUValue
 ```
+
+</dd>
+</dl>
+
+### `filterAttackDurationDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterAttackDuration
+
+``` swift
+public static let filterAttackDurationDef 
+```
+
+</dd>
+</dl>
 
 ### `filterAttackDuration`
 
-Filter attack duration (seconds)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Filter Amplitude attack duration (seconds)
 
 ``` swift
-open var filterAttackDuration: AUValue = 0.0 
+@Parameter(filterAttackDurationDef) public var filterAttackDuration: AUValue
 ```
+
+</dd>
+</dl>
+
+### `filterDecayDurationDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterDecayDuration
+
+``` swift
+public static let filterDecayDurationDef 
+```
+
+</dd>
+</dl>
 
 ### `filterDecayDuration`
 
-Filter Decay duration (seconds)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Filter Amplitude decay duration (seconds)
 
 ``` swift
-open var filterDecayDuration: AUValue = 0.0 
+@Parameter(filterDecayDurationDef) public var filterDecayDuration: AUValue
 ```
+
+</dd>
+</dl>
+
+### `filterSustainLevelDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterSustainLevel
+
+``` swift
+public static let filterSustainLevelDef 
+```
+
+</dd>
+</dl>
 
 ### `filterSustainLevel`
 
-Filter sustain level (fraction)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Filter Amplitude sustain level (fraction)
 
 ``` swift
-open var filterSustainLevel: AUValue = 1.0 
+@Parameter(filterSustainLevelDef) public var filterSustainLevel: AUValue
 ```
+
+</dd>
+</dl>
+
+### `filterReleaseDurationDef`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Specification details for filterReleaseDuration
+
+``` swift
+public static let filterReleaseDurationDef 
+```
+
+</dd>
+</dl>
 
 ### `filterReleaseDuration`
 
-Filter Release duration (seconds)
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Filter Amplitude release duration (seconds)
 
 ``` swift
-open var filterReleaseDuration: AUValue = 0.0 
+@Parameter(filterReleaseDurationDef) public var filterReleaseDuration: AUValue
 ```
+
+</dd>
+</dl>
 
 ## Methods
 
-### `play(noteNumber:velocity:frequency:channel:)`
+### `play(noteNumber:velocity:channel:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Play a note on the synth
 
 ``` swift
-public override func play(noteNumber: MIDINoteNumber,
-                              velocity: MIDIVelocity,
-                              frequency: AUValue,
-                              channel: MIDIChannel = 0) 
+public func play(noteNumber: MIDINoteNumber,
+                     velocity: MIDIVelocity,
+                     channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
 
   - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
-  - frequency: Frequency in Hertz
   - channel: MIDI Channel
 
+</dd>
+</dl>
+
 ### `stop(noteNumber:channel:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
 
 Stop a note
 
 ``` swift
-public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
+public func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0) 
 ```
 
 #### Parameters
@@ -227,26 +562,5 @@ public override func stop(noteNumber: MIDINoteNumber, channel: MIDIChannel = 0)
   - noteNumber: MIDI Note Number
   - channel: MIDI Channel
 
-### `silence(noteNumber:)`
-
-Stop and immediately silence a note (regardless of release duration)
-
-``` swift
-public func silence(noteNumber: MIDINoteNumber) 
-```
-
-#### Parameters
-
-  - noteNumber: MIDI Note Number
-
-### `sustainPedal(pedalDown:)`
-
-Set the sustain pedal position
-
-``` swift
-public func sustainPedal(pedalDown: Bool) 
-```
-
-#### Parameters
-
-  - pedalDown: Is the pedal down?
+</dd>
+</dl>

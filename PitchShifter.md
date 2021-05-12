@@ -3,22 +3,12 @@
 Faust-based pitch shfiter
 
 ``` swift
-public class PitchShifter: Node, AudioUnitContainer, Toggleable 
+public class PitchShifter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,9 +19,9 @@ Initialize this pitchshifter node
 ``` swift
 public init(
         _ input: Node,
-        shift: AUValue = 0,
-        windowSize: AUValue = 1_024,
-        crossfade: AUValue = 512
+        shift: AUValue = shiftDef.defaultValue,
+        windowSize: AUValue = windowSizeDef.defaultValue,
+        crossfade: AUValue = crossfadeDef.defaultValue
         ) 
 ```
 
@@ -44,20 +34,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "pshf"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `shiftDef`
@@ -73,7 +63,7 @@ public static let shiftDef
 Pitch shift (in semitones)
 
 ``` swift
-@Parameter public var shift: AUValue
+@Parameter(shiftDef) public var shift: AUValue
 ```
 
 ### `windowSizeDef`
@@ -89,7 +79,7 @@ public static let windowSizeDef
 Window size (in samples)
 
 ``` swift
-@Parameter public var windowSize: AUValue
+@Parameter(windowSizeDef) public var windowSize: AUValue
 ```
 
 ### `crossfadeDef`
@@ -105,5 +95,5 @@ public static let crossfadeDef
 Crossfade (in samples)
 
 ``` swift
-@Parameter public var crossfade: AUValue
+@Parameter(crossfadeDef) public var crossfade: AUValue
 ```

@@ -3,22 +3,12 @@
 Dynamic range compressor from Faust
 
 ``` swift
-public class DynamicRangeCompressor: Node, AudioUnitContainer, Toggleable 
+public class DynamicRangeCompressor: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,10 +19,10 @@ Initialize this compressor node
 ``` swift
 public init(
         _ input: Node,
-        ratio: AUValue = 1,
-        threshold: AUValue = 0.0,
-        attackDuration: AUValue = 0.1,
-        releaseDuration: AUValue = 0.1
+        ratio: AUValue = ratioDef.defaultValue,
+        threshold: AUValue = thresholdDef.defaultValue,
+        attackDuration: AUValue = attackDurationDef.defaultValue,
+        releaseDuration: AUValue = releaseDurationDef.defaultValue
         ) 
 ```
 
@@ -46,20 +36,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "cpsr"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `ratioDef`
@@ -75,7 +65,7 @@ public static let ratioDef
 Ratio to compress with, a value \> 1 will compress
 
 ``` swift
-@Parameter public var ratio: AUValue
+@Parameter(ratioDef) public var ratio: AUValue
 ```
 
 ### `thresholdDef`
@@ -91,7 +81,7 @@ public static let thresholdDef
 Threshold (in dB) 0 = max
 
 ``` swift
-@Parameter public var threshold: AUValue
+@Parameter(thresholdDef) public var threshold: AUValue
 ```
 
 ### `attackDurationDef`
@@ -107,7 +97,7 @@ public static let attackDurationDef
 Attack duration
 
 ``` swift
-@Parameter public var attackDuration: AUValue
+@Parameter(attackDurationDef) public var attackDuration: AUValue
 ```
 
 ### `releaseDurationDef`
@@ -123,5 +113,5 @@ public static let releaseDurationDef
 Release Duration
 
 ``` swift
-@Parameter public var releaseDuration: AUValue
+@Parameter(releaseDurationDef) public var releaseDuration: AUValue
 ```

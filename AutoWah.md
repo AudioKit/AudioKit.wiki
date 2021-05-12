@@ -3,22 +3,12 @@
 An automatic wah effect, ported from Guitarix via Faust.
 
 ``` swift
-public class AutoWah: Node, AudioUnitContainer, Toggleable 
+public class AutoWah: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,9 +19,9 @@ Initialize this autoWah node
 ``` swift
 public init(
         _ input: Node,
-        wah: AUValue = 0.0,
-        mix: AUValue = 1.0,
-        amplitude: AUValue = 0.1
+        wah: AUValue = wahDef.defaultValue,
+        mix: AUValue = mixDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue
         ) 
 ```
 
@@ -44,20 +34,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "awah"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `wahDef`
@@ -73,7 +63,7 @@ public static let wahDef
 Wah Amount
 
 ``` swift
-@Parameter public var wah: AUValue
+@Parameter(wahDef) public var wah: AUValue
 ```
 
 ### `mixDef`
@@ -89,7 +79,7 @@ public static let mixDef
 Dry/Wet Mix
 
 ``` swift
-@Parameter public var mix: AUValue
+@Parameter(mixDef) public var mix: AUValue
 ```
 
 ### `amplitudeDef`
@@ -105,5 +95,5 @@ public static let amplitudeDef
 Overall level
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```

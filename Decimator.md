@@ -3,12 +3,12 @@
 AudioKit version of Apple's Decimator Audio Unit
 
 ``` swift
-open class Decimator: Node, Toggleable 
+public class Decimator: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,9 +19,9 @@ Initialize the decimator node
 ``` swift
 public init(
         _ input: Node,
-        decimation: AUValue = 50,
-        rounding: AUValue = 0,
-        finalMix: AUValue = 50) 
+        decimation: AUValue = decimationDef.defaultValue,
+        rounding: AUValue = roundingDef.defaultValue,
+        finalMix: AUValue = finalMixDef.defaultValue) 
 ```
 
 #### Parameters
@@ -33,12 +33,44 @@ public init(
 
 ## Properties
 
+### `connections`
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `decimationDef`
+
+Specification details for decimation
+
+``` swift
+public static let decimationDef 
+```
+
 ### `decimation`
 
 Decimation (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var decimation: AUValue
+@Parameter(decimationDef) public var decimation: AUValue
+```
+
+### `roundingDef`
+
+Specification details for rounding
+
+``` swift
+public static let roundingDef 
 ```
 
 ### `rounding`
@@ -46,7 +78,15 @@ Decimation (Percent) ranges from 0 to 100 (Default:​ 50)
 Rounding (Percent) ranges from 0 to 100 (Default:​ 0)
 
 ``` swift
-@Parameter public var rounding: AUValue
+@Parameter(roundingDef) public var rounding: AUValue
+```
+
+### `finalMixDef`
+
+Specification details for finalMix
+
+``` swift
+public static let finalMixDef 
 ```
 
 ### `finalMix`
@@ -54,7 +94,7 @@ Rounding (Percent) ranges from 0 to 100 (Default:​ 0)
 Final Mix (Percent) ranges from 0 to 100 (Default:​ 50)
 
 ``` swift
-@Parameter public var finalMix: AUValue
+@Parameter(finalMixDef) public var finalMix: AUValue
 ```
 
 ### `isStarted`

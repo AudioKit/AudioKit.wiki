@@ -7,22 +7,12 @@ with a width dependent on bandwidth. If gain is less than 1, a notch is
 formed around the center frequency.
 
 ``` swift
-public class EqualizerFilter: Node, AudioUnitContainer, Toggleable 
+public class EqualizerFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -33,9 +23,9 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        centerFrequency: AUValue = 1_000.0,
-        bandwidth: AUValue = 100.0,
-        gain: AUValue = 10.0
+        centerFrequency: AUValue = centerFrequencyDef.defaultValue,
+        bandwidth: AUValue = bandwidthDef.defaultValue,
+        gain: AUValue = gainDef.defaultValue
         ) 
 ```
 
@@ -48,20 +38,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "eqfl"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `centerFrequencyDef`
@@ -77,7 +67,7 @@ public static let centerFrequencyDef
 Center frequency. (in Hertz)
 
 ``` swift
-@Parameter public var centerFrequency: AUValue
+@Parameter(centerFrequencyDef) public var centerFrequency: AUValue
 ```
 
 ### `bandwidthDef`
@@ -93,7 +83,7 @@ public static let bandwidthDef
 The peak/notch bandwidth in Hertz
 
 ``` swift
-@Parameter public var bandwidth: AUValue
+@Parameter(bandwidthDef) public var bandwidth: AUValue
 ```
 
 ### `gainDef`
@@ -109,5 +99,5 @@ public static let gainDef
 The peak/notch gain
 
 ``` swift
-@Parameter public var gain: AUValue
+@Parameter(gainDef) public var gain: AUValue
 ```

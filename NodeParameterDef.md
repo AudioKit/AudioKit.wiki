@@ -8,7 +8,7 @@ public struct NodeParameterDef
 
 ## Initializers
 
-### `init(identifier:name:address:range:unit:flags:)`
+### `init(identifier:name:address:defaultValue:range:unit:flags:)`
 
 Initialize node parameter definition with all data
 
@@ -16,9 +16,10 @@ Initialize node parameter definition with all data
 public init(identifier: String,
                 name: String,
                 address: AUParameterAddress,
+                defaultValue: AUValue,
                 range: ClosedRange<AUValue>,
                 unit: AudioUnitParameterUnit,
-                flags: AudioUnitParameterOptions) 
+                flags: AudioUnitParameterOptions = .default) 
 ```
 
 #### Parameters
@@ -26,6 +27,7 @@ public init(identifier: String,
   - identifier: Unique ID
   - name: Name
   - address: Address
+  - defaultValue: Starting value
   - range: Value range
   - unit: Physical units
   - flags: Audio Unit Parameter options
@@ -54,6 +56,14 @@ Address
 
 ``` swift
 public var address: AUParameterAddress
+```
+
+### `defaultValue`
+
+Starting value if not set in initializer
+
+``` swift
+public var defaultValue: AUValue = 0.0
 ```
 
 ### `range`

@@ -18,6 +18,14 @@ public init()
 
 ## Properties
 
+### `connectionTreeDescription`
+
+Nice printout of all the node connections
+
+``` swift
+public var connectionTreeDescription: String 
+```
+
 ### `avEngine`
 
 Internal AVAudioEngine
@@ -128,14 +136,6 @@ public var outputDevice: Device?
 
 </dd>
 </dl>
-
-### `connectionTreeDescription`
-
-Nice printout of all the node connections
-
-``` swift
-public var connectionTreeDescription: String 
-```
 
 ## Methods
 

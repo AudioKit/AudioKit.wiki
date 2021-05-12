@@ -3,22 +3,12 @@
 Clips a signal to a predefined limit, in a "soft" manner, using one of three methods.
 
 ``` swift
-public class Clipper: Node, AudioUnitContainer, Toggleable 
+public class Clipper: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,7 +19,7 @@ Initialize this clipper node
 ``` swift
 public init(
         _ input: Node,
-        limit: AUValue = 1.0
+        limit: AUValue = limitDef.defaultValue
         ) 
 ```
 
@@ -40,20 +30,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "clip"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `limitDef`
@@ -69,5 +59,5 @@ public static let limitDef
 Threshold / limiting value.
 
 ``` swift
-@Parameter public var limit: AUValue
+@Parameter(limitDef) public var limit: AUValue
 ```

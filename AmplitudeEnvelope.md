@@ -3,22 +3,12 @@
 Triggerable classic ADSR envelope
 
 ``` swift
-public class AmplitudeEnvelope: Node, AudioUnitContainer, Toggleable 
+public class AmplitudeEnvelope: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,10 +19,10 @@ Initialize this envelope node
 ``` swift
 public init(
         _ input: Node,
-        attackDuration: AUValue = 0.1,
-        decayDuration: AUValue = 0.1,
-        sustainLevel: AUValue = 1.0,
-        releaseDuration: AUValue = 0.1
+        attackDuration: AUValue = attackDurationDef.defaultValue,
+        decayDuration: AUValue = decayDurationDef.defaultValue,
+        sustainLevel: AUValue = sustainLevelDef.defaultValue,
+        releaseDuration: AUValue = releaseDurationDef.defaultValue
         ) 
 ```
 
@@ -46,20 +36,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "adsr"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `attackDurationDef`
@@ -75,7 +65,7 @@ public static let attackDurationDef
 Attack time
 
 ``` swift
-@Parameter public var attackDuration: AUValue
+@Parameter(attackDurationDef) public var attackDuration: AUValue
 ```
 
 ### `decayDurationDef`
@@ -91,7 +81,7 @@ public static let decayDurationDef
 Decay time
 
 ``` swift
-@Parameter public var decayDuration: AUValue
+@Parameter(decayDurationDef) public var decayDuration: AUValue
 ```
 
 ### `sustainLevelDef`
@@ -107,7 +97,7 @@ public static let sustainLevelDef
 Sustain Level
 
 ``` swift
-@Parameter public var sustainLevel: AUValue
+@Parameter(sustainLevelDef) public var sustainLevel: AUValue
 ```
 
 ### `releaseDurationDef`
@@ -123,5 +113,5 @@ public static let releaseDurationDef
 Release time
 
 ``` swift
-@Parameter public var releaseDuration: AUValue
+@Parameter(releaseDurationDef) public var releaseDuration: AUValue
 ```

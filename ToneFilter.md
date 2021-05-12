@@ -3,22 +3,12 @@
 A first-order recursive low-pass filter with variable frequency response.
 
 ``` swift
-public class ToneFilter: Node, AudioUnitContainer, Toggleable 
+public class ToneFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,7 +19,7 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        halfPowerPoint: AUValue = 1_000.0
+        halfPowerPoint: AUValue = halfPowerPointDef.defaultValue
         ) 
 ```
 
@@ -40,20 +30,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "tone"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `halfPowerPointDef`
@@ -69,5 +59,5 @@ public static let halfPowerPointDef
 Response curve's half-power point, in Hertz. Half power is defined as peak power / root 2.
 
 ``` swift
-@Parameter public var halfPowerPoint: AUValue
+@Parameter(halfPowerPointDef) public var halfPowerPoint: AUValue
 ```

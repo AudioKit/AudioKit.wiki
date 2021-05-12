@@ -3,12 +3,12 @@
 AudioKit version of Apple's ParametricEQ Audio Unit
 
 ``` swift
-open class ParametricEQ: Node, Toggleable 
+public class ParametricEQ: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,42 +19,82 @@ Initialize the parametric eq node
 ``` swift
 public init(
         _ input: Node,
-        centerFreq: AUValue = 2000,
-        q: AUValue = 1.0,
-        gain: AUValue = 0) 
+        centerFreq: AUValue = centerFreqDef.defaultValue,
+        q: AUValue = qDef.defaultValue,
+        gain: AUValue = gainDef.defaultValue) 
 ```
 
 #### Parameters
 
   - input: Input node to process
-  - centerFreq: Center Freq (Hz) ranges from 20 to 22050 (Default: 2000)
-  - q: Q (Hz) ranges from 0.1 to 20 (Default: 1.0)
-  - gain: Gain (dB) ranges from -20 to 20 (Default: 0)
+  - centerFreq: Center Freq (Hertz) ranges from 20 to 22050 (Default: 2000)
+  - q: Q (Hertz) ranges from 0.1 to 20 (Default: 1.0)
+  - gain: Gain (decibels) ranges from -20 to 20 (Default: 0)
 
 ## Properties
 
-### `centerFreq`
+### `connections`
 
-Center Freq (Hz) ranges from 20 to 22050 (Default:​ 2000)
+Connected nodes
 
 ``` swift
-@Parameter public var centerFreq: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `centerFreqDef`
+
+Specification details for centerFreq
+
+``` swift
+public static let centerFreqDef 
+```
+
+### `centerFreq`
+
+Center Freq (Hertz) ranges from 20 to 22050 (Default:​ 2000)
+
+``` swift
+@Parameter(centerFreqDef) public var centerFreq: AUValue
+```
+
+### `qDef`
+
+Specification details for q
+
+``` swift
+public static let qDef 
 ```
 
 ### `q`
 
-Q (Hz) ranges from 0.1 to 20 (Default:​ 1.0)
+Q (Hertz) ranges from 0.1 to 20 (Default:​ 1.0)
 
 ``` swift
-@Parameter public var q: AUValue
+@Parameter(qDef) public var q: AUValue
+```
+
+### `gainDef`
+
+Specification details for gain
+
+``` swift
+public static let gainDef 
 ```
 
 ### `gain`
 
-Gain (dB) ranges from -20 to 20 (Default:​ 0)
+Gain (decibels) ranges from -20 to 20 (Default:​ 0)
 
 ``` swift
-@Parameter public var gain: AUValue
+@Parameter(gainDef) public var gain: AUValue
 ```
 
 ### `isStarted`

@@ -3,22 +3,12 @@
 Classic FM Synthesis audio generation.
 
 ``` swift
-public class FMOscillator: Node, AudioUnitContainer, Toggleable 
+public class FMOscillator: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -29,11 +19,11 @@ Initialize this oscillator node
 ``` swift
 public init(
         waveform: Table = Table(.sine),
-        baseFrequency: AUValue = 440.0,
-        carrierMultiplier: AUValue = 1.0,
-        modulatingMultiplier: AUValue = 1.0,
-        modulationIndex: AUValue = 1.0,
-        amplitude: AUValue = 1.0
+        baseFrequency: AUValue = baseFrequencyDef.defaultValue,
+        carrierMultiplier: AUValue = carrierMultiplierDef.defaultValue,
+        modulatingMultiplier: AUValue = modulatingMultiplierDef.defaultValue,
+        modulationIndex: AUValue = modulationIndexDef.defaultValue,
+        amplitude: AUValue = amplitudeDef.defaultValue
     ) 
 ```
 
@@ -48,20 +38,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "fosc"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `baseFrequencyDef`
@@ -77,7 +67,7 @@ public static let baseFrequencyDef
 In cycles per second, the common denominator for the carrier and modulating frequencies.
 
 ``` swift
-@Parameter public var baseFrequency: AUValue
+@Parameter(baseFrequencyDef) public var baseFrequency: AUValue
 ```
 
 ### `carrierMultiplierDef`
@@ -93,7 +83,7 @@ public static let carrierMultiplierDef
 This multiplied by the baseFrequency gives the carrier frequency.
 
 ``` swift
-@Parameter public var carrierMultiplier: AUValue
+@Parameter(carrierMultiplierDef) public var carrierMultiplier: AUValue
 ```
 
 ### `modulatingMultiplierDef`
@@ -109,7 +99,7 @@ public static let modulatingMultiplierDef
 This multiplied by the baseFrequency gives the modulating frequency.
 
 ``` swift
-@Parameter public var modulatingMultiplier: AUValue
+@Parameter(modulatingMultiplierDef) public var modulatingMultiplier: AUValue
 ```
 
 ### `modulationIndexDef`
@@ -125,7 +115,7 @@ public static let modulationIndexDef
 This multiplied by the modulating frequency gives the modulation amplitude.
 
 ``` swift
-@Parameter public var modulationIndex: AUValue
+@Parameter(modulationIndexDef) public var modulationIndex: AUValue
 ```
 
 ### `amplitudeDef`
@@ -141,5 +131,5 @@ public static let amplitudeDef
 Output Amplitude.
 
 ``` swift
-@Parameter public var amplitude: AUValue
+@Parameter(amplitudeDef) public var amplitude: AUValue
 ```

@@ -1,38 +1,37 @@
 # Node
 
-AudioKIt connection point
+Node in an audio graph.
 
 ``` swift
-open class Node 
+public protocol Node: AnyObject 
 ```
 
-## Initializers
+## Inheritance
 
-### `init(avAudioUnit:)`
+`AnyObject`
 
-Initialize the node from an AVAudioUnit
+## Default Implementations
+
+### `trigger()`
+
+Trigger the sound with current parameters
 
 ``` swift
-public init(avAudioUnit: AVAudioUnit) 
+public func trigger() 
+```
+
+### `trigger(note:velocity:)`
+
+Trigger the sound with a set of parameters
+
+``` swift
+public func trigger(note: MIDINoteNumber, velocity: MIDIVelocity = 127) 
 ```
 
 #### Parameters
 
-  - avAudioUnit: AVAudioUnit to initialize with
-
-### `init(avAudioNode:)`
-
-Initialize the node from an AVAudioNode
-
-``` swift
-public init(avAudioNode: AVAudioNode) 
-```
-
-#### Parameters
-
-  - avAudioNode: AVAudioNode to initialize with
-
-## Properties
+  - note: MIDI note number
+  - velocity: Amplitude or volume expressed as a MIDI Velocity 0-127
 
 ### `connectionTreeDescription`
 
@@ -42,40 +41,6 @@ Nice printout of all the node connections
 public var connectionTreeDescription: String 
 ```
 
-### `connections`
-
-Nodes providing input to this node.
-
-``` swift
-open var connections: [Node] = []
-```
-
-### `avAudioNode`
-
-The internal AVAudioEngine AVAudioNode
-
-``` swift
-open var avAudioNode: AVAudioNode
-```
-
-### `avAudioUnit`
-
-The internal AVAudioUnit, which is a subclass of AVAudioNode with more capabilities
-
-``` swift
-open var avAudioUnit: AVAudioUnit? 
-```
-
-### `avAudioUnitOrNode`
-
-Returns either the avAudioUnit or avAudioNode (prefers the avAudioUnit if it exists)
-
-``` swift
-open var avAudioUnitOrNode: AVAudioNode 
-```
-
-## Methods
-
 ### `reset()`
 
 Reset the internal state of the unit
@@ -83,4 +48,98 @@ Fixes issues such as https:​//github.com/AudioKit/AudioKit/issues/2046
 
 ``` swift
 public func reset() 
+```
+
+### `scheduleMIDIEvent(event:offset:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Schedule an event with an offset
+
+``` swift
+public func scheduleMIDIEvent(event: MIDIEvent, offset: UInt64 = 0) 
+```
+
+#### Parameters
+
+  - event: MIDI Event to schedule
+  - offset: Time in samples
+
+</dd>
+</dl>
+
+### `isStarted`
+
+Tells whether the node is processing (ie. started, playing, or active)
+
+``` swift
+public var isStarted: Bool 
+```
+
+### `start()`
+
+Start the node
+
+``` swift
+public func start() 
+```
+
+### `stop()`
+
+Stop the node
+
+``` swift
+public func stop() 
+```
+
+### `play()`
+
+Play the node
+
+``` swift
+public func play() 
+```
+
+### `bypass()`
+
+Bypass the node
+
+``` swift
+public func bypass() 
+```
+
+### `setupParameters()`
+
+Set up node parameters using reflection
+
+``` swift
+public func setupParameters() 
+```
+
+### `au`
+
+Audio Unit for AudioKit
+
+``` swift
+public var au: AudioKitAU 
+```
+
+## Requirements
+
+### connections
+
+Nodes providing audio input to this node.
+
+``` swift
+var connections: [Node] 
+```
+
+### avAudioNode
+
+Internal AVAudioEngine node.
+
+``` swift
+var avAudioNode: AVAudioNode 
 ```

@@ -13,6 +13,8 @@ public final class ThreadLockedAccessor<T>
 
 ### `init(wrappedValue:)`
 
+Initialize
+
 ``` swift
 public init(wrappedValue value: T) 
 ```
@@ -20,6 +22,8 @@ public init(wrappedValue value: T)
 ## Properties
 
 ### `wrappedValue`
+
+Wrapped value
 
 ``` swift
 public var wrappedValue: T 

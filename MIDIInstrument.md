@@ -8,7 +8,7 @@ A version of Instrument specifically targeted to instruments that
 should be triggerable via MIDI or sequenced with the sequencer.
 
 ``` swift
-open class MIDIInstrument: PolyphonicNode, MIDIListener, NamedNode 
+open class MIDIInstrument: Node, MIDIListener, NamedNode 
 ```
 
 </dd>
@@ -16,7 +16,7 @@ open class MIDIInstrument: PolyphonicNode, MIDIListener, NamedNode
 
 ## Inheritance
 
-[`PolyphonicNode`](./PolyphonicNode), [`MIDIListener`](./MIDIListener), [`NamedNode`](./NamedNode)
+[`MIDIListener`](./MIDIListener), [`NamedNode`](./NamedNode), [`Node`](./Node)
 
 ## Initializers
 
@@ -40,6 +40,36 @@ public init(midiInputName: String? = nil)
 </dl>
 
 ## Properties
+
+### `connections`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Connected nodes
+
+``` swift
+public var connections: [Node] 
+```
+
+</dd>
+</dl>
+
+### `avAudioNode`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+The internal AVAudioEngine AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode
+```
+
+</dd>
+</dl>
 
 ### `midiIn`
 

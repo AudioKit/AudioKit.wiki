@@ -1,17 +1,10 @@
 # ShakerType
 
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
 Type of shaker to use
 
 ``` swift
 public enum ShakerType: MIDIByte 
 ```
-
-</dd>
-</dl>
 
 ## Inheritance
 
@@ -21,24 +14,13 @@ public enum ShakerType: MIDIByte
 
 ### `maraca`
 
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
 Maraca
 
 ``` swift
 case maraca = 0
 ```
 
-</dd>
-</dl>
-
 ### `cabasa`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Cabasa
 
@@ -46,14 +28,7 @@ Cabasa
 case cabasa = 1
 ```
 
-</dd>
-</dl>
-
 ### `sekere`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Sekere
 
@@ -61,14 +36,7 @@ Sekere
 case sekere = 2
 ```
 
-</dd>
-</dl>
-
 ### `tambourine`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Tambourine
 
@@ -76,14 +44,7 @@ Tambourine
 case tambourine = 3
 ```
 
-</dd>
-</dl>
-
 ### `sleighBells`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Sleigh Bells
 
@@ -91,14 +52,7 @@ Sleigh Bells
 case sleighBells = 4
 ```
 
-</dd>
-</dl>
-
 ### `bambooChimes`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Bamboo Chimes
 
@@ -106,14 +60,7 @@ Bamboo Chimes
 case bambooChimes = 5
 ```
 
-</dd>
-</dl>
-
 ### `sandPaper`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Using sand paper
 
@@ -121,14 +68,7 @@ Using sand paper
 case sandPaper = 6
 ```
 
-</dd>
-</dl>
-
 ### `sodaCan`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Soda Can
 
@@ -136,14 +76,7 @@ Soda Can
 case sodaCan = 7
 ```
 
-</dd>
-</dl>
-
 ### `sticks`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Sticks falling
 
@@ -151,14 +84,7 @@ Sticks falling
 case sticks = 8
 ```
 
-</dd>
-</dl>
-
 ### `crunch`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Crunching sound
 
@@ -166,14 +92,7 @@ Crunching sound
 case crunch = 9
 ```
 
-</dd>
-</dl>
-
 ### `bigRocks`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Big rocks hitting each other
 
@@ -181,14 +100,7 @@ Big rocks hitting each other
 case bigRocks = 10
 ```
 
-</dd>
-</dl>
-
 ### `littleRocks`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Little rocks hitting each other
 
@@ -196,14 +108,7 @@ Little rocks hitting each other
 case littleRocks = 11
 ```
 
-</dd>
-</dl>
-
 ### `nextMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 NeXT Mug
 
@@ -211,14 +116,7 @@ NeXT Mug
 case nextMug = 12
 ```
 
-</dd>
-</dl>
-
 ### `pennyInMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 A penny rattling around a mug
 
@@ -226,14 +124,7 @@ A penny rattling around a mug
 case pennyInMug = 13
 ```
 
-</dd>
-</dl>
-
 ### `nickleInMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 A nickle rattling around a mug
 
@@ -241,14 +132,7 @@ A nickle rattling around a mug
 case nickleInMug = 14
 ```
 
-</dd>
-</dl>
-
 ### `dimeInMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 A dime rattling around a mug
 
@@ -256,14 +140,7 @@ A dime rattling around a mug
 case dimeInMug = 15
 ```
 
-</dd>
-</dl>
-
 ### `quarterInMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 A quarter rattling around a mug
 
@@ -271,14 +148,7 @@ A quarter rattling around a mug
 case quarterInMug = 16
 ```
 
-</dd>
-</dl>
-
 ### `francInMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 A Franc rattling around a mug
 
@@ -286,14 +156,7 @@ A Franc rattling around a mug
 case francInMug = 17
 ```
 
-</dd>
-</dl>
-
 ### `pesoInMug`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 A Peso rattling around a mug
 
@@ -301,14 +164,7 @@ A Peso rattling around a mug
 case pesoInMug = 18
 ```
 
-</dd>
-</dl>
-
 ### `guiro`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Guiro
 
@@ -316,14 +172,7 @@ Guiro
 case guiro = 19
 ```
 
-</dd>
-</dl>
-
 ### `wrench`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Wrench
 
@@ -331,14 +180,7 @@ Wrench
 case wrench = 20
 ```
 
-</dd>
-</dl>
-
 ### `waterDrops`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Water Droplets
 
@@ -346,20 +188,10 @@ Water Droplets
 case waterDrops = 21
 ```
 
-</dd>
-</dl>
-
 ### `tunedBambooChimes`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
 
 Tuned Bamboo Chimes
 
 ``` swift
 case tunedBambooChimes = 22
 ```
-
-</dd>
-</dl>

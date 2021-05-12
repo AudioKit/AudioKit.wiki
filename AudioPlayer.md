@@ -11,7 +11,7 @@ public class AudioPlayer: Node
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node), [`HasInternalConnections`](./HasInternalConnections)
 
 ## Initializers
 
@@ -57,6 +57,14 @@ Synonym for isPlaying
 public var isStarted: Bool 
 ```
 
+### `connections`
+
+Nodes providing input to this node.
+
+``` swift
+public var connections: [Node] 
+```
+
 ### `playerNode`
 
 The underlying player node
@@ -71,6 +79,14 @@ The output of the AudioPlayer and provides sample rate conversion if needed
 
 ``` swift
 public private(set) var mixerNode 
+```
+
+### `avAudioNode`
+
+The internal AVAudioEngine AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
 ```
 
 ### `volume`
@@ -353,3 +369,11 @@ public func load(buffer: AVAudioPCMBuffer)
 #### Parameters
 
   - buffer: Buffer to play
+
+### `makeInternalConnections()`
+
+called in the connection chain to attach the playerNode
+
+``` swift
+public func makeInternalConnections() 
+```

@@ -3,12 +3,12 @@
 AudioKit version of Apple's Delay Audio Unit
 
 ``` swift
-public class Delay: Node, Toggleable 
+public class Delay: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`Toggleable`](./Toggleable)
+[`Node`](./Node)
 
 ## Initializers
 
@@ -19,10 +19,10 @@ Initialize the delay node
 ``` swift
 public init(
         _ input: Node,
-        time: AUValue = 1,
-        feedback: AUValue = 50,
-        lowPassCutoff: AUValue = 15_000,
-        dryWetMix: AUValue = 50) 
+        time: AUValue = timeDef.defaultValue,
+        feedback: AUValue = feedbackDef.defaultValue,
+        lowPassCutoff: AUValue = lowPassCutoffDef.defaultValue,
+        dryWetMix: AUValue = dryWetMixDef.defaultValue) 
 ```
 
 #### Parameters
@@ -35,36 +35,84 @@ public init(
 
 ## Properties
 
-### `dryWetMix`
+### `connections`
 
-Dry wet mix
+Connected nodes
 
 ``` swift
-@Parameter public var dryWetMix: AUValue
+public var connections: [Node] 
+```
+
+### `avAudioNode`
+
+Underlying AVAudioNode
+
+``` swift
+public var avAudioNode: AVAudioNode 
+```
+
+### `dryWetMixDef`
+
+Specification details for dry wet mix
+
+``` swift
+public static let dryWetMixDef 
+```
+
+### `dryWetMix`
+
+Dry/wet mix. Should be a value between 0-1.
+
+``` swift
+@Parameter(dryWetMixDef) public var dryWetMix: AUValue
+```
+
+### `timeDef`
+
+Specification details for time
+
+``` swift
+public static let timeDef 
 ```
 
 ### `time`
 
-Delay time
+Delay time (in seconds) This value must not exceed the maximum delay time.
 
 ``` swift
-@Parameter public var time: AUValue
+@Parameter(timeDef) public var time: AUValue
+```
+
+### `feedbackDef`
+
+Specification details for feedback
+
+``` swift
+public static let feedbackDef 
 ```
 
 ### `feedback`
 
-Feedback
+Feedback amount. Should be a value between 0-1.
 
 ``` swift
-@Parameter public var feedback: AUValue
+@Parameter(feedbackDef) public var feedback: AUValue
+```
+
+### `lowPassCutoffDef`
+
+Specification details for lowPassCutoff
+
+``` swift
+public static let lowPassCutoffDef 
 ```
 
 ### `lowPassCutoff`
 
-Low-pass cutoff frequency
+Low-pass cutoff frequency Cutoff Frequency (Hertz) ranges from 10 to 200 (Default:​ 80)
 
 ``` swift
-@Parameter public var lowPassCutoff: AUValue
+@Parameter(lowPassCutoffDef) public var lowPassCutoff: AUValue
 ```
 
 ### `isStarted`

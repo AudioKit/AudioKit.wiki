@@ -4,22 +4,12 @@ When fed with a pulse train, it will generate a series of overlapping grains.
 Overlapping will occur when 1/freq \< dec, but there is no upper limit on the number of overlaps.
 
 ``` swift
-public class FormantFilter: Node, AudioUnitContainer, Toggleable 
+public class FormantFilter: Node 
 ```
 
 ## Inheritance
 
-[`Node`](./Node), [`AudioUnitContainer`](./AudioUnitContainer), [`Toggleable`](./Toggleable)
-
-## Nested Type Aliases
-
-### `AudioUnitType`
-
-Internal type of audio unit for this node
-
-``` swift
-public typealias AudioUnitType = InternalAU
-```
+[`Node`](./Node)
 
 ## Initializers
 
@@ -30,9 +20,9 @@ Initialize this filter node
 ``` swift
 public init(
         _ input: Node,
-        centerFrequency: AUValue = 1_000,
-        attackDuration: AUValue = 0.007,
-        decayDuration: AUValue = 0.04
+        centerFrequency: AUValue = centerFrequencyDef.defaultValue,
+        attackDuration: AUValue = attackDurationDef.defaultValue,
+        decayDuration: AUValue = decayDurationDef.defaultValue
         ) 
 ```
 
@@ -45,20 +35,20 @@ public init(
 
 ## Properties
 
-### `ComponentDescription`
+### `connections`
 
-Unique four-letter identifier "fofi"
+Connected nodes
 
 ``` swift
-public static let ComponentDescription 
+public var connections: [Node] 
 ```
 
-### `internalAU`
+### `avAudioNode`
 
-Internal audio unit
+Underlying AVAudioNode
 
 ``` swift
-public private(set) var internalAU: AudioUnitType?
+public var avAudioNode 
 ```
 
 ### `centerFrequencyDef`
@@ -74,7 +64,7 @@ public static let centerFrequencyDef
 Center frequency.
 
 ``` swift
-@Parameter public var centerFrequency: AUValue
+@Parameter(centerFrequencyDef) public var centerFrequency: AUValue
 ```
 
 ### `attackDurationDef`
@@ -90,7 +80,7 @@ public static let attackDurationDef
 Impulse response attack time (in seconds).
 
 ``` swift
-@Parameter public var attackDuration: AUValue
+@Parameter(attackDurationDef) public var attackDuration: AUValue
 ```
 
 ### `decayDurationDef`
@@ -106,5 +96,5 @@ public static let decayDurationDef
 Impulse reponse decay time (in seconds)
 
 ``` swift
-@Parameter public var decayDuration: AUValue
+@Parameter(decayDurationDef) public var decayDuration: AUValue
 ```
