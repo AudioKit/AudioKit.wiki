@@ -130,6 +130,14 @@ Trigger something within the audio unit
 public func trigger() 
 ```
 
+### `detrigger()`
+
+Turn off the the trigger for a gate
+
+``` swift
+public func detrigger() 
+```
+
 ### `setWavetable(_:index:)`
 
 Create an array of values to use as waveforms or other things inside an audio unit

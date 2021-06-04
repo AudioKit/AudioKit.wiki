@@ -2,14 +2,6 @@
 
 ## Methods
 
-### `value()`
-
-Get basic value as a double
-
-``` swift
-public func value() -> Double 
-```
-
 ### `mapped(from:to:)`
 
 Map the value to a new range

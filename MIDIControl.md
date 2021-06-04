@@ -733,3 +733,13 @@ Continuous Controller Number 45
 ``` swift
 case effectControl2Lsb = 45
 ```
+
+## Properties
+
+### `description`
+
+Printable String
+
+``` swift
+public var description: String 
+```

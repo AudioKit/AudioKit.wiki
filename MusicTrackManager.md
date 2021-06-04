@@ -165,18 +165,18 @@ public func setNodeOutput(_ node: AUNode)
 
   - node: Apple AUNode for output
 
-### `setLoopInfo(_:numberOfLoops:)`
+### `setLoopInfo(_:loopCount:)`
 
 Set loop info
 
 ``` swift
-public func setLoopInfo(_ duration: Duration, numberOfLoops: Int) 
+public func setLoopInfo(_ duration: Duration, loopCount: Int) 
 ```
 
 #### Parameters
 
   - duration: How long the loop will last, from the end of the track backwards
-  - numberOfLoops: how many times to loop. 0 is infinte
+  - loopCount: how many times to loop. 0 is infinte
 
 ### `setLength(_:)`
 

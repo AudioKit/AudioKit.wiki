@@ -28,7 +28,7 @@ public init()
 Create an AudioPlayer from file, optionally choosing to buffer it
 
 ``` swift
-public init?(file: AVAudioFile, buffered: Bool = false) 
+public init?(file: AVAudioFile, buffered: Bool? = nil) 
 ```
 
 ### `init?(url:buffered:)`
@@ -36,7 +36,7 @@ public init?(file: AVAudioFile, buffered: Bool = false)
 Create an AudioPlayer from URL, optionally choosing to buffer it
 
 ``` swift
-public convenience init?(url: URL, buffered: Bool = false) 
+public convenience init?(url: URL, buffered: Bool? = nil) 
 ```
 
 ### `init?(buffer:)`
@@ -281,6 +281,14 @@ Pauses audio player. Calling play() will resume from the paused time.
 public func pause() 
 ```
 
+### `resume()`
+
+Resumes audio player from paused time
+
+``` swift
+public func resume() 
+```
+
 ### `getCurrentTime()`
 
 Gets the accurate playhead time regardless of seeking and pausing
@@ -337,7 +345,7 @@ public func schedule(at when: AVAudioTime? = nil,
 Load file at a URL, optionally buffered
 
 ``` swift
-public func load(url: URL, buffered: Bool = false) throws 
+public func load(url: URL, buffered: Bool? = nil) throws 
 ```
 
 #### Parameters
@@ -350,7 +358,7 @@ public func load(url: URL, buffered: Bool = false) throws
 Load an AVAudioFIle, optionally buffered
 
 ``` swift
-public func load(file: AVAudioFile, buffered: Bool = false) throws 
+public func load(file: AVAudioFile, buffered: Bool? = nil) throws 
 ```
 
 #### Parameters

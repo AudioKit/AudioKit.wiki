@@ -23,6 +23,12 @@ public init(_ def: NodeParameterDef)
 
 ## Properties
 
+### `avAudioNode`
+
+``` swift
+public private(set) var avAudioNode: AVAudioNode!
+```
+
 ### `parameter`
 
 AU Parameter that this wraps
@@ -79,22 +85,13 @@ Value range
 public var range: ClosedRange<AUValue> 
 ```
 
-## Methods
-
-### `automate(events:startTime:)`
-
-Begin automation of the parameter.
+### `renderObserverToken`
 
 ``` swift
-public func automate(events: [AutomationEvent], startTime: AVAudioTime? = nil) 
+public var renderObserverToken: Int?
 ```
 
-If `startTime` is nil, the automation will be scheduled as soon as possible.
-
-#### Parameters
-
-  - events: automation curve
-  - startTime: optional time to start automation
+## Methods
 
 ### `ramp(to:duration:)`
 
@@ -102,14 +99,6 @@ Automate to a new value using a ramp.
 
 ``` swift
 public func ramp(to value: AUValue, duration: Float) 
-```
-
-### `stopAutomation()`
-
-Stop automation
-
-``` swift
-public func stopAutomation() 
 ```
 
 ### `recordAutomation(callback:)`
@@ -183,3 +172,26 @@ public func endTouch(value: AUValue? = nil)
 #### Parameters
 
   - value: Final value
+
+### `automate(events:startTime:)`
+
+Begin automation of the parameter.
+
+``` swift
+public func automate(events: [AutomationEvent], startTime: AVAudioTime? = nil) 
+```
+
+If `startTime` is nil, the automation will be scheduled as soon as possible.
+
+#### Parameters
+
+  - events: automation curve
+  - startTime: optional time to start automation
+
+### `stopAutomation()`
+
+Stop automation
+
+``` swift
+public func stopAutomation() 
+```

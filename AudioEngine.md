@@ -66,7 +66,7 @@ public var output: Node?
 Enumerate the list of available input devices.
 
 ``` swift
-public static var inputDevices: [Device]? 
+public static var inputDevices: [Device] 
 ```
 
 ### `outputDevices`
@@ -74,7 +74,7 @@ public static var inputDevices: [Device]?
 Enumerate the list of available output devices.
 
 ``` swift
-public static var outputDevices: [Device]? 
+public static var outputDevices: [Device] 
 ```
 
 ### `devices`
@@ -86,7 +86,7 @@ public static var outputDevices: [Device]?
 Enumerate the list of available devices.
 
 ``` swift
-public static var devices: [Device]? 
+public static var devices: [Device] 
 ```
 
 </dd>

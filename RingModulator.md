@@ -37,15 +37,11 @@ public init(
 
 ### `connections`
 
-Connected nodes
-
 ``` swift
 public var connections: [Node] 
 ```
 
 ### `avAudioNode`
-
-Underlying AVAudioNode
 
 ``` swift
 public var avAudioNode: AVAudioNode 

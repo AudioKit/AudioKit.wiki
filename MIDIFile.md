@@ -130,7 +130,7 @@ public var format: Int
 </dd>
 </dl>
 
-### `numberOfTracks`
+### `trackCount`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -139,7 +139,7 @@ public var format: Int
 Track count
 
 ``` swift
-public var numberOfTracks: Int 
+public var trackCount: Int 
 ```
 
 </dd>

@@ -7,7 +7,7 @@
 A container for the values that define a MIDI event
 
 ``` swift
-public struct MIDIEvent: MIDIMessage 
+public struct MIDIEvent: MIDIMessage, Equatable 
 ```
 
 </dd>
@@ -15,7 +15,7 @@ public struct MIDIEvent: MIDIMessage
 
 ## Inheritance
 
-[`MIDIMessage`](./MIDIMessage)
+`Equatable`, [`MIDIMessage`](./MIDIMessage)
 
 ## Initializers
 
@@ -53,6 +53,7 @@ public init(data: [MIDIByte], timeStamp: MIDITimeStamp? = nil)
 #### Parameters
 
   - data: \[MIDIByte\] bluetooth packet
+  - timeStamp: MIDI Timestamp
 
 </dd>
 </dl>
@@ -66,9 +67,7 @@ public init(data: [MIDIByte], timeStamp: MIDITimeStamp? = nil)
 Create note on event
 
 ``` swift
-public init(noteOn noteNumber: MIDINoteNumber,
-                velocity: MIDIVelocity,
-                channel: MIDIChannel) 
+public init(noteOn noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -89,9 +88,7 @@ public init(noteOn noteNumber: MIDINoteNumber,
 Create note off event
 
 ``` swift
-public init(noteOff noteNumber: MIDINoteNumber,
-                velocity: MIDIVelocity,
-                channel: MIDIChannel) 
+public init(noteOff noteNumber: MIDINoteNumber, velocity: MIDIVelocity, channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -112,8 +109,7 @@ public init(noteOff noteNumber: MIDINoteNumber,
 Create program change event
 
 ``` swift
-public init(programChange data: MIDIByte,
-                channel: MIDIChannel) 
+public init(programChange data: MIDIByte, channel: MIDIChannel) 
 ```
 
 #### Parameters
@@ -133,9 +129,7 @@ public init(programChange data: MIDIByte,
 Create controller event
 
 ``` swift
-public init(controllerChange controller: MIDIByte,
-                value: MIDIByte,
-                channel: MIDIChannel) 
+public init(controllerChange controller: MIDIByte, value: MIDIByte, channel: MIDIChannel) 
 ```
 
 #### Parameters

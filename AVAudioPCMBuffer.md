@@ -28,7 +28,74 @@ Hash useful for testing
 public var md5: String 
 ```
 
+### `isSilent`
+
+``` swift
+public var isSilent: Bool 
+```
+
 ## Methods
+
+### `audition()`
+
+Audition the buffer. Especially useful in AudioKit testing
+
+``` swift
+public func audition() 
+```
+
+### `toFloatChannelData()`
+
+Returns audio data as an `Array` of `Float` Arrays.
+
+``` swift
+public func toFloatChannelData() -> FloatChannelData? 
+```
+
+If stereo:
+
+  - `floatChannelData?[0]` will contain an Array of left channel samples as `Float`
+
+  - `floatChannelData?[1]` will contains an Array of right channel samples as `Float`
+
+### `peak()`
+
+Find peak in the buffer
+
+``` swift
+public func peak() -> Peak? 
+```
+
+#### Returns
+
+A Peak struct containing the time, frame position and peak amplitude
+
+### `normalize()`
+
+``` swift
+public func normalize() -> AVAudioPCMBuffer? 
+```
+
+  - Returns: A normalized buffer
+
+### `reverse()`
+
+``` swift
+public func reverse() -> AVAudioPCMBuffer? 
+```
+
+  - Returns: A reversed buffer
+
+### `fade(inTime:outTime:linearRamp:)`
+
+``` swift
+public func fade(inTime: Double,
+                     outTime: Double,
+                     linearRamp: Bool = false) -> AVAudioPCMBuffer? 
+```
+
+  - Returns: A new buffer from this one that has fades applied to it. Pass 0 for either parameter
+    if you only want one of them. The ramp is exponential by default.
 
 ### `append(_:)`
 
@@ -128,64 +195,3 @@ public func extract(from startTime: TimeInterval,
 #### Returns
 
 A new edited AVAudioPCMBuffer
-
-### `toFloatChannelData()`
-
-Returns audio data as an `Array` of `Float` Arrays.
-
-``` swift
-public func toFloatChannelData() -> FloatChannelData? 
-```
-
-If stereo:
-
-  - `floatChannelData?[0]` will contain an Array of left channel samples as `Float`
-
-  - `floatChannelData?[1]` will contains an Array of right channel samples as `Float`
-
-### `peak()`
-
-Find peak in the buffer
-
-``` swift
-public func peak() -> Peak? 
-```
-
-#### Returns
-
-A Peak struct containing the time, frame position and peak amplitude
-
-### `normalize()`
-
-``` swift
-public func normalize() -> AVAudioPCMBuffer? 
-```
-
-  - Returns: A normalized buffer
-
-### `reverse()`
-
-``` swift
-public func reverse() -> AVAudioPCMBuffer? 
-```
-
-  - Returns: A reversed buffer
-
-### `fade(inTime:outTime:linearRamp:)`
-
-``` swift
-public func fade(inTime: Double,
-                     outTime: Double,
-                     linearRamp: Bool = false) -> AVAudioPCMBuffer? 
-```
-
-  - Returns: A new buffer from this one that has fades applied to it. Pass 0 for either parameter
-    if you only want one of them. The ramp is exponential by default.
-
-### `audition()`
-
-Audition the buffer. Especially useful in AudioKit testing
-
-``` swift
-public func audition() 
-```

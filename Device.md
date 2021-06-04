@@ -74,20 +74,20 @@ The human-readable name for the device.
 public private(set) var name: String
 ```
 
-### `nInputChannels`
+### `inputChannelCount`
 
 Number of input channels
 
 ``` swift
-public private(set) var nInputChannels: Int?
+public private(set) var inputChannelCount: Int?
 ```
 
-### `nOutputChannels`
+### `outputChannelCount`
 
 Number of output channels
 
 ``` swift
-public private(set) var nOutputChannels: Int?
+public private(set) var outputChannelCount: Int?
 ```
 
 ### `deviceID`

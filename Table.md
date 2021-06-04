@@ -314,19 +314,19 @@ compare self with t, return mean-squared distance.
 public func msd(t: Table) -> Element 
 ```
 
-### `createInterpolatedTables(inputTables:numberOfDesiredTables:)`
+### `createInterpolatedTables(inputTables:desiredTableCount:)`
 
 Create an array of a specified number of tables by interpolating between the inputted array of tables
 Parameters:​
 
 ``` swift
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    public class func createInterpolatedTables(inputTables: [Table], numberOfDesiredTables: Int = 256) -> [Table] 
+    public class func createInterpolatedTables(inputTables: [Table], desiredTableCount: Int = 256) -> [Table] 
 ```
 
   - inputTables: tables to be interpolated between
 
-  - numberOfDesiredTables: total number of tables in resulting array
+  - desiredTableCount: total number of tables in resulting array
 
 ### `downSampleTables(inputTables:to:)`
 
@@ -365,7 +365,7 @@ Creates an array of tables from a url to an audio file
 
 ``` swift
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    public class func createWavetableArray(_ url: URL, tableLength: Int = 2_048) -> [Table]? 
+    public class func createWavetableArray(_ url: URL, tableLength: Int = 2_048) -> [Table] 
 ```
 
 Parameters:

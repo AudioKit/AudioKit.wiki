@@ -222,18 +222,18 @@ Disable looping for all tracks
 public func disableLooping() 
 ```
 
-### `setLoopInfo(_:numberOfLoops:)`
+### `setLoopInfo(_:loopCount:)`
 
 Set looping duration and count for all tracks
 
 ``` swift
-public func setLoopInfo(_ duration: Duration, numberOfLoops: Int) 
+public func setLoopInfo(_ duration: Duration, loopCount: Int) 
 ```
 
 #### Parameters
 
   - duration: Duration of the loop in beats
-  - numberOfLoops: The number of time to repeat
+  - loopCount: The number of time to repeat
 
 ### `setLength(_:)`
 

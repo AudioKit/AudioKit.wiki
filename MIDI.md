@@ -92,6 +92,66 @@ public var destinationNames: [String]
 </dd>
 </dl>
 
+### `virtualInputUIDs`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Array of virtual input ids
+
+``` swift
+public var virtualInputUIDs: [MIDIUniqueID] 
+```
+
+</dd>
+</dl>
+
+### `virtualInputNames`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Array of virtual input names
+
+``` swift
+public var virtualInputNames: [String] 
+```
+
+</dd>
+</dl>
+
+### `virtualOutputUIDs`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Array of virtual output ids
+
+``` swift
+public var virtualOutputUIDs: [MIDIUniqueID] 
+```
+
+</dd>
+</dl>
+
+### `virtualOutputNames`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Array of virtual output names
+
+``` swift
+public var virtualOutputNames: [String] 
+```
+
+</dd>
+</dl>
+
 ### `sharedInstance`
 
 <dl>
@@ -252,6 +312,36 @@ Inputs
 
 ``` swift
 public var inputInfos: [EndpointInfo] 
+```
+
+</dd>
+</dl>
+
+### `virtualOutputInfos`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Virtual Outputs
+
+``` swift
+public var virtualOutputInfos: [EndpointInfo] 
+```
+
+</dd>
+</dl>
+
+### `virtualInputInfos`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Virtual Inputs
+
+``` swift
+public var virtualInputInfos: [EndpointInfo] 
 ```
 
 </dd>
@@ -967,7 +1057,7 @@ public func sendMessageWithTime(_ data: [MIDIByte],
 </dd>
 </dl>
 
-### `createVirtualPorts(numberOfPort:_:names:)`
+### `createVirtualPorts(count:inputPortIDs:outputPortIDs:inputPortNames:outputPortNames:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -976,43 +1066,67 @@ public func sendMessageWithTime(_ data: [MIDIByte],
 Create set of virtual input and output MIDI ports
 
 ``` swift
-public func createVirtualPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
+public func createVirtualPorts(count: Int = 1,
+                                   inputPortIDs: [Int32]? = nil,
+                                   outputPortIDs: [Int32]? = nil,
+                                   inputPortNames: [String]? = nil,
+                                   outputPortNames: [String]? = nil) 
 ```
+
+#### Parameters
+
+  - count: Number of ports to create (default: 1 Virtual Input and 1 Virtual Output)
+  - inputPortIDs: Optional list of UIDs for the input port(s) (otherwise they are automatically generated)
+  - outputPortIDs: Optional list of UIDs for the output port(s) (otherwise they are automatically generated)
+  - inputPortNames: Optional list of names for the input port(s) (otherwise they are automatically generated)
+  - outputPortNames: Optional list of names for the output port(s) (otherwise they are automatically generated)
 
 </dd>
 </dl>
 
-### `createVirtualInputPorts(numberOfPort:_:names:)`
+### `createVirtualInputPorts(count:uniqueIDs:names:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Create virtual MIDI input ports
+Create virtual MIDI input ports (ports sending to AudioKit)
 
 ``` swift
-public func createVirtualInputPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
+public func createVirtualInputPorts(count: Int = 1, uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
 ```
+
+#### Parameters
+
+  - count: Number of ports to create (default: 1)
+  - uniqueIDs: Optional list of IDs (otherwise they are automatically generated)
+  - names: Optional list of names (otherwise they are automatically generated)
 
 </dd>
 </dl>
 
-### `createVirtualOutputPorts(numberOfPort:_:names:)`
+### `createVirtualOutputPorts(count:uniqueIDs:names:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Create virtual MIDI output ports
+Create virtual MIDI output ports (ports sending from AudioKit)
 
 ``` swift
-public func createVirtualOutputPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
+public func createVirtualOutputPorts(count: Int = 1, uniqueIDs: [Int32]? = nil, names: [String]? = nil) 
 ```
+
+#### Parameters
+
+  - count: Number of ports to create (default: 1)
+  - uniqueIDs: Optional list of IDs (otherwise they are automatically generated)
+  - names: Optional list of names (otherwise they are automatically generated)
 
 </dd>
 </dl>
 
-### `destroyVirtualPorts()`
+### `destroyAllVirtualPorts()`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -1021,13 +1135,13 @@ public func createVirtualOutputPorts(numberOfPort: Int = 1, _ uniqueIDs: [Int32]
 Discard all virtual ports
 
 ``` swift
-public func destroyVirtualPorts() 
+public func destroyAllVirtualPorts() 
 ```
 
 </dd>
 </dl>
 
-### `destroyVirtualInputPort()`
+### `destroyAllVirtualInputPorts()`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -1036,7 +1150,7 @@ public func destroyVirtualPorts()
 Closes the virtual input ports, if created one already.
 
 ``` swift
-@discardableResult public func destroyVirtualInputPort() -> Bool 
+@discardableResult public func destroyAllVirtualInputPorts() -> Bool 
 ```
 
 #### Returns
@@ -1046,7 +1160,7 @@ Returns true if virtual inputs closed.
 </dd>
 </dl>
 
-### `destroyVirtualOutputPort()`
+### `destroyAllVirtualOutputPorts()`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -1055,7 +1169,7 @@ Returns true if virtual inputs closed.
 Closes the virtual output ports, if created one already.
 
 ``` swift
-@discardableResult public func destroyVirtualOutputPort() -> Bool 
+@discardableResult public func destroyAllVirtualOutputPorts() -> Bool 
 ```
 
 #### Returns
