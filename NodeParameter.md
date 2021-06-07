@@ -93,12 +93,12 @@ public var renderObserverToken: Int?
 
 ## Methods
 
-### `ramp(to:duration:)`
+### `ramp(to:duration:delay:)`
 
 Automate to a new value using a ramp.
 
 ``` swift
-public func ramp(to value: AUValue, duration: Float) 
+public func ramp(to value: AUValue, duration: Float, delay: Float = 0) 
 ```
 
 ### `recordAutomation(callback:)`
@@ -195,3 +195,17 @@ Stop automation
 ``` swift
 public func stopAutomation() 
 ```
+
+### `ramp(from:to:duration:)`
+
+Ramp from a source value (which is ramped to over 20ms) to a target value
+
+``` swift
+public func ramp(from start: AUValue, to target: AUValue, duration: Float) 
+```
+
+#### Parameters
+
+  - start: initial value
+  - target: destination value
+  - duration: duration to ramp to the target value in seconds

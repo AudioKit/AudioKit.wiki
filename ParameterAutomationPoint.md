@@ -7,9 +7,7 @@
 Initialize with value, time, and duration
 
 ``` swift
-init(targetValue: AUValue,
-         startTime: Float,
-         rampDuration: Float) 
+init(targetValue: AUValue, startTime: Float, rampDuration: Float) 
 ```
 
 #### Parameters

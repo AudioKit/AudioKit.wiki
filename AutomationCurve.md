@@ -50,8 +50,7 @@ Returns a new piecewise-linear automation curve which can be handed off to the a
 for efficient processing.
 
 ``` swift
-public func evaluate(initialValue: AUValue,
-                         resolution: Float) -> [AutomationEvent] 
+public func evaluate(initialValue: AUValue, resolution: Float) -> [AutomationEvent] 
 ```
 
 #### Parameters
