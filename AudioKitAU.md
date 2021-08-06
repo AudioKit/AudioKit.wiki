@@ -32,6 +32,24 @@ error
 
 ## Properties
 
+### `supportedLeftChannelCount`
+
+``` swift
+public var supportedLeftChannelCount: NSNumber = 2
+```
+
+### `supportedRightChannelCount`
+
+``` swift
+public var supportedRightChannelCount: NSNumber = 2
+```
+
+### `channelCapabilities`
+
+``` swift
+override public var channelCapabilities: [NSNumber]? 
+```
+
 ### `inputBusses`
 
 Input busses

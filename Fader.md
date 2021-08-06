@@ -45,7 +45,7 @@ public var avAudioNode
 
 ### `gain`
 
-Amplification Factor, from 0 ... 4
+Amplification Factor
 
 ``` swift
 open var gain: AUValue = 1 
@@ -93,7 +93,7 @@ Right Channel Amplification Factor
 
 ### `dB`
 
-Amplification Factor in db
+Amplification Factor in db - 0 is unity (gain = 1.0)
 
 ``` swift
 public var dB: AUValue 

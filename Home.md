@@ -184,6 +184,7 @@
     Local maximum containing the time, frame position and  amplitude
   - [FormatConverter.Options](./FormatConverter_Options):
     The conversion options, leave any property nil to adopt the value of the input file
+    bitRate assumes a stereo bit rate and the converter will half it for mono
   - [AudioUnitPropertyListener](./AudioUnitPropertyListener):
     Listener to properties in an audio unit
   - [Device](./Device):

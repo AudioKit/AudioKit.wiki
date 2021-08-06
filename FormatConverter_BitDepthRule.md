@@ -11,7 +11,7 @@ public enum BitDepthRule
 
 ### `lessThanOrEqual`
 
-For example:​ don't allow upsampling to 24bit if the src is 16
+Don't allow upsampling to 24bit if the src is 16
 
 ``` swift
 case lessThanOrEqual

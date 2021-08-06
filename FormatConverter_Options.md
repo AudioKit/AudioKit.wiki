@@ -1,6 +1,7 @@
 # FormatConverter.Options
 
 The conversion options, leave any property nil to adopt the value of the input file
+bitRate assumes a stereo bit rate and the converter will half it for mono
 
 ``` swift
 public struct Options 
@@ -9,8 +10,6 @@ public struct Options
 ## Initializers
 
 ### `init()`
-
-Empty Initializer
 
 ``` swift
 public init() 
@@ -63,7 +62,7 @@ public init?(pcmFormat: String,
 
 ### `format`
 
-Audio Format asw a string
+Audio Format as a string
 
 ``` swift
 public var format: String?

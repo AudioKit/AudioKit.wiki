@@ -31,6 +31,7 @@ public convenience init(_ inputs: Node..., name: String? = nil)
 #### Parameters
 
   - inputs: A variadic list of Nodes
+  - name: Optional name of the mixer
 
 ### `init(_:name:)`
 
@@ -43,6 +44,7 @@ public convenience init(_ inputs: [Node], name: String? = nil)
 #### Parameters
 
   - inputs: An array of Nodes
+  - name: Optional name of the mixer
 
 ## Properties
 

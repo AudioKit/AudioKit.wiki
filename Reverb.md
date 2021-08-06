@@ -61,6 +61,38 @@ public var isStarted = true
 
 ## Methods
 
+### `start()`
+
+Start the node
+
+``` swift
+public func start() 
+```
+
+### `stop()`
+
+Stop the node
+
+``` swift
+public func stop() 
+```
+
+### `play()`
+
+Play the node
+
+``` swift
+public func play() 
+```
+
+### `bypass()`
+
+Bypass the node
+
+``` swift
+public func bypass() 
+```
+
 ### `loadFactoryPreset(_:)`
 
 Load an Apple Factory Preset

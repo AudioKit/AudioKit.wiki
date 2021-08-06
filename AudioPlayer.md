@@ -188,6 +188,14 @@ The buffer to use with the player. This can be set while the player is playing
 public var buffer: AVAudioPCMBuffer? 
 ```
 
+### `isEditTimeEnabled`
+
+Boolean that determines whether the edit time is enabled (default:​ true)
+
+``` swift
+public var isEditTimeEnabled: Bool 
+```
+
 ### `editStartTime`
 
 Get or set the edit start time of the player.
@@ -353,18 +361,21 @@ public func load(url: URL, buffered: Bool? = nil) throws
   - url: URL of the audio file
   - buffered: Boolean of whether you want the audio buffered
 
-### `load(file:buffered:)`
+### `load(file:buffered:preserveEditTime:)`
 
 Load an AVAudioFIle, optionally buffered
 
 ``` swift
-public func load(file: AVAudioFile, buffered: Bool? = nil) throws 
+public func load(file: AVAudioFile,
+                     buffered: Bool? = nil,
+                     preserveEditTime: Bool = false) throws 
 ```
 
 #### Parameters
 
   - file: File to play
   - buffered: Boolean of whether you want the audio buffered
+  - preserveEditTime: Boolean - keep the previous edit time region? (default: false)
 
 ### `load(buffer:)`
 

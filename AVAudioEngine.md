@@ -17,7 +17,7 @@ for capturing effects tails.
 ``` swift
 @available(iOS 11.0, macOS 10.13, tvOS 11.0, *)
     public func render(to audioFile: AVAudioFile,
-                       maximumFrameCount: AVAudioFrameCount = 4_096,
+                       maximumFrameCount: AVAudioFrameCount = 4096,
                        duration: Double,
                        renderUntilSilent: Bool = false,
                        silenceThreshold: Float = 0.00005,

@@ -8,15 +8,17 @@ public class FormatConverter
 
 ``` swift
 let options = FormatConverter.Options()
-// any options left nil will assume the value of the input file
+
+// any options left nil will adopt the value of the input file
 options.format = "wav"
 options.sampleRate = 48000
 options.bitDepth = 24
 
 let converter = FormatConverter(inputURL: oldURL, outputURL: newURL, options: options)
+
 converter.start { error in
-// check to see if error isn't nil, otherwise you're good
-})
+   // the error will be nil on success
+}
 ```
 
 ## Nested Type Aliases
@@ -77,6 +79,12 @@ Formats that this class can write
 
 ``` swift
 public static let outputFormats = ["wav", "aif", "caf", "m4a"]
+```
+
+### `defaultOutputFormat`
+
+``` swift
+public static let defaultOutputFormat = "wav"
 ```
 
 ### `inputFormats`

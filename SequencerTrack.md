@@ -143,10 +143,23 @@ public var currentPosition: Double
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Sequence
+Sequence on this track
 
 ``` swift
 public var sequence 
+```
+
+</dd>
+</dl>
+
+### `renderObserver`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+``` swift
+public var renderObserver: AURenderObserver?
 ```
 
 </dd>
