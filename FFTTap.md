@@ -22,18 +22,22 @@ public typealias Handler = ([Float]) -> Void
 
 ## Initializers
 
-### `init(_:bufferSize:handler:)`
+### `init(_:bufferSize:fftValidBinCount:handler:)`
 
 Initialize the FFT Tap
 
 ``` swift
-public init(_ input: Node, bufferSize: UInt32 = 4_096, handler: @escaping Handler) 
+public init(_ input: Node,
+                bufferSize: UInt32 = 4096,
+                fftValidBinCount: FFTValidBinCount? = nil,
+                handler: @escaping Handler) 
 ```
 
 #### Parameters
 
   - input: Node to analyze
   - bufferSize: Size of buffer to analyze
+  - fftValidBinNumber: Valid fft bin count to return
   - handler: Callback to call when FFT is calculated
 
 ## Properties

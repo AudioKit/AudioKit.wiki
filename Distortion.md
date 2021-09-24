@@ -245,7 +245,7 @@ public static let linearTermDef
 
 ### `linearTerm`
 
-Linear Term (Percent) ranges from 0 to 100 (Default:​ 50)
+Linear Term (Percent) ranges from 0 to 1 (Default:​ 0.5)
 
 ``` swift
 @Parameter(linearTermDef) public var linearTerm: AUValue
@@ -261,7 +261,7 @@ public static let squaredTermDef
 
 ### `squaredTerm`
 
-Squared Term (Percent) ranges from 0 to 100 (Default:​ 50)
+Squared Term (Percent) ranges from 0 to 20 (Default:​ 10)
 
 ``` swift
 @Parameter(squaredTermDef) public var squaredTerm: AUValue
@@ -277,7 +277,7 @@ public static let cubicTermDef
 
 ### `cubicTerm`
 
-Cubic Term (Percent) ranges from 0 to 100 (Default:​ 50)
+Cubic Term (Percent) ranges from 0 to 20 (Default:​ 10)
 
 ``` swift
 @Parameter(cubicTermDef) public var cubicTerm: AUValue

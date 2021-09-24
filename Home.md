@@ -180,6 +180,8 @@
     Tyep of analysis
   - [StereoMode](./StereoMode):
     How to deal with stereo signals
+  - [FFTValidBinCount](./FFTValidBinCount):
+    Valid results of 2^n where n is an integer
   - [AVAudioPCMBuffer.Peak](./AVAudioPCMBuffer_Peak):
     Local maximum containing the time, frame position and  amplitude
   - [FormatConverter.Options](./FormatConverter_Options):
@@ -350,6 +352,7 @@
   - [Bool](./Bool)
   - [CGFloat](./CGFloat)
   - [ClosedRange](./ClosedRange)
+  - [DSPSplitComplex](./DSPSplitComplex)
   - [Double](./Double)
   - [Int](./Int)
   - [MIDIByte](./MIDIByte)

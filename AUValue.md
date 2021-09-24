@@ -2,18 +2,6 @@
 
 ## Methods
 
-### `toAUValue()`
-
-Conver to AUValue
-
-``` swift
-public func toAUValue() -> AUValue 
-```
-
-#### Returns
-
-Value of type AUValue
-
 ### `normalized(from:taper:)`
 
 Return a value on \[minimum, maximum\] to a \[0, 1\] range, according to a taper
@@ -63,3 +51,15 @@ public func frequencyToMIDINote(_ aRef: AUValue = 440.0) -> AUValue
 #### Parameters
 
   - aRef: Reference frequency of A Note (Default: 440Hz)
+
+### `toAUValue()`
+
+Conver to AUValue
+
+``` swift
+public func toAUValue() -> AUValue 
+```
+
+#### Returns
+
+Value of type AUValue
