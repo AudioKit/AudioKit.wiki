@@ -70,7 +70,7 @@ public var avAudioNode: AVAudioNode
 ### `tuning`
 
 Tuning amount in semitones, from -24.0 to 24.0, Default:​ 0.0
-Doesn't transpose by playing another note (and the accoring zone and layer)
+Doesn't transpose by playing another note (and the according zone and layer)
 but bends the sound up and down like tuning.
 
 ``` swift
@@ -159,7 +159,7 @@ Handy to set multi-sampled instruments or a drum kit...
 ### `loadPath(_:)`
 
 Load a file path. The sampler can be configured by loading
-instruments from different types of files such as an aupreset, a DLS or SF2 sound bank,
+instruments from different types of files such as an aupreset,
 an EXS24 instrument, a single audio file, or an array of audio files.
 
 ``` swift
@@ -188,7 +188,7 @@ half speed (1 octave lower) and so on
 
   - noteNumber: MIDI Note Number to play
   - velocity: MIDI Velocity
-  - channel: MIDI Channnel
+  - channel: MIDI Channel
 
 ### `stop(noteNumber:channel:)`
 
@@ -201,11 +201,11 @@ open func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0)
 #### Parameters
 
   - noteNumber: MIDI Note Number to stop
-  - channel: MIDI Channnel
+  - channel: MIDI Channel
 
 ### `loadSoundFont(_:preset:bank:in:)`
 
-Load a Bank from a SoundFont SF2 sample data file
+Load a Bank from a SoundFont SF2 sample data file or a DLS file
 
 ``` swift
 public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bundle = .main) throws 
@@ -213,14 +213,14 @@ public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bun
 
 #### Parameters
 
-  - file: Name of the SoundFont SF2 file without the .sf2 extension
+  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
   - preset: Number of the program to use
   - bank: Number of the bank to use
   - bundle: The bundle from which to load the file. Defaults to main bundle.
 
 ### `loadMelodicSoundFont(_:preset:in:)`
 
-Load a Melodic SoundFont SF2 sample data file
+Load a Melodic SoundFont SF2 sample data file or a DLS file
 
 ``` swift
 public func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle = .main) throws 
@@ -228,13 +228,13 @@ public func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle 
 
 #### Parameters
 
-  - file: Name of the SoundFont SF2 file without the .sf2 extension
+  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
   - preset: Number of the program to use
   - bundle: The bundle from which to load the file. Defaults to main bundle.
 
 ### `loadPercussiveSoundFont(_:preset:in:)`
 
-Load a Percussive SoundFont SF2 sample data file
+Load a Percussive SoundFont SF2 sample data file or a DLS file
 
 ``` swift
 public func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: Bundle = .main) throws 
@@ -242,7 +242,7 @@ public func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: 
 
 #### Parameters
 
-  - file: Name of the SoundFont SF2 file without the .sf2 extension
+  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
   - preset: Number of the program to use
   - bundle: The bundle from which to load the file. Defaults to main bundle.
 

@@ -61,7 +61,7 @@ public static let dryWetMixDef
 
 ### `dryWetMix`
 
-Dry/wet mix. Should be a value between 0-1.
+Dry/wet mix. Should be a value between 0-100.
 
 ``` swift
 @Parameter(dryWetMixDef) public var dryWetMix: AUValue

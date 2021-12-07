@@ -526,3 +526,21 @@ Next quantized beat
 ``` swift
 public func nextQuantizedPosition(quantizationInBeats: Double) -> Duration 
 ```
+
+### `hostTime(forBeats:)`
+
+Returns the host time that will be (or was) played at the specified beat.
+This function is valid only if the music player is playing.
+
+``` swift
+public func hostTime(forBeats inBeats: AVMusicTimeStamp) throws -> UInt64 
+```
+
+### `beats(forHostTime:)`
+
+Returns the beat that will be (or was) played at the specified host time.
+This function is valid only if the music player is playing.
+
+``` swift
+public func beats(forHostTime inHostTime: UInt64) throws -> AVMusicTimeStamp 
+```

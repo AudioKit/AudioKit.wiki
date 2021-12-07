@@ -7,6 +7,7 @@
   - [AppleMIDIEvent](./AppleMIDIEvent)
   - [AppleSampler](./AppleSampler)
   - [AppleSequencer](./AppleSequencer)
+  - [AppleSequencer.MusicPlayerTimeConversionError](./AppleSequencer.MusicPlayerTimeConversionError)
   - [AudioEngine](./AudioEngine)
   - [AudioEngine.InputNode](./AudioEngine.InputNode)
   - [AudioKitAU](./AudioKitAU)
@@ -74,6 +75,7 @@
   - [MultiChannelInputNodeTap](./MultiChannelInputNodeTap)
   - [MultiChannelInputNodeTap.FileChannel](./MultiChannelInputNodeTap.FileChannel)
   - [MultiChannelInputNodeTap.WriteableFile](./MultiChannelInputNodeTap.WriteableFile)
+  - [MultiSegmentAudioPlayer](./MultiSegmentAudioPlayer)
   - [MusicTrackManager](./MusicTrackManager)
   - [NodeParameter](./NodeParameter)
   - [NodeParameterDef](./NodeParameterDef)
@@ -82,6 +84,7 @@
   - [Parameter](./Parameter)
   - [ParametricEQ](./ParametricEQ)
   - [PeakLimiter](./PeakLimiter)
+  - [PlaygroundNoiseGenerator](./PlaygroundNoiseGenerator)
   - [PlaygroundOscillator](./PlaygroundOscillator)
   - [PresetBuilder](./PresetBuilder)
   - [RawDataTap](./RawDataTap)
@@ -111,6 +114,7 @@
 
   - [DynamicWaveformNode](./DynamicWaveformNode)
   - [Gated](./Gated)
+  - [HasInternalConnections](./HasInternalConnections)
   - [MIDIBeatObserver](./MIDIBeatObserver)
   - [MIDIFileChunk](./MIDIFileChunk)
   - [MIDIListener](./MIDIListener)
@@ -125,6 +129,7 @@
   - [NodeParameterType](./NodeParameterType)
   - [ObserverProtocol](./ObserverProtocol)
   - [Occupiable](./Occupiable)
+  - [StreamableAudioSegment](./StreamableAudioSegment)
   - [Triggerable](./Triggerable)
 
 </details>
@@ -188,7 +193,6 @@
   - [AudioUnitParameterOptions](./AudioUnitParameterOptions)
   - [Bool](./Bool)
   - [CGFloat](./CGFloat)
-  - [ClosedRange](./ClosedRange)
   - [DSPSplitComplex](./DSPSplitComplex)
   - [Double](./Double)
   - [Int](./Int)

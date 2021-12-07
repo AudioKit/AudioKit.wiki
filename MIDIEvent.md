@@ -58,6 +58,27 @@ public init(data: [MIDIByte], timeStamp: MIDITimeStamp? = nil)
 </dd>
 </dl>
 
+### `init(command:byte1:byte2:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Initialize the MIDI Event from a system command message
+
+``` swift
+public init(command: MIDISystemCommand, byte1: MIDIByte, byte2: MIDIByte? = nil) 
+```
+
+#### Parameters
+
+  - command: MIDI System Command
+  - byte1: First data byte
+  - byte2: Second data byte
+
+</dd>
+</dl>
+
 ### `init(noteOn:velocity:channel:)`
 
 <dl>

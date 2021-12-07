@@ -14,8 +14,6 @@
     A table of values accessible as a waveform or lookup mechanism
   - [ThreadLockedAccessor](./ThreadLockedAccessor):
     A property wrapper that ensures atomic access to a value, meaning thread-safe with implicit serial read/write access.
-    Multiple read accesses can potentially read at the same time, just not during a write.
-    By using `pthread` to do the locking, this safer then using a `DispatchQueue/barrier` as there isn't a chance of priority inversion.
   - [BluetoothMIDIButton](./BluetoothMIDIButton):
     A button that will pull up a Bluetooth MIDI menu
   - [MIDIClockListener](./MIDIClockListener):
@@ -88,6 +86,8 @@
     AudioKit version of Apple's ParametricEQ Audio Unit
   - [Reverb](./Reverb):
     AudioKit version of Apple's Reverb Audio Unit
+  - [PlaygroundNoiseGenerator](./PlaygroundNoiseGenerator):
+    Pure Swift Noise Generator
   - [PlaygroundOscillator](./PlaygroundOscillator):
     Pure Swift oscillator
   - [Mixer](./Mixer):
@@ -104,6 +104,8 @@
     either playing from memory (isBuffered) or streamed from disk. Longer files are recommended to be
     played from disk. If you want seamless looping then buffer it. You can still loop from disk, but the
     loop will not be totally seamless.
+  - [MultiSegmentAudioPlayer](./MultiSegmentAudioPlayer):
+    audio player that can schedule many file segments
   - [TimePitch](./TimePitch):
     AudioKit version of Apple's TimePitch Audio Unit
   - [VariSpeed](./VariSpeed):
@@ -174,6 +176,7 @@
     MIDI FIle Chunk type
   - [SampleTriggerMode](./SampleTriggerMode):
     Type of triggering to use
+  - [AppleSequencer.MusicPlayerTimeConversionError](./AppleSequencer_MusicPlayerTimeConversionError)
   - [TimeSignature.TimeSignatureBottomValue](./TimeSignature_TimeSignatureBottomValue):
     Denominator of the time signature
   - [AnalysisMode](./AnalysisMode):
@@ -260,10 +263,12 @@
     Protocol to allow nice printouts for debugging connections
   - [Node](./Node):
     Node in an audio graph.
+  - [HasInternalConnections](./HasInternalConnections)
   - [DynamicWaveformNode](./DynamicWaveformNode):
     Protocol mostly to support DynamicOscillator in SoundpipeAudioKit, but could be used elsewhere
   - [NodeParameterType](./NodeParameterType):
     Base protocol for any type supported by @Parameter
+  - [StreamableAudioSegment](./StreamableAudioSegment)
   - [MultiChannelInputNodeTapDelegate](./MultiChannelInputNodeTapDelegate):
     Delegate for the Mutli-Channel Input Node Tap
   - [Triggerable](./Triggerable):
@@ -351,7 +356,6 @@
   - [AudioUnitParameterOptions](./AudioUnitParameterOptions)
   - [Bool](./Bool)
   - [CGFloat](./CGFloat)
-  - [ClosedRange](./ClosedRange)
   - [DSPSplitComplex](./DSPSplitComplex)
   - [Double](./Double)
   - [Int](./Int)

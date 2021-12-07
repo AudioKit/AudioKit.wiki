@@ -28,3 +28,11 @@ init(repeatingReal: Float, repeatingImag: Float, count: Int)
   - repeatingReal: value to set real elements to
   - repeatingImag: value to set imaginary elements to
   - count: number of real and number of imaginary elements
+
+## Methods
+
+### `deallocate()`
+
+``` swift
+func deallocate() 
+```
