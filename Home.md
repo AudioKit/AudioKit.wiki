@@ -1,4 +1,15 @@
-# Types
+### AudioKit Version 5.2.3 (Stable Version)
+
+<a href="https://linkify.me/az16KpX"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/az16KpX">AudioKit for Windows</a>
+
+<a href="https://github.com/AudioKit/AudioKit/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/AudioKit/AudioKit/releases">AudioKit for Mac</a>
+
+<a href="https://github.com/AudioKit/AudioKit/releases"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/AudioKit/AudioKit/releases">AudioKit for Linux</a>
+
+
+
+
+
 
   - [FormatConverter](./FormatConverter):
     FormatConverter wraps the more complex AVFoundation and CoreAudio audio conversions in an easy to use format.
