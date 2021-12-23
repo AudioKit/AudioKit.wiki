@@ -133,20 +133,6 @@
     Simple audio recorder class, requires a minimum buffer length of 128 samples (.short)
   - [RawDataTap](./RawDataTap):
     Get the raw data for any node
-  - [AudioKitAU](./AudioKitAU):
-    AudioUnit which instantiates a DSP kernel based on the componentSubType.
-  - [CallbackInstrument](./CallbackInstrument):
-    New sample-accurate version of CallbackInstrument
-    Old CallbackInstrument renamed to MIDICallbackInstrument
-    If you have used this before, you should be able to simply switch to MIDICallbackInstrument
-  - [Fader](./Fader):
-    Stereo Fader.
-  - [StereoFieldLimiter](./StereoFieldLimiter):
-    Stereo StereoFieldLimiter
-  - [Sequencer](./Sequencer):
-    Open-source AudioKit Sequencer
-  - [SequencerTrack](./SequencerTrack):
-    Audio player that loads a sample into memory
   - [FormatConverter.BitDepthRule](./FormatConverter_BitDepthRule):
     An option to block upsampling to a higher bit depth than the source.
     For example, converting to 24bit from 16 doesn't have much benefit
@@ -232,12 +218,6 @@
     Container for the notion of time in sequencing
   - [MultiChannelInputNodeTap.FileChannel](./MultiChannelInputNodeTap_FileChannel):
     a file name and its associated input channel
-  - [AutomationCurve](./AutomationCurve):
-    An automation curve (with curved segments) suitable for any time varying parameter.
-    Includes functions for manipulating automation curves and conversion to linear automation ramps
-    used by DSP code.
-  - [NoteEventSequence](./NoteEventSequence):
-    A value type for sequences.
 
 # Protocols
 
@@ -271,12 +251,6 @@
   - [StreamableAudioSegment](./StreamableAudioSegment)
   - [MultiChannelInputNodeTapDelegate](./MultiChannelInputNodeTapDelegate):
     Delegate for the Mutli-Channel Input Node Tap
-  - [Triggerable](./Triggerable):
-    To allow nodes to be triggered
-  - [Gated](./Gated):
-    To allow nodes to be gated
-  - [MIDITriggerable](./MIDITriggerable):
-    To allow nodes to be triggered via MIDI info
 
 # Global Typealiases
 
@@ -325,14 +299,6 @@
     but that might be removed if it shows any negative performance impact (Apple recommends against it).
   - [ceil(\_:​)](./ceil\(__\)):
     Upper bound of a duration, in beats
-  - [instantiate(generator:​)](./instantiate\(generator_\)):
-    Create a generator for the given unique identifier
-  - [instantiate(instrument:​)](./instantiate\(instrument_\)):
-    Create an instrument for the given unique identifier
-  - [instantiate(effect:​)](./instantiate\(effect_\)):
-    Create an effect for the given unique identifier
-  - [instantiate(mixer:​)](./instantiate\(mixer_\)):
-    Create a mixer for the given unique identifier
 
 # Global Variables
 
@@ -361,7 +327,6 @@
   - [Int](./Int)
   - [MIDIByte](./MIDIByte)
   - [OSLog](./OSLog)
-  - [ParameterAutomationPoint](./ParameterAutomationPoint)
   - [RangeReplaceableCollection](./RangeReplaceableCollection)
   - [Sequence](./Sequence)
   - [String](./String)

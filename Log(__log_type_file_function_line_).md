@@ -6,7 +6,7 @@ but that might be removed if it shows any negative performance impact (Apple rec
 ``` swift
 @inline(__always)
 public func Log(_ items: Any?...,
-                log: OSLog = OSLog.general,
+                log: OSLog = .general,
                 type: OSLogType = .info,
                 file: String = #file,
                 function: String = #function,

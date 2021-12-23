@@ -12,7 +12,7 @@ public static let general
 
 ### `settings`
 
-Generic AudioKit log
+Settings-related log
 
 ``` swift
 public static let settings 
@@ -20,7 +20,7 @@ public static let settings
 
 ### `midi`
 
-AudioKit MIDI related log
+MIDI related log
 
 ``` swift
 public static let midi 
