@@ -5,6 +5,7 @@
 <dd>
 
 Get the MIDI events which occur inside a MIDI track in a MIDI file
+This class should only be initialized once if possible - (many calculations are involved)
 
 ``` swift
 public class MIDIFileTrackNoteMap 
@@ -91,7 +92,7 @@ public let trackNumber: Int!
 Low Note
 
 ``` swift
-public var loNote: Int 
+public var loNote: Int = 0
 ```
 
 </dd>
@@ -106,7 +107,7 @@ public var loNote: Int
 High note
 
 ``` swift
-public var hiNote: Int 
+public var hiNote: Int = 0
 ```
 
 </dd>
@@ -121,7 +122,7 @@ public var hiNote: Int
 Note Range
 
 ``` swift
-public var noteRange: Int 
+public var noteRange: Int = 0
 ```
 
 </dd>
@@ -136,7 +137,7 @@ public var noteRange: Int
 End of track
 
 ``` swift
-public var endOfTrack: Double 
+public var endOfTrack: Double = 0.0
 ```
 
 </dd>
@@ -151,7 +152,7 @@ public var endOfTrack: Double
 A list of all the note events in the MIDI file for tracking purposes
 
 ``` swift
-public var noteList: [MIDINoteDuration] 
+public var noteList 
 ```
 
 </dd>

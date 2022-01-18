@@ -38,9 +38,10 @@
     Another callback instrument, CallbackInstrument
     You will need to enable "Background Modes - Audio" in your project for this to work.
   - [MIDINoteDuration](./MIDINoteDuration):
-    MIDI Note Duration
+    MIDI Note Duration - helpful for storing length of MIDI notes
   - [MIDIFileTrackNoteMap](./MIDIFileTrackNoteMap):
     Get the MIDI events which occur inside a MIDI track in a MIDI file
+    This class should only be initialized once if possible - (many calculations are involved)
   - [MIDIInstrument](./MIDIInstrument):
     A version of Instrument specifically targeted to instruments that
     should be triggerable via MIDI or sequenced with the sequencer.
@@ -144,6 +145,7 @@
     to Longest: 2 power 12 samples (4096 samples = 92.9 ms @ 44100 Hz)
   - [TableType](./TableType):
     Supported default table types
+  - [MusicalDuration](./MusicalDuration)
   - [MIDIControl](./MIDIControl):
     Common name of MIDI Control number from MIDIByte
   - [MIDICustomMetaEventType](./MIDICustomMetaEventType):
@@ -160,6 +162,10 @@
     MIDI Time Format
   - [MIDIFileChunkType](./MIDIFileChunkType):
     MIDI FIle Chunk type
+  - [NodeStatus](./NodeStatus):
+    Keep track of a node status
+  - [NodeStatus.Playback](./NodeStatus_Playback):
+    Node status for a playback node
   - [SampleTriggerMode](./SampleTriggerMode):
     Type of triggering to use
   - [AppleSequencer.MusicPlayerTimeConversionError](./AppleSequencer_MusicPlayerTimeConversionError)
@@ -316,6 +322,7 @@
   - [AVAudioMixerNode](./AVAudioMixerNode)
   - [AVAudioPCMBuffer](./AVAudioPCMBuffer)
   - [AVAudioTime](./AVAudioTime)
+  - [AVAudioUnitReverbPreset](./AVAudioUnitReverbPreset)
   - [AVURLAsset](./AVURLAsset)
   - [Array](./Array)
   - [AudioComponentDescription](./AudioComponentDescription)

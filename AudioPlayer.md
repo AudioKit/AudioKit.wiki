@@ -97,28 +97,12 @@ Just the playerNode's property, values above 1 will have gain applied
 public var volume: AUValue 
 ```
 
-### `isPlaying`
+### `status`
 
-Whether or not the playing is playing
-
-``` swift
-public internal(set) var isPlaying: Bool = false
-```
-
-### `isPaused`
-
-Whether or not the playing is paused
+Status of the player node (playing, paused, stopped, scheduling, or completed)
 
 ``` swift
-public internal(set) var isPaused: Bool = false
-```
-
-### `isScheduled`
-
-Will be true if there is an existing schedule event
-
-``` swift
-public var isScheduled: Bool 
+public internal(set) var status = NodeStatus.Playback.stopped
 ```
 
 ### `isBuffered`
@@ -190,7 +174,7 @@ public var buffer: AVAudioPCMBuffer?
 
 ### `isEditTimeEnabled`
 
-Boolean that determines whether the edit time is enabled (default:​ true)
+Boolean that determines whether the edit time is enabled (default:​ false)
 
 ``` swift
 public var isEditTimeEnabled: Bool 

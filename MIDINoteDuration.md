@@ -4,7 +4,7 @@
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-MIDI Note Duration
+MIDI Note Duration - helpful for storing length of MIDI notes
 
 ``` swift
 public class MIDINoteDuration 

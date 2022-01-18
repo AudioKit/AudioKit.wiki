@@ -62,6 +62,21 @@ public var inputNames: [String]
 </dd>
 </dl>
 
+### `inputRefs`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Array of input source endpoint references
+
+``` swift
+public var inputRefs: [MIDIEndpointRef] 
+```
+
+</dd>
+</dl>
+
 ### `destinationUIDs`
 
 <dl>
@@ -87,6 +102,21 @@ Array of destination names
 
 ``` swift
 public var destinationNames: [String] 
+```
+
+</dd>
+</dl>
+
+### `destinationRefs`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Array of destination endpoint references
+
+``` swift
+public var destinationRefs: [MIDIEndpointRef] 
 ```
 
 </dd>
