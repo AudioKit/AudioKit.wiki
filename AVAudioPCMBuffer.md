@@ -36,6 +36,14 @@ public var isSilent: Bool
 
 ## Methods
 
+### `audition()`
+
+Audition the buffer. Especially useful in AudioKit testing
+
+``` swift
+public func audition() 
+```
+
 ### `toFloatChannelData()`
 
 Returns audio data as an `Array` of `Float` Arrays.
@@ -187,11 +195,3 @@ public func extract(from startTime: TimeInterval,
 #### Returns
 
 A new edited AVAudioPCMBuffer
-
-### `audition()`
-
-Audition the buffer. Especially useful in AudioKit testing
-
-``` swift
-public func audition() 
-```

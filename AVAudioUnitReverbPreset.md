@@ -17,7 +17,7 @@ static var allCases: [AVAudioUnitReverbPreset] =
 ### `name`
 
 ``` swift
-var name: String 
+public var name: String 
 ```
 
 ### `defaultValue`
@@ -29,11 +29,11 @@ static var defaultValue: AVAudioUnitReverbPreset
 ### `next`
 
 ``` swift
-var next: AVAudioUnitReverbPreset 
+public var next: AVAudioUnitReverbPreset 
 ```
 
 ### `previous`
 
 ``` swift
-var previous: AVAudioUnitReverbPreset 
+public var previous: AVAudioUnitReverbPreset 
 ```

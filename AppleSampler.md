@@ -128,6 +128,18 @@ public func loadEXS24(_ file: String) throws
 
   - file: Name of the EXS24 file without the .exs extension
 
+### `loadAUPreset(_:)`
+
+Load an AUPreset file
+
+``` swift
+public func loadAUPreset(_ file: String) throws 
+```
+
+#### Parameters
+
+  - file: Name of the AUPreset file without the .aupreset extension
+
 ### `loadAudioFile(_:)`
 
 Load an AVAudioFile
