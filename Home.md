@@ -54,7 +54,7 @@
   - [MIDITimeout](./MIDITimeout):
     A class that performs an action block, then starts a timer that
     catches timeout conditions where a response is not received.
-    Since the external caller is responsible for what constitues succes,
+    Since the external caller is responsible for what constitutes success,
     they are expected to call succeed() which will prevent timeout from
     happening.
   - [Delay](./Delay):
@@ -157,7 +157,7 @@
   - [MIDISystemCommandType](./MIDISystemCommandType):
     MIDI System Command Type
   - [MIDISystemRealTimeListener.SRTState](./MIDISystemRealTimeListener_SRTState):
-    System real-tiem state
+    System real-time state
   - [MIDITimeFormat](./MIDITimeFormat):
     MIDI Time Format
   - [MIDIFileChunkType](./MIDIFileChunkType):
@@ -172,7 +172,7 @@
   - [TimeSignature.TimeSignatureBottomValue](./TimeSignature_TimeSignatureBottomValue):
     Denominator of the time signature
   - [AnalysisMode](./AnalysisMode):
-    Tyep of analysis
+    Type of analysis
   - [StereoMode](./StereoMode):
     How to deal with stereo signals
   - [FFTValidBinCount](./FFTValidBinCount):
@@ -205,11 +205,11 @@
   - [MIDIFileTrackChunk](./MIDIFileTrackChunk):
     MIDI File Track Chunk
   - [MIDINoteData](./MIDINoteData):
-    Struct holding revelant data for MusicTrackManager note events
+    Struct holding relevant data for MusicTrackManager note events
   - [MIDISysExMessage](./MIDISysExMessage):
     MIDI System Exclusive Message
   - [MIDIVariableLengthQuantity](./MIDIVariableLengthQuantity):
-    MIDI Varialbe Length Quantity
+    MIDI Variable Length Quantity
   - [NodeParameterDef](./NodeParameterDef):
     Definition or specification of a node parameter
   - [Parameter](./Parameter):
@@ -256,7 +256,7 @@
     Base protocol for any type supported by @Parameter
   - [StreamableAudioSegment](./StreamableAudioSegment)
   - [MultiChannelInputNodeTapDelegate](./MultiChannelInputNodeTapDelegate):
-    Delegate for the Mutli-Channel Input Node Tap
+    Delegate for the Multi-Channel Input Node Tap
 
 # Global Typealiases
 
@@ -278,7 +278,7 @@
   - [MIDIChannel](./MIDIChannel):
     MIDI Type Alias making it clear that you're working with MIDI
   - [SampleIndex](./SampleIndex):
-    Sample type alias making it clear when you're workin with samples
+    Sample type alias making it clear when you're working with samples
   - [FloatChannelData](./FloatChannelData):
     2D array of stereo audio data
   - [CVoidCallback](./CVoidCallback):

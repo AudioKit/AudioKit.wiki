@@ -853,29 +853,6 @@ public func closeOutput(uid outputUid: MIDIUniqueID)
 </dd>
 </dl>
 
-### `sendMessage(_:offset:endpointsUIDs:virtualOutputPorts:)`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
-Send Message with data
-
-``` swift
-public func sendMessage(_ data: [MIDIByte],
-                            offset: MIDITimeStamp = 0,
-                            endpointsUIDs: [MIDIUniqueID]? = nil,
-                            virtualOutputPorts: [MIDIPortRef]? = nil) 
-```
-
-#### Parameters
-
-  - data: Array of MIDI Bytes
-  - offset: Timestamp offset
-
-</dd>
-</dl>
-
 ### `clearEndpoints()`
 
 <dl>
@@ -897,7 +874,7 @@ public func clearEndpoints()
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Send Messsage from MIDI event data
+Send Message from MIDI event data
 
 ``` swift
 public func sendEvent(_ event: MIDIEvent,
@@ -912,7 +889,7 @@ public func sendEvent(_ event: MIDIEvent,
 </dd>
 </dl>
 
-### `sendNoteOnMessage(noteNumber:velocity:channel:endpointsUIDs:virtualOutputPorts:)`
+### `sendNoteOnMessage(noteNumber:velocity:channel:time:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -924,6 +901,7 @@ Send a Note On Message
 public func sendNoteOnMessage(noteNumber: MIDINoteNumber,
                                   velocity: MIDIVelocity,
                                   channel: MIDIChannel = 0,
+                                  time: MIDITimeStamp = mach_absolute_time(),
                                   endpointsUIDs: [MIDIUniqueID]? = nil,
                                   virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
@@ -933,11 +911,12 @@ public func sendNoteOnMessage(noteNumber: MIDINoteNumber,
   - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
   - channel: MIDI Channel (default: 0)
+  - time: MIDI Timestamp (default: mach\_absolute\_time(), note: time should never be 0)
 
 </dd>
 </dl>
 
-### `sendNoteOffMessage(noteNumber:velocity:channel:endpointsUIDs:virtualOutputPorts:)`
+### `sendNoteOffMessage(noteNumber:channel:time:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -947,8 +926,8 @@ Send a Note Off Message
 
 ``` swift
 public func sendNoteOffMessage(noteNumber: MIDINoteNumber,
-                                   velocity: MIDIVelocity,
                                    channel: MIDIChannel = 0,
+                                   time: MIDITimeStamp = mach_absolute_time(),
                                    endpointsUIDs: [MIDIUniqueID]? = nil,
                                    virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
@@ -956,8 +935,8 @@ public func sendNoteOffMessage(noteNumber: MIDINoteNumber,
 #### Parameters
 
   - noteNumber: MIDI Note Number
-  - velocity: MIDI Velocity
   - channel: MIDI Channel (default: 0)
+  - time: MIDI Timestamp (default: mach\_absolute\_time(), note: time should never be 0)
 
 </dd>
 </dl>
@@ -1010,61 +989,7 @@ public func sendPitchBendMessage(value: UInt16,
 </dd>
 </dl>
 
-### `sendNoteOnMessageWithTime(noteNumber:velocity:channel:time:endpointsUIDs:virtualOutputPorts:)`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
-Send a message with MIDITimeStamp
-
-``` swift
-public func sendNoteOnMessageWithTime(noteNumber: MIDINoteNumber,
-                                          velocity: MIDIVelocity,
-                                          channel: MIDIChannel = 0,
-                                          time: MIDITimeStamp = 0,
-                                          endpointsUIDs: [MIDIUniqueID]? = nil,
-                                          virtualOutputPorts: [MIDIPortRef]? = nil) 
-```
-
-#### Parameters
-
-  - noteNumber: MIDI Note Number
-  - velocity: MIDI Velocity
-  - channel: MIDI Channel (default: 0)
-  - time: MIDI Timestamp (default: 0)
-
-</dd>
-</dl>
-
-### `sendNoteOffMessageWithTime(noteNumber:velocity:channel:time:endpointsUIDs:virtualOutputPorts:)`
-
-<dl>
-<dt><code>!os(tvOS)</code></dt>
-<dd>
-
-Send a Note Off Message with timestamp
-
-``` swift
-public func sendNoteOffMessageWithTime(noteNumber: MIDINoteNumber,
-                                           velocity: MIDIVelocity,
-                                           channel: MIDIChannel = 0,
-                                           time: MIDITimeStamp = 0,
-                                           endpointsUIDs: [MIDIUniqueID]? = nil,
-                                           virtualOutputPorts: [MIDIPortRef]? = nil) 
-```
-
-#### Parameters
-
-  - noteNumber: MIDI Note Number
-  - velocity: MIDI Velocity
-  - channel: MIDI Channel (default: 0)
-  - time: MIDI Timestamp (default: 0)
-
-</dd>
-</dl>
-
-### `sendMessageWithTime(_:time:endpointsUIDs:virtualOutputPorts:)`
+### `sendMessage(_:time:endpointsUIDs:virtualOutputPorts:)`
 
 <dl>
 <dt><code>!os(tvOS)</code></dt>
@@ -1073,16 +998,16 @@ public func sendNoteOffMessageWithTime(noteNumber: MIDINoteNumber,
 Send Message with data with timestamp
 
 ``` swift
-public func sendMessageWithTime(_ data: [MIDIByte],
-                                    time: MIDITimeStamp,
-                                    endpointsUIDs: [MIDIUniqueID]? = nil,
-                                    virtualOutputPorts: [MIDIPortRef]? = nil) 
+public func sendMessage(_ data: [MIDIByte],
+                            time: MIDITimeStamp = mach_absolute_time(),
+                            endpointsUIDs: [MIDIUniqueID]? = nil,
+                            virtualOutputPorts: [MIDIPortRef]? = nil) 
 ```
 
 #### Parameters
 
   - data: Array of MIDI Bytes
-  - time: MIDI Timestamp
+  - time: MIDI Timestamp (default: mach\_absolute\_time(), note: time should never be 0)
 
 </dd>
 </dl>

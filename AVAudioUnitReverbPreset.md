@@ -7,7 +7,7 @@
 ``` swift
 static var allCases: [AVAudioUnitReverbPreset] =
     [.smallRoom, .mediumRoom,
-     .largeHall, .mediumHall, .largeHall,
+     .largeRoom, .mediumHall, .largeHall,
      .plate,
      .mediumChamber, .largeChamber,
      .cathedral,
@@ -17,7 +17,7 @@ static var allCases: [AVAudioUnitReverbPreset] =
 ### `name`
 
 ``` swift
-public var name: String 
+var name: String 
 ```
 
 ### `defaultValue`
@@ -29,11 +29,11 @@ static var defaultValue: AVAudioUnitReverbPreset
 ### `next`
 
 ``` swift
-public var next: AVAudioUnitReverbPreset 
+var next: AVAudioUnitReverbPreset 
 ```
 
 ### `previous`
 
 ``` swift
-public var previous: AVAudioUnitReverbPreset 
+var previous: AVAudioUnitReverbPreset 
 ```

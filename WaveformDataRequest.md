@@ -48,7 +48,7 @@ public private(set) var audioFile: AVAudioFile?
 
 ### `abortGetWaveformData`
 
-Should we abort the wave formadata
+Should we abort the waveform data
 
 ``` swift
 public var abortGetWaveformData: Bool 
@@ -73,7 +73,7 @@ public func getDataAsync(with samplesPerPixel: Int,
   - samplesPerPixel: Number of samples you want per point
   - offset: optional start offset to retrieve samples (default 0 : from 0, nil or minus : from currentFrame)
   - length: optional length of retrieve samples (default is full length or remains)
-  - queue: Optional distpatch Queue to  use, defaults to global user initiated queue
+  - queue: Optional dispatch Queue to use, defaults to global user initiated queue
   - completionHandler: Code to call when the process is done
 
 ### `getData(with:offset:length:)`
@@ -94,7 +94,7 @@ public func getData(with samplesPerPixel: Int,
 
 #### Returns
 
-An array of arry of floats, one for each channel
+An array of array of floats, one for each channel
 
 ### `cancel()`
 

@@ -99,6 +99,11 @@ schedules an array of segments of audio files for playback
 public func scheduleSegments(audioSegments: [StreamableAudioSegment], referenceTimeStamp: TimeInterval = 0) 
 ```
 
+  - Description:
+    
+      - the segments must be sorted by their playbackStartTime in chronological order
+      - this has not been tested on overlapped segments (any most likely does not work for this use case)
+
 #### Parameters
 
   - audioSegments: segments of audio files to be scheduled for playback

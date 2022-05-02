@@ -50,7 +50,7 @@ open var data: [Float]
 
 ### `doHandleTapBlock(buffer:at:)`
 
-Overide this method to handle Tap in derived class
+Override this method to handle Tap in derived class
 
 ``` swift
 override open func doHandleTapBlock(buffer: AVAudioPCMBuffer, at time: AVAudioTime) 

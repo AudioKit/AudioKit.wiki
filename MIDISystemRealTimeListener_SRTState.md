@@ -4,7 +4,7 @@
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-System real-tiem state
+System real-time state
 
 ``` swift
 public enum SRTState 

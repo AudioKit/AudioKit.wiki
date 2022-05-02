@@ -1,6 +1,6 @@
 # MIDINoteData
 
-Struct holding revelant data for MusicTrackManager note events
+Struct holding relevant data for MusicTrackManager note events
 
 ``` swift
 public struct MIDINoteData: CustomStringConvertible, Equatable 

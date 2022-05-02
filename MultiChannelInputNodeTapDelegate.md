@@ -1,6 +1,6 @@
 # MultiChannelInputNodeTapDelegate
 
-Delegate for the Mutli-Channel Input Node Tap
+Delegate for the Multi-Channel Input Node Tap
 
 ``` swift
 public protocol MultiChannelInputNodeTapDelegate: AnyObject 

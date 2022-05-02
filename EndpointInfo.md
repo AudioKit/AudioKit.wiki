@@ -77,7 +77,7 @@ public var name = ""
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Dispaly name
+Display name
 
 ``` swift
 public var displayName = ""

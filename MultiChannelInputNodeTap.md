@@ -24,7 +24,7 @@ public init(inputNode: AVAudioInputNode)
 
 ### `delegate`
 
-Receive update events during the lifecyle of this class
+Receive update events during the lifecycle of this class
 
 ``` swift
 public weak var delegate: MultiChannelInputNodeTapDelegate?

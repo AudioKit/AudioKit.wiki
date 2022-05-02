@@ -1,6 +1,6 @@
 # SampleIndex
 
-Sample type alias making it clear when you're workin with samples
+Sample type alias making it clear when you're working with samples
 
 ``` swift
 public typealias SampleIndex = UInt32

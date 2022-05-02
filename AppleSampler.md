@@ -22,7 +22,8 @@ open class AppleSampler: Node
 Initialize the sampler node
 
 ``` swift
-public init(file: String? = nil) 
+@available(*, deprecated, message: "Start using URLs since files can come from various places.")
+    public init(file: String? = nil) 
 ```
 
 ## Properties
@@ -67,16 +68,6 @@ Underlying AVAudioNode
 public var avAudioNode: AVAudioNode 
 ```
 
-### `tuning`
-
-Tuning amount in semitones, from -24.0 to 24.0, Default:​ 0.0
-Doesn't transpose by playing another note (and the according zone and layer)
-but bends the sound up and down like tuning.
-
-``` swift
-public var tuning: AUValue 
-```
-
 ### `amplitude`
 
 Output Amplitude. Range:​ -90.0 -\> +12 db, Default:​ 0 db
@@ -101,44 +92,72 @@ Pan. Range:​ -1 -\> 1, Default:​ 0
 public var pan: AUValue = 0 
 ```
 
+### `tuning`
+
+Tuning amount in semitones, from -24.0 to 24.0, Default:​ 0.0
+Doesn't transpose by playing another note (and the according zone and layer)
+but bends the sound up and down like tuning.
+
+``` swift
+public var tuning: AUValue 
+```
+
 ## Methods
 
-### `loadWav(_:in:)`
+### `loadSoundFont(_:preset:bank:in:)`
 
-Load a wav file
+Load a Bank from a SoundFont SF2 sample data file or a DLS file
 
 ``` swift
-public func loadWav(_ file: String, in bundle: Bundle = .main) throws 
+public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
 
-  - file: Name of the file without an extension (assumed to be accessible from the bundle)
+  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
+  - preset: Number of the program to use
+  - bank: Number of the bank to use
   - bundle: The bundle from which to load the file. Defaults to main bundle.
 
-### `loadEXS24(_:)`
+### `loadMelodicSoundFont(url:preset:in:)`
 
-Load an EXS24 sample data file
+Load a Melodic SoundFont SF2 sample data file or a DLS file
 
 ``` swift
-public func loadEXS24(_ file: String) throws 
+public func loadMelodicSoundFont(url: URL, preset: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
 
-  - file: Name of the EXS24 file without the .exs extension
+  - url: Location of the file
+  - preset: Number of the program to use
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
 
-### `loadAUPreset(_:)`
+### `loadPercussiveSoundFont(_:preset:in:)`
 
-Load an AUPreset file
+Load a Percussive SoundFont SF2 sample data file or a DLS file
 
 ``` swift
-public func loadAUPreset(_ file: String) throws 
+public func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
 
-  - file: Name of the AUPreset file without the .aupreset extension
+  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
+  - preset: Number of the program to use
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
+
+### `loadInstrument(at:)`
+
+Load a Soundfont, EXS24, etc.
+
+``` swift
+public func loadInstrument(at url: URL) throws 
+```
+
+#### Parameters
+
+  - URL: Complete URL of the file to load
 
 ### `loadAudioFile(_:)`
 
@@ -168,19 +187,19 @@ Handy to set multi-sampled instruments or a drum kit...
 
   - files: An array of AVAudioFiles
 
-### `loadPath(_:)`
+### `loadInstrument(url:)`
 
-Load a file path. The sampler can be configured by loading
-instruments from different types of files such as an aupreset,
+Loads an instrument at a URL. The sampler can be configured by loading
+instruments from different types of files such as an aupreset, a DLS or SF2 sound bank,
 an EXS24 instrument, a single audio file, or an array of audio files.
 
 ``` swift
-public func loadPath(_ filePath: String) throws 
+public func loadInstrument(url: URL) throws 
 ```
 
 #### Parameters
 
-  - filePath: Name of the file with the extension
+  - url: URL to the instrument file
 
 ### `play(noteNumber:velocity:channel:)`
 
@@ -215,49 +234,6 @@ open func stop(noteNumber: MIDINoteNumber = 60, channel: MIDIChannel = 0)
   - noteNumber: MIDI Note Number to stop
   - channel: MIDI Channel
 
-### `loadSoundFont(_:preset:bank:in:)`
-
-Load a Bank from a SoundFont SF2 sample data file or a DLS file
-
-``` swift
-public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bundle = .main) throws 
-```
-
-#### Parameters
-
-  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
-  - preset: Number of the program to use
-  - bank: Number of the bank to use
-  - bundle: The bundle from which to load the file. Defaults to main bundle.
-
-### `loadMelodicSoundFont(_:preset:in:)`
-
-Load a Melodic SoundFont SF2 sample data file or a DLS file
-
-``` swift
-public func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle = .main) throws 
-```
-
-#### Parameters
-
-  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
-  - preset: Number of the program to use
-  - bundle: The bundle from which to load the file. Defaults to main bundle.
-
-### `loadPercussiveSoundFont(_:preset:in:)`
-
-Load a Percussive SoundFont SF2 sample data file or a DLS file
-
-``` swift
-public func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: Bundle = .main) throws 
-```
-
-#### Parameters
-
-  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
-  - preset: Number of the program to use
-  - bundle: The bundle from which to load the file. Defaults to main bundle.
-
 ### `setPitchbend(amount:channel:)`
 
 Set the pitch bend amount
@@ -269,7 +245,7 @@ public func setPitchbend(amount: MIDIWord, channel: MIDIChannel)
 #### Parameters
 
   - amount: Value of the pitch bend
-  - channel: MIDI Channel ot apply the bend to
+  - channel: MIDI Channel to apply the bend to
 
 ### `resetSampler()`
 
@@ -278,3 +254,73 @@ Reset the internal sampler
 ``` swift
 public func resetSampler() 
 ```
+
+### `loadAUPreset(_:)`
+
+Load an AUPreset file
+
+``` swift
+@available(*, deprecated, message: "Start using URLs since files can come from various places.")
+    public func loadAUPreset(_ file: String) throws 
+```
+
+#### Parameters
+
+  - file: Name of the AUPreset file without the .aupreset extension
+
+### `loadEXS24(_:)`
+
+Load a EXS24 sample data file
+
+``` swift
+@available(*, deprecated, message: "Start using URLs since files can come from various places.")
+    public func loadEXS24(_ file: String) throws 
+```
+
+#### Parameters
+
+  - file: Name of the EXS24 file without the .exs extension
+
+### `loadMelodicSoundFont(_:preset:in:)`
+
+Load a Melodic SoundFont SF2 sample data file or a DLS file
+
+``` swift
+@available(*, deprecated, message: "Start using URLs since files can come from various places.")
+    public func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle = .main) throws 
+```
+
+#### Parameters
+
+  - file: Name of the SoundFont SF2 or the DLS file without the .sf2 / .dls extension
+  - preset: Number of the program to use
+  - bundle: The bundle from which to load the file. Defaults to main bundle.
+
+### `loadPath(_:)`
+
+Load a file path. The sampler can be configured by loading
+instruments from different types of files such as an aupreset,
+an EXS24 instrument, a single audio file, or an array of audio files.
+
+``` swift
+@available(*, deprecated, message: "Start using URLs since files can come from various places.")
+    public func loadPath(_ filePath: String) throws 
+```
+
+#### Parameters
+
+  - filePath: Name of the file with the extension
+
+### `loadWav(_:in:)`
+
+Load a wav file
+
+``` swift
+@available(*, deprecated, message: "Start using URLs since files can come from various places.")
+    public func loadWav(_ file: String, in bundle: Bundle = .main) throws 
+```
+
+#### Parameters
+
+  - file: Name of the file without an extension (assumed to be accessible from the bundle)
+  - bundle: The bundle from which to load the file. Defaults to main bundle.

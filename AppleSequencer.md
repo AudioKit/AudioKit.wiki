@@ -136,7 +136,7 @@ open var allTimeSignatureEvents: [(MusicTimeStamp, TimeSignature)]
 
 ### `isPlaying`
 
-Wheter or not the sequencer is currently playing
+Whether or not the sequencer is currently playing
 
 ``` swift
 open var isPlaying: Bool 

@@ -80,7 +80,7 @@ public init(_ content: [Element], phase: Float = 0)
 
 #### Parameters
 
-  - content: Array of elemnts
+  - content: Array of elements
   - phase: Offset
 
 ### `init?(file:)`
@@ -347,7 +347,7 @@ Parameters:
 
 Takes a large array of floating point values and splits them up into an array of Tables.
 Returns an array of tables
-If there are extra samples at the end of the signal that are less than tableLength, they are ommitted.
+If there are extra samples at the end of the signal that are less than tableLength, they are omitted.
 
 ``` swift
 public class func chopAudioToTables(signal: [Float], tableLength: Int = 2_048) -> [Table] 
@@ -412,7 +412,7 @@ Index offset from current index
 #### Parameters
 
   - i: current index
-  - n: offset idstance
+  - n: offset distance
 
 ### `formIndex(after:)`
 

@@ -176,7 +176,7 @@ public func setLoopInfo(_ duration: Duration, loopCount: Int)
 #### Parameters
 
   - duration: How long the loop will last, from the end of the track backwards
-  - loopCount: how many times to loop. 0 is infinte
+  - loopCount: how many times to loop. 0 is infinite
 
 ### `setLength(_:)`
 
@@ -432,7 +432,7 @@ public func resetToInit()
 
 ### `setMIDIOutput(_:)`
 
-Set the MIDI Ouput
+Set the MIDI Output
 
 ``` swift
 @available(tvOS 12.0, *)

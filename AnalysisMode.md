@@ -1,6 +1,6 @@
 # AnalysisMode
 
-Tyep of analysis
+Type of analysis
 
 ``` swift
 public enum AnalysisMode 

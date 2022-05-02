@@ -144,7 +144,7 @@ public func removeAllInputs()
 
 ### `resizeInputBussesArray(requiredSize:)`
 
-Resize underlying AVAudioMixerNode input busses array to accomodate for required count of inputs.
+Resize underlying AVAudioMixerNode input busses array to accommodate for required count of inputs.
 
 ``` swift
 public func resizeInputBussesArray(requiredSize: Int) -> Int 

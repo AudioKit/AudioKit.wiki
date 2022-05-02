@@ -12,13 +12,14 @@ open class NodeRecorder: NSObject
 
 ## Initializers
 
-### `init(node:file:bus:)`
+### `init(node:file:fileDirectoryURL:bus:)`
 
 Initialize the node recorder
 
 ``` swift
 public init(node: Node,
-                file: AVAudioFile? = NodeRecorder.createTempFile(),
+                file: AVAudioFile? = nil,
+                fileDirectoryURL: URL? = nil,
                 bus: Int = 0) throws 
 ```
 
@@ -28,6 +29,7 @@ Recording buffer size is Settings.recordingBufferLength
 
   - node: Node to record from
   - file: Audio file to record to
+  - fileDirectoryPath: Directory to write audio files to
   - bus: Integer index of the bus to use
 
 ## Properties
@@ -88,20 +90,20 @@ open var audioFile: AVAudioFile?
 
 ## Methods
 
-### `createTempFile()`
+### `createAudioFile(fileDirectoryURL:)`
 
-Returns a CAF file in the NSTemporaryDirectory suitable for writing to via Settings.audioFormat
+Returns a CAF file in specified directory suitable for writing to via Settings.audioFormat
 
 ``` swift
-public static func createTempFile() -> AVAudioFile? 
+public static func createAudioFile(fileDirectoryURL: URL = URL(fileURLWithPath: NSTemporaryDirectory())) -> AVAudioFile? 
 ```
 
-### `removeTempFiles()`
+### `removeRecordedFiles()`
 
-When done with this class, remove any temp files that were created with createTempFile()
+When done with this class, remove any audio files that were created with createAudioFile()
 
 ``` swift
-public static func removeTempFiles() 
+public static func removeRecordedFiles() 
 ```
 
 ### `record()`
@@ -126,4 +128,12 @@ Reset the AVAudioFile to clear previous recordings
 
 ``` swift
 public func reset() throws 
+```
+
+### `createNewFile()`
+
+Creates a new audio file for recording
+
+``` swift
+public func createNewFile() 
 ```

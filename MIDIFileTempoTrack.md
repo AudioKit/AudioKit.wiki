@@ -96,7 +96,7 @@ public var metaEvents: [MIDICustomMetaEvent]
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Array of tempo byts
+Array of tempo bytes
 
 ``` swift
 public var tempoData 

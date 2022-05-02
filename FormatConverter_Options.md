@@ -111,7 +111,7 @@ public var channels: UInt32?
 
 ### `isInterleaved`
 
-Maps to PCM Convertion format option `AVLinearPCMIsNonInterleaved`
+Maps to PCM Conversion format option `AVLinearPCMIsNonInterleaved`
 
 ``` swift
 public var isInterleaved: Bool?

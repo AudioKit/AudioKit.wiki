@@ -141,7 +141,7 @@ public static var audioFormat = defaultAudioFormat
 
 ### `defaultAudioFormat`
 
-Defaul t audio format
+Default audio format
 
 ``` swift
 public static let defaultAudioFormat = AVAudioFormat(standardFormatWithSampleRate: 44_100,

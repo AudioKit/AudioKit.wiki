@@ -352,7 +352,7 @@ public var pitchbendAmount: MIDIWord?
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Array of MIDI events from a MIDI packet list poionter
+Array of MIDI events from a MIDI packet list pointer
 
 ``` swift
 public static func midiEventsFrom(packetListPointer: UnsafePointer<MIDIPacketList>) -> [MIDIEvent] 

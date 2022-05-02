@@ -157,7 +157,7 @@ open func receivedMIDINoteOn(noteNumber: MIDINoteNumber,
 
 #### Parameters
 
-  - noteNumber: MIDI Note Numbe
+  - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
   - channel: MIDI Channel
   - portID: Incoming MIDI Source
@@ -184,7 +184,7 @@ open func receivedMIDINoteOff(noteNumber: MIDINoteNumber,
 
 #### Parameters
 
-  - noteNumber: MIDI Note Numbe
+  - noteNumber: MIDI Note Number
   - velocity: MIDI Velocity
   - channel: MIDI Channel
   - portID: Incoming MIDI Source

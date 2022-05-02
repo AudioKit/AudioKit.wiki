@@ -103,7 +103,7 @@ open override func stop(noteNumber: MIDINoteNumber,
 
   - noteNumber: MIDI Note Number being stopped
   - channel: MIDI Channel
-  - offset: MIDI Timetamp
+  - offset: MIDI Timestamp
 
 </dd>
 </dl>

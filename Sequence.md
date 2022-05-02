@@ -4,7 +4,7 @@
 
 ### `doesNotContain(_:)`
 
-Easer to read alternative to \!contains
+Easier to read alternative to \!contains
 
 ``` swift
 @inline(__always)

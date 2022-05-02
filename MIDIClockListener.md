@@ -158,7 +158,7 @@ public func removeAllObservers()
 <dt><code>!os(tvOS)</code></dt>
 <dd>
 
-Resets the quantumc ounter
+Resets the quantum counter
 
 ``` swift
 public func midiClockFollowerMode() 

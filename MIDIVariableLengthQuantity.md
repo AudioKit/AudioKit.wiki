@@ -1,6 +1,6 @@
 # MIDIVariableLengthQuantity
 
-MIDI Varialbe Length Quantity
+MIDI Variable Length Quantity
 
 ``` swift
 public struct MIDIVariableLengthQuantity 
@@ -22,7 +22,7 @@ public init?(fromBytes data: ArraySlice<MIDIByte>)
 
 ### `init?(fromBytes:)`
 
-Initialize from arry
+Initialize from array
 
 ``` swift
 public init?(fromBytes data: [MIDIByte]) 
