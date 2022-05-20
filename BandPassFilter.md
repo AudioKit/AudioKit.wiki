@@ -78,29 +78,3 @@ Bandwidth (Cents) ranges from 100 to 12000 (Default:​ 600)
 ``` swift
 @Parameter(bandwidthDef) public var bandwidth: AUValue
 ```
-
-### `isStarted`
-
-Tells whether the node is processing (ie. started, playing, or active)
-
-``` swift
-public var isStarted = true
-```
-
-## Methods
-
-### `start()`
-
-Function to start, play, or activate the node, all do the same thing
-
-``` swift
-public func start() 
-```
-
-### `stop()`
-
-Function to stop or bypass the node, both are equivalent
-
-``` swift
-public func stop() 
-```

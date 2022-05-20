@@ -56,7 +56,7 @@ public var dryWetMix: AUValue = 0.5
 Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
-public var isStarted = true
+public internal(set) var isStarted = true
 ```
 
 ## Methods

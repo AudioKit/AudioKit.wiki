@@ -26,7 +26,7 @@ Reset the internal state of the unit
 Fixes issues such as https:​//github.com/AudioKit/AudioKit/issues/2046
 
 ``` swift
-public func reset() 
+func reset() 
 ```
 
 ### `scheduleMIDIEvent(event:offset:)`
@@ -38,7 +38,7 @@ public func reset()
 Schedule an event with an offset
 
 ``` swift
-public func scheduleMIDIEvent(event: MIDIEvent, offset: UInt64 = 0) 
+func scheduleMIDIEvent(event: MIDIEvent, offset: UInt64 = 0) 
 ```
 
 #### Parameters
@@ -51,42 +51,32 @@ public func scheduleMIDIEvent(event: MIDIEvent, offset: UInt64 = 0)
 
 ### `isStarted`
 
-Tells whether the node is processing (ie. started, playing, or active)
-
 ``` swift
-public var isStarted: Bool 
+var isStarted: Bool 
 ```
 
 ### `start()`
 
-Start the node
-
 ``` swift
-public func start() 
+func start() 
 ```
 
 ### `stop()`
 
-Stop the node
-
 ``` swift
-public func stop() 
+func stop() 
 ```
 
 ### `play()`
 
-Play the node
-
 ``` swift
-public func play() 
+func play() 
 ```
 
 ### `bypass()`
 
-Bypass the node
-
 ``` swift
-public func bypass() 
+func bypass() 
 ```
 
 ### `parameters`
@@ -94,7 +84,7 @@ public func bypass()
 All parameters on the Node
 
 ``` swift
-public var parameters: [NodeParameter] 
+var parameters: [NodeParameter] 
 ```
 
 ### `setupParameters()`
@@ -102,7 +92,7 @@ public var parameters: [NodeParameter]
 Set up node parameters using reflection
 
 ``` swift
-public func setupParameters() 
+func setupParameters() 
 ```
 
 ## Requirements
@@ -121,4 +111,36 @@ Internal AVAudioEngine node.
 
 ``` swift
 var avAudioNode: AVAudioNode 
+```
+
+### start()
+
+Start the node
+
+``` swift
+func start()
+```
+
+### stop()
+
+Stop the node
+
+``` swift
+func stop()
+```
+
+### bypass()
+
+Bypass the node
+
+``` swift
+func bypass()
+```
+
+### isStarted
+
+Tells whether the node is processing (ie. started, playing, or active)
+
+``` swift
+var isStarted: Bool 
 ```

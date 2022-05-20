@@ -39,11 +39,3 @@ The player node is scheduling.
 ``` swift
 case scheduling
 ```
-
-### `completed`
-
-The player node completed playback.
-
-``` swift
-case completed
-```

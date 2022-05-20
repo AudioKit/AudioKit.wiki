@@ -57,14 +57,6 @@ Rate (rate) ranges from 0.03125 to 32.0 (Default:​ 1.0)
 public var rate: AUValue = 1.0 
 ```
 
-### `isStarted`
-
-Tells whether the node is processing (ie. started, playing, or active)
-
-``` swift
-public var isStarted: Bool 
-```
-
 ### `pitch`
 
 Pitch (Cents) ranges from -2400 to 2400 (Default:​ 0.0)
@@ -79,22 +71,4 @@ Overlap (generic) ranges from 3.0 to 32.0 (Default:​ 8.0)
 
 ``` swift
 public var overlap: AUValue = 8.0 
-```
-
-## Methods
-
-### `start()`
-
-Function to start, play, or activate the node, all do the same thing
-
-``` swift
-public func start() 
-```
-
-### `stop()`
-
-Function to stop or bypass the node, both are equivalent
-
-``` swift
-public func stop() 
 ```

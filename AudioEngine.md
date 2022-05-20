@@ -204,6 +204,23 @@ public func render(duration: Double) -> AVAudioPCMBuffer
 
 Buffer of rendered audio
 
+### `findAudioUnit(named:)`
+
+Find an Audio Unit on the system by name and load it.
+Make sure to do this before the engine is running to avoid blocking.
+
+``` swift
+public func findAudioUnit(named: String) -> AVAudioUnit? 
+```
+
+#### Parameters
+
+  - named: Display name of the Audio Unit
+
+#### Returns
+
+The Audio Unit's AVAudioUnit
+
 ### `setDevice(_:)`
 
 <dl>

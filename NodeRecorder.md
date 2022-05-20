@@ -12,13 +12,12 @@ open class NodeRecorder: NSObject
 
 ## Initializers
 
-### `init(node:file:fileDirectoryURL:bus:)`
+### `init(node:fileDirectoryURL:bus:)`
 
 Initialize the node recorder
 
 ``` swift
 public init(node: Node,
-                file: AVAudioFile? = nil,
                 fileDirectoryURL: URL? = nil,
                 bus: Int = 0) throws 
 ```
@@ -28,7 +27,6 @@ Recording buffer size is Settings.recordingBufferLength
 #### Parameters
 
   - node: Node to record from
-  - file: Audio file to record to
   - fileDirectoryPath: Directory to write audio files to
   - bus: Integer index of the bus to use
 
@@ -89,6 +87,30 @@ open var audioFile: AVAudioFile?
 ```
 
 ## Methods
+
+### `openFile(file:)`
+
+Open file a for recording
+
+``` swift
+public func openFile(file: inout AVAudioFile?) 
+```
+
+#### Parameters
+
+  - file: Reference to the file you want to record to. Has to be optional because this file will be set to `nil` when the recorder is done using it.
+
+### `closeFile(file:)`
+
+Close file after recording
+
+``` swift
+public func closeFile(file: inout AVAudioFile?) 
+```
+
+#### Parameters
+
+  - file: Reference to the file you want to close
 
 ### `createAudioFile(fileDirectoryURL:)`
 
