@@ -48,6 +48,14 @@ True if we are recording.
 public private(set) var isRecording = false
 ```
 
+### `isPaused`
+
+True if we are paused
+
+``` swift
+public private(set) var isPaused = false
+```
+
 ### `durationToRecord`
 
 An optional duration for the recording to auto-stop when reached
@@ -98,7 +106,7 @@ public func openFile(file: inout AVAudioFile?)
 
 #### Parameters
 
-  - file: Reference to the file you want to record to. Has to be optional because this file will be set to `nil` when the recorder is done using it.
+  - file: Reference to the file you want to record to Has to be optional because the file will be set to `nil` after recording.
 
 ### `closeFile(file:)`
 
@@ -142,6 +150,22 @@ Stop recording
 
 ``` swift
 public func stop() 
+```
+
+### `pause()`
+
+Pause recording
+
+``` swift
+public func pause() 
+```
+
+### `resume()`
+
+Resume recording
+
+``` swift
+public func resume() 
 ```
 
 ### `reset()`
