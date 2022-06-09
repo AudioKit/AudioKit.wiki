@@ -125,6 +125,8 @@ public func hasInput(_ node: Node) -> Bool
 ### `removeInput(_:)`
 
 Remove input from the mixer
+If this is last input's connection,
+input will be detached from the engine.
 
 ``` swift
 public func removeInput(_ node: Node) 
@@ -137,6 +139,8 @@ public func removeInput(_ node: Node)
 ### `removeAllInputs()`
 
 Remove all inputs from the mixer
+Inputs where this mixer is their last connection
+will be detached from the engine.
 
 ``` swift
 public func removeAllInputs() 

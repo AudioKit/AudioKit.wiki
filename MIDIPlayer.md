@@ -15,7 +15,39 @@ public class MIDIPlayer: AVAudioSequencer
 
 ## Inheritance
 
-`AVAudioSequencer`
+`AVAudioSequencer`, `Collection`
+
+## Nested Type Aliases
+
+### `Element`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+This is a collection of AVMusicTracks, so we define element as such
+
+``` swift
+public typealias Element = AVMusicTrack
+```
+
+</dd>
+</dl>
+
+### `Index`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Index by an integer
+
+``` swift
+public typealias Index = Int
+```
+
+</dd>
+</dl>
 
 ## Initializers
 
@@ -40,6 +72,36 @@ public init(audioEngine: AVAudioEngine, filename: String)
 </dl>
 
 ## Properties
+
+### `startIndex`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Start Index
+
+``` swift
+public var startIndex: Index 
+```
+
+</dd>
+</dl>
+
+### `endIndex`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Ending index
+
+``` swift
+public var endIndex: Index 
+```
+
+</dd>
+</dl>
 
 ### `tempo`
 
@@ -117,6 +179,44 @@ public var currentRelativePosition: Duration
 </dl>
 
 ## Methods
+
+### `index(after:)`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Next index
+
+``` swift
+public func index(after index: Index) -> Index 
+```
+
+#### Parameters
+
+  - index: Current Index
+
+#### Returns
+
+Next index
+
+</dd>
+</dl>
+
+### `rewind()`
+
+<dl>
+<dt><code>!os(tvOS)</code></dt>
+<dd>
+
+Rewind the sequence
+
+``` swift
+public func rewind() 
+```
+
+</dd>
+</dl>
 
 ### `sequence(from:)`
 

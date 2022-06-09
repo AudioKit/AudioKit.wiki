@@ -10,16 +10,27 @@ open class NodeRecorder: NSObject
 
 `NSObject`
 
+## Nested Type Aliases
+
+### `RawAudioDataHandler`
+
+Callback type
+
+``` swift
+public typealias RawAudioDataHandler = ([Float]) -> Void
+```
+
 ## Initializers
 
-### `init(node:fileDirectoryURL:bus:)`
+### `init(node:fileDirectoryURL:bus:rawDataTapHandler:)`
 
 Initialize the node recorder
 
 ``` swift
 public init(node: Node,
                 fileDirectoryURL: URL? = nil,
-                bus: Int = 0) throws 
+                bus: Int = 0,
+                rawDataTapHandler: RawAudioDataHandler? = nil) throws 
 ```
 
 Recording buffer size is Settings.recordingBufferLength
@@ -29,6 +40,7 @@ Recording buffer size is Settings.recordingBufferLength
   - node: Node to record from
   - fileDirectoryPath: Directory to write audio files to
   - bus: Integer index of the bus to use
+  - rawDataTapHandler: Raw audio data callback
 
 ## Properties
 
@@ -92,6 +104,14 @@ return the AVAudioFile for reading
 
 ``` swift
 open var audioFile: AVAudioFile? 
+```
+
+### `rawDataTapHandler`
+
+Callback of incoming audio floating point values for monitoring purposes
+
+``` swift
+public var rawDataTapHandler: RawAudioDataHandler?
 ```
 
 ## Methods
