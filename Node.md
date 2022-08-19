@@ -79,6 +79,12 @@ func play()
 func bypass() 
 ```
 
+### `outputFormat`
+
+``` swift
+var outputFormat: AVAudioFormat 
+```
+
 ### `parameters`
 
 All parameters on the Node
@@ -93,6 +99,12 @@ Set up node parameters using reflection
 
 ``` swift
 func setupParameters() 
+```
+
+### `install(tap:bufferSize:)`
+
+``` swift
+public func install(tap: Tap, bufferSize: UInt32) 
 ```
 
 ## Requirements
@@ -143,4 +155,13 @@ Tells whether the node is processing (ie. started, playing, or active)
 
 ``` swift
 var isStarted: Bool 
+```
+
+### outputFormat
+
+Audio format to use when connecting this node.
+Defaults to `Settings.audioFormat`.
+
+``` swift
+var outputFormat: AVAudioFormat 
 ```

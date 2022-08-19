@@ -91,6 +91,7 @@
     Pure Swift Noise Generator
   - [PlaygroundOscillator](./PlaygroundOscillator):
     Pure Swift oscillator
+  - [MatrixMixer](./MatrixMixer)
   - [Mixer](./Mixer):
     AudioKit version of Apple's Mixer Node. Mixes a variadic list of Nodes.
   - [NodeParameter](./NodeParameter):
@@ -291,6 +292,8 @@
     Function type for MIDI callbacks
   - [BPM](./BPM):
     Type alias for Tempo to make it clear when we're working with tempo in beats per minute
+  - [Handler](./Handler):
+    Callback type
 
 # Global Functions
 
@@ -305,6 +308,7 @@
     but that might be removed if it shows any negative performance impact (Apple recommends against it).
   - [ceil(\_:​)](./ceil\(__\)):
     Upper bound of a duration, in beats
+  - [handleTap(buffer:​at:​)](./handleTap\(buffer_at_\))
 
 # Global Variables
 

@@ -8,5 +8,5 @@ Easier to read alternative to \!contains
 
 ``` swift
 @inline(__always)
-    public func doesNotContain(_ member: Element) -> Bool 
+    func doesNotContain(_ member: Element) -> Bool 
 ```

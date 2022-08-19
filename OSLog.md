@@ -7,7 +7,7 @@
 Generic AudioKit log
 
 ``` swift
-public static let general 
+static let general 
 ```
 
 ### `settings`
@@ -15,7 +15,7 @@ public static let general
 Settings-related log
 
 ``` swift
-public static let settings 
+static let settings 
 ```
 
 ### `midi`
@@ -23,7 +23,7 @@ public static let settings
 MIDI related log
 
 ``` swift
-public static let midi 
+static let midi 
 ```
 
 ### `fileHandling`
@@ -31,5 +31,5 @@ public static let midi
 Log revolving around finding, reading, and writing files
 
 ``` swift
-public static let fileHandling 
+static let fileHandling 
 ```

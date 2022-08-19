@@ -37,7 +37,7 @@ public var hex: String
 Calculate frequency from a MIDI Note Number
 
 ``` swift
-public func midiNoteToFrequency(_ aRef: AUValue = 440.0) -> AUValue 
+func midiNoteToFrequency(_ aRef: AUValue = 440.0) -> AUValue 
 ```
 
 #### Parameters

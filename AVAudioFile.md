@@ -7,7 +7,7 @@
 Convenience init to instantiate a file from an AVAudioPCMBuffer.
 
 ``` swift
-public convenience init(url: URL, fromBuffer buffer: AVAudioPCMBuffer) throws 
+convenience init(url: URL, fromBuffer buffer: AVAudioPCMBuffer) throws 
 ```
 
 ## Properties
@@ -17,7 +17,7 @@ public convenience init(url: URL, fromBuffer buffer: AVAudioPCMBuffer) throws
 Duration in seconds
 
 ``` swift
-public var duration: TimeInterval 
+var duration: TimeInterval 
 ```
 
 ### `peak`
@@ -25,7 +25,7 @@ public var duration: TimeInterval
 returns the max level in the file as a Peak struct
 
 ``` swift
-public var peak: AVAudioPCMBuffer.Peak? 
+var peak: AVAudioPCMBuffer.Peak? 
 ```
 
 ## Methods
@@ -35,7 +35,7 @@ public var peak: AVAudioPCMBuffer.Peak?
 converts to a 32 bit PCM buffer
 
 ``` swift
-public func toAVAudioPCMBuffer() -> AVAudioPCMBuffer? 
+func toAVAudioPCMBuffer() -> AVAudioPCMBuffer? 
 ```
 
 ### `toFloatChannelData()`
@@ -43,7 +43,7 @@ public func toAVAudioPCMBuffer() -> AVAudioPCMBuffer?
 converts to Swift friendly Float array
 
 ``` swift
-public func toFloatChannelData() -> FloatChannelData? 
+func toFloatChannelData() -> FloatChannelData? 
 ```
 
 ### `extract(to:from:to:fadeInTime:fadeOutTime:)`
@@ -51,23 +51,23 @@ public func toFloatChannelData() -> FloatChannelData?
 Will return a 32bit CAF file with the format of this buffer
 
 ``` swift
-@discardableResult public func extract(to outputURL: URL,
-                                           from startTime: TimeInterval,
-                                           to endTime: TimeInterval,
-                                           fadeInTime: TimeInterval = 0,
-                                           fadeOutTime: TimeInterval = 0) -> AVAudioFile? 
+@discardableResult func extract(to outputURL: URL,
+                                    from startTime: TimeInterval,
+                                    to endTime: TimeInterval,
+                                    fadeInTime: TimeInterval = 0,
+                                    fadeOutTime: TimeInterval = 0) -> AVAudioFile?
 ```
 
 ### `extract(to:from:to:fadeInTime:fadeOutTime:options:completionHandler:)`
 
 ``` swift
-public func extract(to url: URL,
-                        from startTime: TimeInterval,
-                        to endTime: TimeInterval,
-                        fadeInTime: TimeInterval = 0,
-                        fadeOutTime: TimeInterval = 0,
-                        options: FormatConverter.Options? = nil,
-                        completionHandler: FormatConverter.FormatConverterCallback? = nil) 
+func extract(to url: URL,
+                 from startTime: TimeInterval,
+                 to endTime: TimeInterval,
+                 fadeInTime: TimeInterval = 0,
+                 fadeOutTime: TimeInterval = 0,
+                 options: FormatConverter.Options? = nil,
+                 completionHandler: FormatConverter.FormatConverterCallback? = nil)
 ```
 
   - Returns: An extracted section of this file of the passed in conversion options

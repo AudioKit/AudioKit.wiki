@@ -28,7 +28,7 @@ converter.start { error in
 FormatConverterCallback is the callback format for start()
 
 ``` swift
-public typealias FormatConverterCallback = (_ error: Error?) -> Void
+typealias FormatConverterCallback = (_ error: Error?) -> Void
 ```
 
 #### Parameters
@@ -44,7 +44,7 @@ init with input, output and options - then start()
 ``` swift
 public init(inputURL: URL,
                 outputURL: URL,
-                options: Options? = nil) 
+                options: Options? = nil)
 ```
 
 ## Properties
@@ -78,13 +78,13 @@ public var options: Options?
 Formats that this class can write
 
 ``` swift
-public static let outputFormats = ["wav", "aif", "caf", "m4a"]
+static let outputFormats = ["wav", "aif", "caf", "m4a"]
 ```
 
 ### `defaultOutputFormat`
 
 ``` swift
-public static let defaultOutputFormat = "wav"
+static let defaultOutputFormat = "wav"
 ```
 
 ### `inputFormats`
@@ -92,7 +92,7 @@ public static let defaultOutputFormat = "wav"
 Formats that this class can read
 
 ``` swift
-public static let inputFormats = FormatConverter.outputFormats + [
+static let inputFormats = FormatConverter.outputFormats + [
         "mp3", "snd", "au", "sd2",
         "aif", "aiff", "aifc", "aac",
         "mp4", "m4v", "mov", "ts",
@@ -107,7 +107,7 @@ public static let inputFormats = FormatConverter.outputFormats + [
 Is this file a PCM file?
 
 ``` swift
-public class func isPCM(url: URL, ignorePathExtension: Bool = false) -> Bool? 
+class func isPCM(url: URL, ignorePathExtension _: Bool = false) -> Bool? 
 ```
 
 #### Parameters
@@ -124,7 +124,7 @@ Bool or nil if it couldn't be determined
 Compressed format or not
 
 ``` swift
-public class func isCompressed(url: URL, ignorePathExtension: Bool = false) -> Bool? 
+class func isCompressed(url: URL, ignorePathExtension: Bool = false) -> Bool? 
 ```
 
 ### `start(completionHandler:)`

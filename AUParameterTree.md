@@ -10,5 +10,5 @@ class func createParameter(identifier: String,
                                address: AUParameterAddress,
                                range: ClosedRange<AUValue>,
                                unit: AudioUnitParameterUnit,
-                               flags: AudioUnitParameterOptions) -> AUParameter 
+                               flags: AudioUnitParameterOptions) -> AUParameter
 ```

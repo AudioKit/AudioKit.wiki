@@ -7,5 +7,5 @@
 Useful fo converting camel case enums to UI strings
 
 ``` swift
-public func titleCase() -> String 
+func titleCase() -> String 
 ```

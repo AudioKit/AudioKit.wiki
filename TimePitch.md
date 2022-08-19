@@ -21,7 +21,8 @@ public init(
         _ input: Node,
         rate: AUValue = 1.0,
         pitch: AUValue = 0.0,
-        overlap: AUValue = 8.0) 
+        overlap: AUValue = 8.0
+    ) 
 ```
 
 #### Parameters

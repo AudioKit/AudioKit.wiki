@@ -19,7 +19,7 @@ public init(identifier: String,
                 defaultValue: AUValue,
                 range: ClosedRange<AUValue>,
                 unit: AudioUnitParameterUnit,
-                flags: AudioUnitParameterOptions = .default) 
+                flags: AudioUnitParameterOptions = .default)
 ```
 
 #### Parameters

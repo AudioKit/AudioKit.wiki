@@ -54,7 +54,7 @@ public convenience init?(buffer: AVAudioPCMBuffer)
 Synonym for isPlaying
 
 ``` swift
-public var isStarted: Bool 
+var isStarted: Bool 
 ```
 
 ### `connections`
@@ -205,9 +205,9 @@ Schedule a buffer to play at a a specific time, with options
 
 ``` swift
 @available(*, deprecated, renamed: "schedule(at:)")
-    public func scheduleBuffer(_ buffer: AVAudioPCMBuffer,
-                               at when: AVAudioTime?,
-                               options: AVAudioPlayerNodeBufferOptions = []) 
+    func scheduleBuffer(_ buffer: AVAudioPCMBuffer,
+                        at when: AVAudioTime?,
+                        options: AVAudioPlayerNodeBufferOptions = [])
 ```
 
 #### Parameters
@@ -222,9 +222,9 @@ Schedule a buffer to play from a URL, at a a specific time, with options
 
 ``` swift
 @available(*, deprecated, renamed: "schedule(at:)")
-    public func scheduleBuffer(url: URL,
-                               at when: AVAudioTime?,
-                               options: AVAudioPlayerNodeBufferOptions = []) 
+    func scheduleBuffer(url: URL,
+                        at when: AVAudioTime?,
+                        options: AVAudioPlayerNodeBufferOptions = [])
 ```
 
 #### Parameters
@@ -239,8 +239,8 @@ Schedule a file to play at a a specific time
 
 ``` swift
 @available(*, deprecated, renamed: "schedule(at:)")
-    public func scheduleFile(_ file: AVAudioFile,
-                             at when: AVAudioTime?) 
+    func scheduleFile(_ file: AVAudioFile,
+                      at when: AVAudioTime?)
 ```
 
 #### Parameters
@@ -254,10 +254,10 @@ Schedule a file to play at a a specific time
 Play now or at a future time
 
 ``` swift
-public func play(from startTime: TimeInterval? = nil,
-                     to endTime: TimeInterval? = nil,
-                     at when: AVAudioTime? = nil,
-                     completionCallbackType: AVAudioPlayerNodeCompletionCallbackType = .dataPlayedBack) 
+func play(from startTime: TimeInterval? = nil,
+              to endTime: TimeInterval? = nil,
+              at when: AVAudioTime? = nil,
+              completionCallbackType: AVAudioPlayerNodeCompletionCallbackType = .dataPlayedBack)
 ```
 
 #### Parameters
@@ -270,7 +270,7 @@ public func play(from startTime: TimeInterval? = nil,
 Pauses audio player. Calling play() will resume from the paused time.
 
 ``` swift
-public func pause() 
+func pause() 
 ```
 
 ### `resume()`
@@ -278,7 +278,7 @@ public func pause()
 Resumes audio player from paused time
 
 ``` swift
-public func resume() 
+func resume() 
 ```
 
 ### `getCurrentTime()`
@@ -287,7 +287,7 @@ Gets the accurate playhead time regardless of seeking and pausing
 Can't be relied on if playerNode has its playstate modified directly
 
 ``` swift
-public func getCurrentTime() -> TimeInterval 
+func getCurrentTime() -> TimeInterval 
 ```
 
 ### `seek(time:)`
@@ -296,7 +296,7 @@ Sets the player's audio file to a certain time in the track (in seconds)
 and respects the players current play state
 
 ``` swift
-public func seek(time: TimeInterval) 
+func seek(time: TimeInterval) 
 ```
 
   - time seconds into the audio file to set playhead
@@ -306,7 +306,7 @@ public func seek(time: TimeInterval)
 Synonym for play()
 
 ``` swift
-public func start() 
+func start() 
 ```
 
 ### `stop()`
@@ -314,7 +314,7 @@ public func start()
 Stop audio player. This won't generate a callback event
 
 ``` swift
-public func stop() 
+func stop() 
 ```
 
 ### `schedule(at:completionCallbackType:)`
@@ -324,7 +324,7 @@ or the player will call it when play() is called to load the audio data
 
 ``` swift
 public func schedule(at when: AVAudioTime? = nil,
-                         completionCallbackType: AVAudioPlayerNodeCompletionCallbackType = .dataPlayedBack) 
+                         completionCallbackType: AVAudioPlayerNodeCompletionCallbackType = .dataPlayedBack)
 ```
 
 #### Parameters
@@ -352,7 +352,7 @@ Load an AVAudioFIle, optionally buffered
 ``` swift
 public func load(file: AVAudioFile,
                      buffered: Bool? = nil,
-                     preserveEditTime: Bool = false) throws 
+                     preserveEditTime: Bool = false) throws
 ```
 
 #### Parameters

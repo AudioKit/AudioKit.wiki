@@ -34,7 +34,8 @@ public init(
         cubicTerm: AUValue = cubicTermDef.defaultValue,
         polynomialMix: AUValue = polynomialMixDef.defaultValue,
         softClipGain: AUValue = softClipGainDef.defaultValue,
-        finalMix: AUValue = finalMixDef.defaultValue) 
+        finalMix: AUValue = finalMixDef.defaultValue
+    ) 
 ```
 
 #### Parameters

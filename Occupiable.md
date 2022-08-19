@@ -13,7 +13,7 @@ public protocol Occupiable
 Contains no elements
 
 ``` swift
-public var isNotEmpty: Bool 
+var isNotEmpty: Bool 
 ```
 
 ## Requirements

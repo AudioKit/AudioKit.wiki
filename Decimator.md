@@ -21,7 +21,8 @@ public init(
         _ input: Node,
         decimation: AUValue = decimationDef.defaultValue,
         rounding: AUValue = roundingDef.defaultValue,
-        finalMix: AUValue = finalMixDef.defaultValue) 
+        finalMix: AUValue = finalMixDef.defaultValue
+    ) 
 ```
 
 #### Parameters

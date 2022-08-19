@@ -67,6 +67,7 @@
   - [MIDITimeFormat](./MIDITimeFormat)
   - [MIDITimeout](./MIDITimeout)
   - [MIDIVariableLengthQuantity](./MIDIVariableLengthQuantity)
+  - [MatrixMixer](./MatrixMixer)
   - [Mixer](./Mixer)
   - [MultiChannelInputNodeTap](./MultiChannelInputNodeTap)
   - [MultiChannelInputNodeTap.FileChannel](./MultiChannelInputNodeTap.FileChannel)
@@ -136,6 +137,7 @@
   - [CVoidCallback](./CVoidCallback)
   - [DeviceID](./DeviceID)
   - [FloatChannelData](./FloatChannelData)
+  - [Handler](./Handler)
   - [MIDIByte](./MIDIByte)
   - [MIDICallback](./MIDICallback)
   - [MIDIChannel](./MIDIChannel)
@@ -161,6 +163,7 @@
   - [Log(\_:log:type:file:function:line:)](./Log\(__log_type_file_function_line_\))
   - [ceil(\_:)](./ceil\(__\))
   - [fourCC(\_:)](./fourCC\(__\))
+  - [handleTap(buffer:at:)](./handleTap\(buffer_at_\))
   - [loadAudioSignal(audioURL:)](./loadAudioSignal\(audioURL_\))
 
 </details>

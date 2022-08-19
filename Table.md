@@ -61,7 +61,7 @@ Initialize and set up the default table
 ``` swift
 public init(_ type: TableType = .sine,
                 phase: Float = 0,
-                count: IndexDistance = 4_096) 
+                count: IndexDistance = 4096)
 ```
 
 #### Parameters
@@ -166,8 +166,8 @@ This method outputs an array where each entry is a tuple of frequency and the ma
 This method is "pitch"-based, which is not the only way to distribute harmonics.
 
 ``` swift
-public class func harmonicPitchRange(rootFrequency: Double = 8.175_798_915_643_75,
-                                         octaveStepSize: Double = 1) -> [(Double, Int)] 
+class func harmonicPitchRange(rootFrequency: Double = 8.175_798_915_643_75,
+                                  octaveStepSize: Double = 1) -> [(Double, Int)]
 ```
 
 Parameters:
@@ -206,9 +206,9 @@ This method outputs an array where each entry is a tuple of frequency and the ma
 This method is "pitch"-based, which may not be the best way to distribute harmonics.
 
 ``` swift
-public class func harmonicFrequencyRange(f0: Double = 130.812_782_650_3,
-                                             f1: Double = 2_093.004_522_404_8,
-                                             wavetableCount: Int = 12) -> [(Double, Int)] 
+class func harmonicFrequencyRange(f0: Double = 130.812_782_650_3,
+                                      f1: Double = 2093.004_522_404_8,
+                                      wavetableCount: Int = 12) -> [(Double, Int)]
 ```
 
 The design is to create wavetables with the most harmonics for frequencies LESS THAN the frequency of the table.
@@ -227,7 +227,7 @@ Set table values to sum of sines approximating a sawtooth with harmonicCount har
 Parameters:​
 
 ``` swift
-public func sawtooth(harmonicCount: Int = 1_024, clear: Bool = true) 
+func sawtooth(harmonicCount: Int = 1024, clear: Bool = true) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -240,7 +240,7 @@ Set table values to sum of sines approximating a square with harmonicCount harmo
 Parameters:​
 
 ``` swift
-public func square(harmonicCount: Int = 1_024, clear: Bool = true) 
+func square(harmonicCount: Int = 1024, clear: Bool = true) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -253,7 +253,7 @@ Set table values to sum of sines approximating a triangle with harmonicCount har
 Parameters:​
 
 ``` swift
-public func triangle(harmonicCount: Int = 1_024, clear: Bool = true) 
+func triangle(harmonicCount: Int = 1024, clear: Bool = true) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -267,7 +267,7 @@ Due to DC component, and scaling/normalizing, a "clear" parameter is not provide
 Parameters:​
 
 ``` swift
-public func pwm(harmonicCount: Int = 1_024, period: Float = 1 / 8) 
+func pwm(harmonicCount: Int = 1024, period: Float = 1 / 8) 
 ```
 
   - harmonicCount: the number of harmonics to synthesize
@@ -279,7 +279,7 @@ public func pwm(harmonicCount: Int = 1_024, period: Float = 1 / 8)
 returns a tuple with min, max, absMax
 
 ``` swift
-public func minMax() -> (min: Float, max: Float, absMax: Float) 
+func minMax() -> (min: Float, max: Float, absMax: Float) 
 ```
 
 ### `normalize()`
@@ -287,7 +287,7 @@ public func minMax() -> (min: Float, max: Float, absMax: Float)
 In-place normalize
 
 ``` swift
-public func normalize() 
+func normalize() 
 ```
 
 ### `reverse()`
@@ -295,7 +295,7 @@ public func normalize()
 In-place reverse samples
 
 ``` swift
-public func reverse() 
+func reverse() 
 ```
 
 ### `invert()`
@@ -303,7 +303,7 @@ public func reverse()
 In-place invert samples
 
 ``` swift
-public func invert() 
+func invert() 
 ```
 
 ### `msd(t:)`
@@ -311,7 +311,7 @@ public func invert()
 compare self with t, return mean-squared distance.
 
 ``` swift
-public func msd(t: Table) -> Element 
+func msd(t: Table) -> Element 
 ```
 
 ### `createInterpolatedTables(inputTables:desiredTableCount:)`
@@ -321,7 +321,7 @@ Parameters:​
 
 ``` swift
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    public class func createInterpolatedTables(inputTables: [Table], desiredTableCount: Int = 256) -> [Table] 
+    class func createInterpolatedTables(inputTables: [Table], desiredTableCount: Int = 256) -> [Table] 
 ```
 
   - inputTables: tables to be interpolated between
@@ -334,7 +334,7 @@ Takes an array of tables and resamples each table to have a lesser number of sam
 Returns an array of downsampled tables
 
 ``` swift
-public class func downSampleTables(inputTables: [Table], to sampleCount: Int = 64) -> [Table] 
+class func downSampleTables(inputTables: [Table], to sampleCount: Int = 64) -> [Table] 
 ```
 
 Parameters:
@@ -350,7 +350,7 @@ Returns an array of tables
 If there are extra samples at the end of the signal that are less than tableLength, they are omitted.
 
 ``` swift
-public class func chopAudioToTables(signal: [Float], tableLength: Int = 2_048) -> [Table] 
+class func chopAudioToTables(signal: [Float], tableLength: Int = 2048) -> [Table] 
 ```
 
 Parameters:
@@ -365,7 +365,7 @@ Creates an array of tables from a url to an audio file
 
 ``` swift
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    public class func createWavetableArray(_ url: URL, tableLength: Int = 2_048) -> [Table] 
+    class func createWavetableArray(_ url: URL, tableLength: Int = 2048) -> [Table] 
 ```
 
 Parameters:

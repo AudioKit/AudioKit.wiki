@@ -52,7 +52,7 @@ public init(musicTrack: MusicTrack, sequencer: AppleSequencer)
 Array of Apple MIDI Events
 
 ``` swift
-open var eventData: [AppleMIDIEvent]? 
+var eventData: [AppleMIDIEvent]? 
 ```
 
 ### `noteData`
@@ -60,7 +60,7 @@ open var eventData: [AppleMIDIEvent]?
 Array of Apple MIDI Events
 
 ``` swift
-open var noteData: [AppleMIDIEvent]? 
+var noteData: [AppleMIDIEvent]? 
 ```
 
 ### `programChangeEvents`
@@ -68,7 +68,7 @@ open var noteData: [AppleMIDIEvent]?
 Array of MIDI Program Change Events
 
 ``` swift
-open var programChangeEvents: [MIDIProgramChangeEvent] 
+var programChangeEvents: [MIDIProgramChangeEvent] 
 ```
 
 ### `internalMusicTrack`
@@ -150,7 +150,7 @@ open var isEmpty: Bool
 Get debug information
 
 ``` swift
-public func debug() 
+func debug() 
 ```
 
 ### `setNodeOutput(_:)`
@@ -258,7 +258,7 @@ public func add(noteNumber: MIDINoteNumber,
                     velocity: MIDIVelocity,
                     position: Duration,
                     duration: Duration,
-                    channel: MIDIChannel = 0) 
+                    channel: MIDIChannel = 0)
 ```
 
 #### Parameters
@@ -302,7 +302,7 @@ Add Controller change to sequence
 public func addController(_ controller: MIDIByte,
                               value: MIDIByte,
                               position: Duration,
-                              channel: MIDIChannel = 0) 
+                              channel: MIDIChannel = 0)
 ```
 
 #### Parameters
@@ -319,7 +319,7 @@ Add polyphonic key pressure (a.k.a aftertouch)
 ``` swift
 public func addAftertouch(_ noteNumber: MIDINoteNumber,
                               pressure: MIDIByte,
-                              position: Duration, channel: MIDIChannel = 0) 
+                              position: Duration, channel: MIDIChannel = 0)
 ```
 
 #### Parameters
@@ -336,7 +336,7 @@ Add channel pressure (a.k.a. global aftertouch)
 ``` swift
 public func addChannelAftertouch(pressure: MIDIByte,
                                      position: Duration,
-                                     channel: MIDIChannel = 0) 
+                                     channel: MIDIChannel = 0)
 ```
 
 #### Parameters
@@ -363,9 +363,9 @@ public func addSysEx(_ data: [MIDIByte], position: Duration)
 Add Pitch Bend change to sequence
 
 ``` swift
-public func addPitchBend(_ value: Int = 8_192,
+public func addPitchBend(_ value: Int = 8192,
                              position: Duration,
-                             channel: MIDIChannel = 0) 
+                             channel: MIDIChannel = 0)
 ```
 
   - 8192 is no pitch bend.

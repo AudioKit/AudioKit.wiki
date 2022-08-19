@@ -23,7 +23,7 @@ public init()
 Nice printout of all the node connections
 
 ``` swift
-public var connectionTreeDescription: String 
+var connectionTreeDescription: String 
 ```
 
 ### `avEngine`
@@ -266,10 +266,10 @@ Render output to an AVAudioFile for a duration.
 ``` swift
 @available(iOS 11, macOS 10.13, tvOS 11, *)
     public func renderToFile(_ audioFile: AVAudioFile,
-                             maximumFrameCount: AVAudioFrameCount = 4_096,
+                             maximumFrameCount: AVAudioFrameCount = 4096,
                              duration: Double,
                              prerender: (() -> Void)? = nil,
-                             progress: ((Double) -> Void)? = nil) throws 
+                             progress: ((Double) -> Void)? = nil) throws
 ```
 
 NOTE: This will NOT render sequencer content;

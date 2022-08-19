@@ -17,13 +17,19 @@ open class AppleSampler: Node
 
 ## Initializers
 
-### `init(file:)`
+### `init()`
 
 Initialize the sampler node
 
 ``` swift
+public init() 
+```
+
+### `init(file:)`
+
+``` swift
 @available(*, deprecated, message: "Start using URLs since files can come from various places.")
-    public init(file: String? = nil) 
+    public init(file: String) 
 ```
 
 ## Properties
@@ -109,7 +115,7 @@ public var tuning: AUValue
 Load a Bank from a SoundFont SF2 sample data file or a DLS file
 
 ``` swift
-public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bundle = .main) throws 
+func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
@@ -124,7 +130,7 @@ public func loadSoundFont(_ file: String, preset: Int, bank: Int, in bundle: Bun
 Load a Melodic SoundFont SF2 sample data file or a DLS file
 
 ``` swift
-public func loadMelodicSoundFont(url: URL, preset: Int, in bundle: Bundle = .main) throws 
+func loadMelodicSoundFont(url: URL, preset: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
@@ -138,7 +144,7 @@ public func loadMelodicSoundFont(url: URL, preset: Int, in bundle: Bundle = .mai
 Load a Percussive SoundFont SF2 sample data file or a DLS file
 
 ``` swift
-public func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: Bundle = .main) throws 
+func loadPercussiveSoundFont(_ file: String, preset: Int = 0, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
@@ -176,7 +182,7 @@ public func loadAudioFile(_ file: AVAudioFile) throws
 Load an array of AVAudioFiles
 
 ``` swift
-public func loadAudioFiles(_ files: [AVAudioFile] ) throws 
+public func loadAudioFiles(_ files: [AVAudioFile]) throws 
 ```
 
 If a file name ends with a note name (ex: "violinC3.wav")
@@ -208,7 +214,7 @@ Play a MIDI Note or trigger a sample
 ``` swift
 open func play(noteNumber: MIDINoteNumber = 60,
                    velocity: MIDIVelocity = 127,
-                   channel: MIDIChannel = 0) 
+                   channel: MIDIChannel = 0)
 ```
 
 NB: when using an audio file, noteNumber 60 will play back the file at normal
@@ -261,7 +267,7 @@ Load an AUPreset file
 
 ``` swift
 @available(*, deprecated, message: "Start using URLs since files can come from various places.")
-    public func loadAUPreset(_ file: String) throws 
+    func loadAUPreset(_ file: String) throws 
 ```
 
 #### Parameters
@@ -274,7 +280,7 @@ Load a EXS24 sample data file
 
 ``` swift
 @available(*, deprecated, message: "Start using URLs since files can come from various places.")
-    public func loadEXS24(_ file: String) throws 
+    func loadEXS24(_ file: String) throws 
 ```
 
 #### Parameters
@@ -287,7 +293,7 @@ Load a Melodic SoundFont SF2 sample data file or a DLS file
 
 ``` swift
 @available(*, deprecated, message: "Start using URLs since files can come from various places.")
-    public func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle = .main) throws 
+    func loadMelodicSoundFont(_ file: String, preset: Int, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters
@@ -304,7 +310,7 @@ an EXS24 instrument, a single audio file, or an array of audio files.
 
 ``` swift
 @available(*, deprecated, message: "Start using URLs since files can come from various places.")
-    public func loadPath(_ filePath: String) throws 
+    func loadPath(_ filePath: String) throws 
 ```
 
 #### Parameters
@@ -317,7 +323,7 @@ Load a wav file
 
 ``` swift
 @available(*, deprecated, message: "Start using URLs since files can come from various places.")
-    public func loadWav(_ file: String, in bundle: Bundle = .main) throws 
+    func loadWav(_ file: String, in bundle: Bundle = .main) throws 
 ```
 
 #### Parameters

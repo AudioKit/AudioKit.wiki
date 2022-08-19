@@ -4,7 +4,7 @@ The conversion options, leave any property nil to adopt the value of the input f
 bitRate assumes a stereo bit rate and the converter will half it for mono
 
 ``` swift
-public struct Options 
+struct Options 
 ```
 
 ## Initializers
@@ -48,7 +48,7 @@ Create PCM Options
 public init?(pcmFormat: String,
                      sampleRate: Double? = nil,
                      bitDepth: UInt32? = nil,
-                     channels: UInt32? = nil) 
+                     channels: UInt32? = nil)
 ```
 
 #### Parameters

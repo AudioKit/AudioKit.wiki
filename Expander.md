@@ -23,7 +23,8 @@ public init(
         expansionThreshold: AUValue = expansionThresholdDef.defaultValue,
         attackTime: AUValue = attackTimeDef.defaultValue,
         releaseTime: AUValue = releaseTimeDef.defaultValue,
-        masterGain: AUValue = masterGainDef.defaultValue) 
+        masterGain: AUValue = masterGainDef.defaultValue
+    ) 
 ```
 
 #### Parameters

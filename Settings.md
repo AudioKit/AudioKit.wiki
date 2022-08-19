@@ -21,7 +21,7 @@ public class Settings: NSObject
 Global audio format AudioKit will default to for new objects and connections
 
 ``` swift
-public static var audioFormat = defaultAudioFormat 
+static var audioFormat = defaultAudioFormat 
 ```
 
 </dd>
@@ -36,7 +36,7 @@ public static var audioFormat = defaultAudioFormat
 Whether haptics and system sounds are played while a microphone is setup or recording is active
 
 ``` swift
-public static var allowHapticsAndSystemSoundsDuringRecording: Bool = false 
+static var allowHapticsAndSystemSoundsDuringRecording: Bool = false 
 ```
 
 </dd>
@@ -51,7 +51,7 @@ public static var allowHapticsAndSystemSoundsDuringRecording: Bool = false
 Enable AudioKit AVAudioSession Category Management
 
 ``` swift
-public static var disableAVAudioSessionCategoryManagement: Bool = false
+static var disableAVAudioSessionCategoryManagement: Bool = false
 ```
 
 </dd>
@@ -67,7 +67,7 @@ The hardware ioBufferDuration. Setting this will request the new value, getting
 will query the hardware.
 
 ``` swift
-public static var ioBufferDuration: Double 
+static var ioBufferDuration: Double 
 ```
 
 </dd>
@@ -86,7 +86,7 @@ the app is in, or entering, a background state. This can help prevent a potentia
 AudioEngine to attempt to start while the app is not active and background audio is not supported.
 
 ``` swift
-public static let appSupportsBackgroundAudio = (
+static let appSupportsBackgroundAudio = (
             Bundle.main.infoDictionary?["UIBackgroundModes"] as? [String])?.contains("audio") ?? false
 ```
 
@@ -102,7 +102,7 @@ public static let appSupportsBackgroundAudio = (
 Shortcut for AVAudioSession.sharedInstance()
 
 ``` swift
-public static let session 
+static let session 
 ```
 
 </dd>
@@ -118,7 +118,7 @@ Checks if headphones are connected
 Returns true if headPhones are connected, otherwise return false
 
 ``` swift
-public static var headPhonesPlugged: Bool 
+static var headPhonesPlugged: Bool 
 ```
 
 </dd>
@@ -215,7 +215,7 @@ public static var enableLogging: Bool = true
 Convenience method accessible from Objective-C
 
 ``` swift
-public static func setSession(category: SessionCategory, options: UInt) throws 
+static func setSession(category: SessionCategory, options: UInt) throws 
 ```
 
 </dd>
@@ -230,8 +230,8 @@ public static func setSession(category: SessionCategory, options: UInt) throws
 Set the audio session type
 
 ``` swift
-public static func setSession(category: SessionCategory,
-                                      with options: AVAudioSession.CategoryOptions = []) throws 
+static func setSession(category: SessionCategory,
+                               with options: AVAudioSession.CategoryOptions = []) throws
 ```
 
 </dd>

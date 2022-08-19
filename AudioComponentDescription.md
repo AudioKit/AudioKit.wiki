@@ -7,7 +7,7 @@
 Initialize with type and sub-type
 
 ``` swift
-public init(type: OSType, subType: OSType) 
+init(type: OSType, subType: OSType) 
 ```
 
 #### Parameters
@@ -20,7 +20,7 @@ public init(type: OSType, subType: OSType)
 Initialize with an Apple effect
 
 ``` swift
-public init(appleEffect subType: OSType) 
+init(appleEffect subType: OSType) 
 ```
 
 #### Parameters
@@ -32,7 +32,7 @@ public init(appleEffect subType: OSType)
 Initialize as an effect with sub-type
 
 ``` swift
-public init(effect subType: OSType) 
+init(effect subType: OSType) 
 ```
 
 #### Parameters
@@ -44,7 +44,7 @@ public init(effect subType: OSType)
 Initialize as an effect with sub-type string
 
 ``` swift
-public init(effect subType: String) 
+init(effect subType: String) 
 ```
 
 #### Parameters
@@ -56,7 +56,7 @@ public init(effect subType: String)
 Initialize as a mixer with a sub-type string
 
 ``` swift
-public init(mixer subType: String) 
+init(mixer subType: String) 
 ```
 
 #### Parameters
@@ -68,7 +68,7 @@ public init(mixer subType: String)
 Initialize as a generator with a sub-type string
 
 ``` swift
-public init(generator subType: String) 
+init(generator subType: String) 
 ```
 
 #### Parameters
@@ -80,7 +80,7 @@ public init(generator subType: String)
 Initialize as an instrument with a sub-type string
 
 ``` swift
-public init(instrument subType: String) 
+init(instrument subType: String) 
 ```
 
 #### Parameters

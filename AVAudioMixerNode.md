@@ -7,5 +7,5 @@
 Make a connection without breaking other connections.
 
 ``` swift
-public func connectMixer(input: AVAudioNode, format: AVAudioFormat? = Settings.audioFormat) 
+func connectMixer(input: AVAudioNode, format: AVAudioFormat) 
 ```

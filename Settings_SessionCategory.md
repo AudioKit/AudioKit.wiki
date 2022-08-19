@@ -7,7 +7,7 @@
 Enum of available AVAudioSession Categories
 
 ``` swift
-public enum SessionCategory: Int, CustomStringConvertible 
+enum SessionCategory: Int, CustomStringConvertible 
 ```
 
 </dd>

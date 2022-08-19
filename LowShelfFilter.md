@@ -20,7 +20,8 @@ Initialize the low shelf filter node
 public init(
         _ input: Node,
         cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
-        gain: AUValue = gainDef.defaultValue) 
+        gain: AUValue = gainDef.defaultValue
+    ) 
 ```
 
 #### Parameters

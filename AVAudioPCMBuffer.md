@@ -7,7 +7,7 @@
 Read the contents of the url into this buffer
 
 ``` swift
-public convenience init?(url: URL) throws 
+convenience init?(url: URL) throws 
 ```
 
 ### `init?(file:)`
@@ -15,7 +15,7 @@ public convenience init?(url: URL) throws
 Read entire file and return a new AVAudioPCMBuffer with its contents
 
 ``` swift
-public convenience init?(file: AVAudioFile) throws 
+convenience init?(file: AVAudioFile) throws 
 ```
 
 ## Properties
@@ -25,13 +25,13 @@ public convenience init?(file: AVAudioFile) throws
 Hash useful for testing
 
 ``` swift
-public var md5: String 
+var md5: String 
 ```
 
 ### `isSilent`
 
 ``` swift
-public var isSilent: Bool 
+var isSilent: Bool 
 ```
 
 ## Methods
@@ -41,7 +41,7 @@ public var isSilent: Bool
 Audition the buffer. Especially useful in AudioKit testing
 
 ``` swift
-public func audition() 
+func audition() 
 ```
 
 ### `toFloatChannelData()`
@@ -49,7 +49,7 @@ public func audition()
 Returns audio data as an `Array` of `Float` Arrays.
 
 ``` swift
-public func toFloatChannelData() -> FloatChannelData? 
+func toFloatChannelData() -> FloatChannelData? 
 ```
 
 If stereo:
@@ -63,7 +63,7 @@ If stereo:
 Find peak in the buffer
 
 ``` swift
-public func peak() -> Peak? 
+func peak() -> Peak? 
 ```
 
 #### Returns
@@ -73,7 +73,7 @@ A Peak struct containing the time, frame position and peak amplitude
 ### `normalize()`
 
 ``` swift
-public func normalize() -> AVAudioPCMBuffer? 
+func normalize() -> AVAudioPCMBuffer? 
 ```
 
   - Returns: A normalized buffer
@@ -81,7 +81,7 @@ public func normalize() -> AVAudioPCMBuffer?
 ### `reverse()`
 
 ``` swift
-public func reverse() -> AVAudioPCMBuffer? 
+func reverse() -> AVAudioPCMBuffer? 
 ```
 
   - Returns: A reversed buffer
@@ -89,9 +89,9 @@ public func reverse() -> AVAudioPCMBuffer?
 ### `fade(inTime:outTime:linearRamp:)`
 
 ``` swift
-public func fade(inTime: Double,
-                     outTime: Double,
-                     linearRamp: Bool = false) -> AVAudioPCMBuffer? 
+func fade(inTime: Double,
+              outTime: Double,
+              linearRamp: Bool = false) -> AVAudioPCMBuffer?
 ```
 
   - Returns: A new buffer from this one that has fades applied to it. Pass 0 for either parameter
@@ -102,7 +102,7 @@ public func fade(inTime: Double,
 Add to an existing buffer
 
 ``` swift
-public func append(_ buffer: AVAudioPCMBuffer) 
+func append(_ buffer: AVAudioPCMBuffer) 
 ```
 
 #### Parameters
@@ -114,9 +114,9 @@ public func append(_ buffer: AVAudioPCMBuffer)
 Add to an existing buffer with specific starting frame and size
 
 ``` swift
-public func append(_ buffer: AVAudioPCMBuffer,
-                       startingFrame: AVAudioFramePosition,
-                       frameCount: AVAudioFrameCount) 
+func append(_ buffer: AVAudioPCMBuffer,
+                startingFrame: AVAudioFramePosition,
+                frameCount: AVAudioFrameCount)
 ```
 
 #### Parameters
@@ -131,9 +131,9 @@ Copies data from another PCM buffer.  Will copy to the end of the buffer (frameL
 increment frameLength. Will not exceed frameCapacity.
 
 ``` swift
-@discardableResult public func copy(from buffer: AVAudioPCMBuffer,
-                                        readOffset: AVAudioFrameCount = 0,
-                                        frames: AVAudioFrameCount = 0) -> AVAudioFrameCount 
+@discardableResult func copy(from buffer: AVAudioPCMBuffer,
+                                 readOffset: AVAudioFrameCount = 0,
+                                 frames: AVAudioFrameCount = 0) -> AVAudioFrameCount
 ```
 
 #### Parameters
@@ -151,7 +151,7 @@ The number of frames copied.
 Copy from a certain point tp the end of the buffer
 
 ``` swift
-public func copyFrom(startSample: AVAudioFrameCount) -> AVAudioPCMBuffer? 
+func copyFrom(startSample: AVAudioFrameCount) -> AVAudioPCMBuffer? 
 ```
 
 #### Parameters
@@ -167,7 +167,7 @@ an AVAudioPCMBuffer copied from a sample offset to the end of the buffer.
 Copy from the beginner of a buffer to a certain number of frames
 
 ``` swift
-public func copyTo(count: AVAudioFrameCount) -> AVAudioPCMBuffer? 
+func copyTo(count: AVAudioFrameCount) -> AVAudioPCMBuffer? 
 ```
 
 #### Parameters
@@ -183,8 +183,8 @@ an AVAudioPCMBuffer copied from the start of the buffer to the specified endSamp
 Extract a portion of the buffer
 
 ``` swift
-public func extract(from startTime: TimeInterval,
-                        to endTime: TimeInterval) -> AVAudioPCMBuffer? 
+func extract(from startTime: TimeInterval,
+                 to endTime: TimeInterval) -> AVAudioPCMBuffer?
 ```
 
 #### Parameters

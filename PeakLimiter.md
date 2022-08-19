@@ -21,7 +21,8 @@ public init(
         _ input: Node,
         attackTime: AUValue = attackTimeDef.defaultValue,
         decayTime: AUValue = decayTimeDef.defaultValue,
-        preGain: AUValue = preGainDef.defaultValue) 
+        preGain: AUValue = preGainDef.defaultValue
+    ) 
 ```
 
 #### Parameters

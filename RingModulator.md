@@ -22,7 +22,8 @@ public init(
         ringModFreq1: AUValue = ringModFreq1Def.defaultValue,
         ringModFreq2: AUValue = ringModFreq2Def.defaultValue,
         ringModBalance: AUValue = ringModBalanceDef.defaultValue,
-        finalMix: AUValue = finalMixDef.defaultValue) 
+        finalMix: AUValue = finalMixDef.defaultValue
+    ) 
 ```
 
 #### Parameters

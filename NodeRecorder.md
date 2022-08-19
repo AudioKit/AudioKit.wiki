@@ -22,7 +22,7 @@ public typealias RawAudioDataHandler = ([Float]) -> Void
 
 ## Initializers
 
-### `init(node:fileDirectoryURL:bus:rawDataTapHandler:)`
+### `init(node:fileDirectoryURL:bus:shouldCleanupRecordings:rawDataTapHandler:)`
 
 Initialize the node recorder
 
@@ -30,7 +30,8 @@ Initialize the node recorder
 public init(node: Node,
                 fileDirectoryURL: URL? = nil,
                 bus: Int = 0,
-                rawDataTapHandler: RawAudioDataHandler? = nil) throws 
+                shouldCleanupRecordings: Bool = true,
+                rawDataTapHandler: RawAudioDataHandler? = nil) throws
 ```
 
 Recording buffer size is Settings.recordingBufferLength
@@ -40,6 +41,7 @@ Recording buffer size is Settings.recordingBufferLength
   - node: Node to record from
   - fileDirectoryPath: Directory to write audio files to
   - bus: Integer index of the bus to use
+  - shouldCleanupRecordings: Determines if recorded files are deleted upon deinit (default = true)
   - rawDataTapHandler: Raw audio data callback
 
 ## Properties

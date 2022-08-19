@@ -4,7 +4,7 @@ An option to block upsampling to a higher bit depth than the source.
 For example, converting to 24bit from 16 doesn't have much benefit
 
 ``` swift
-public enum BitDepthRule 
+enum BitDepthRule 
 ```
 
 ## Enumeration Cases

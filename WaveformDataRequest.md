@@ -65,7 +65,7 @@ public func getDataAsync(with samplesPerPixel: Int,
                              offset: Int? = 0,
                              length: UInt? = nil,
                              queue: DispatchQueue = DispatchQueue.global(qos: .userInitiated),
-                             completionHandler: @escaping ((FloatChannelData?) -> Void)) 
+                             completionHandler: @escaping ((FloatChannelData?) -> Void))
 ```
 
 #### Parameters
@@ -83,7 +83,7 @@ Get waveform data
 ``` swift
 public func getData(with samplesPerPixel: Int,
                         offset: Int? = 0,
-                        length: UInt? = nil) -> FloatChannelData? 
+                        length: UInt? = nil) -> FloatChannelData?
 ```
 
 #### Parameters

@@ -3,7 +3,7 @@
 Local maximum containing the time, frame position and  amplitude
 
 ``` swift
-public struct Peak 
+struct Peak 
 ```
 
 ## Initializers

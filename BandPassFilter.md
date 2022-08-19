@@ -20,7 +20,8 @@ Initialize the band pass filter node
 public init(
         _ input: Node,
         centerFrequency: AUValue = centerFrequencyDef.defaultValue,
-        bandwidth: AUValue = bandwidthDef.defaultValue) 
+        bandwidth: AUValue = bandwidthDef.defaultValue
+    ) 
 ```
 
 #### Parameters

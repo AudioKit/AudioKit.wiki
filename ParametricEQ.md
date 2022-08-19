@@ -21,7 +21,8 @@ public init(
         _ input: Node,
         centerFreq: AUValue = centerFreqDef.defaultValue,
         q: AUValue = qDef.defaultValue,
-        gain: AUValue = gainDef.defaultValue) 
+        gain: AUValue = gainDef.defaultValue
+    ) 
 ```
 
 #### Parameters

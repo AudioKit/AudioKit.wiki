@@ -78,25 +78,33 @@ stops the player
 public func stop() 
 ```
 
-### `playSegments(audioSegments:referenceTimeStamp:)`
+### `playSegments(audioSegments:referenceTimeStamp:referenceNowTime:processingDelay:)`
 
 schedules an array of segments of audio files and then starts the player
 
 ``` swift
-public func playSegments(audioSegments: [StreamableAudioSegment], referenceTimeStamp: TimeInterval = 0) 
+public func playSegments(audioSegments: [StreamableAudioSegment],
+                             referenceTimeStamp: TimeInterval = 0,
+                             referenceNowTime: AVAudioTime? = nil,
+                             processingDelay: TimeInterval = 0) 
 ```
 
 #### Parameters
 
   - audioSegments: segments of audio files to be scheduled for playback
   - referenceTimeStamp: time to schedule against (think global time / timeline location / studio time)
+  - referenceNowTime: used to share a single now time between many players
+  - processingDelay: used to allow many players to process the scheduling of segments and then play in sync
 
-### `scheduleSegments(audioSegments:referenceTimeStamp:)`
+### `scheduleSegments(audioSegments:referenceTimeStamp:referenceNowTime:processingDelay:)`
 
 schedules an array of segments of audio files for playback
 
 ``` swift
-public func scheduleSegments(audioSegments: [StreamableAudioSegment], referenceTimeStamp: TimeInterval = 0) 
+public func scheduleSegments(audioSegments: [StreamableAudioSegment],
+                                 referenceTimeStamp: TimeInterval = 0,
+                                 referenceNowTime: AVAudioTime? = nil,
+                                 processingDelay: TimeInterval = 0) 
 ```
 
   - Description:
@@ -108,6 +116,8 @@ public func scheduleSegments(audioSegments: [StreamableAudioSegment], referenceT
 
   - audioSegments: segments of audio files to be scheduled for playback
   - referenceTimeStamp: time to schedule against (think global time / timeline location / studio time)
+  - referenceNowTime: used to share a single now time between many players
+  - processingDelay: used to allow many players to process the scheduling of segments and then play in sync
 
 ### `makeInternalConnections()`
 

@@ -22,7 +22,8 @@ public init(
         time: AUValue = timeDef.defaultValue,
         feedback: AUValue = feedbackDef.defaultValue,
         lowPassCutoff: AUValue = lowPassCutoffDef.defaultValue,
-        dryWetMix: AUValue = dryWetMixDef.defaultValue) 
+        dryWetMix: AUValue = dryWetMixDef.defaultValue
+    ) 
 ```
 
 #### Parameters

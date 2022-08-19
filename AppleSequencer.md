@@ -323,7 +323,7 @@ public func addTimeSignatureEvent(at timeStamp: MusicTimeStamp = 0.0,
                                       timeSignature: TimeSignature,
                                       ticksPerMetronomeClick: MIDIByte = 24,
                                       thirtySecondNotesPerQuarter: MIDIByte = 8,
-                                      clearExistingEvents: Bool = true) 
+                                      clearExistingEvents: Bool = true)
 ```
 
 #### Parameters

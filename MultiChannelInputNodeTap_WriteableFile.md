@@ -3,7 +3,7 @@
 An inner class to represent one channel of data to record to file
 
 ``` swift
-public class WriteableFile: CustomStringConvertible 
+class WriteableFile: CustomStringConvertible 
 ```
 
 ## Inheritance
@@ -20,7 +20,7 @@ Create the file, passing in an optional hardware latency
 public init(url: URL,
                     fileFormat: AVAudioFormat,
                     channel: Int32,
-                    ioLatency: AVAudioFrameCount = 0) 
+                    ioLatency: AVAudioFrameCount = 0)
 ```
 
 ## Properties

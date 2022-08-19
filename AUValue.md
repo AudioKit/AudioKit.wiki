@@ -19,7 +19,7 @@ Value of type AUValue
 Return a value on \[minimum, maximum\] to a \[0, 1\] range, according to a taper
 
 ``` swift
-public func normalized(from range: ClosedRange<AUValue>, taper: AUValue = 1) -> AUValue 
+func normalized(from range: ClosedRange<AUValue>, taper: AUValue = 1) -> AUValue 
 ```
 
 #### Parameters
@@ -32,7 +32,7 @@ public func normalized(from range: ClosedRange<AUValue>, taper: AUValue = 1) -> 
 Return a value on \[0, 1\] to a \[minimum, maximum\] range, according to a taper
 
 ``` swift
-public func denormalized(to range: ClosedRange<AUValue>, taper: AUValue = 1) -> AUValue 
+func denormalized(to range: ClosedRange<AUValue>, taper: AUValue = 1) -> AUValue 
 ```
 
 #### Parameters
@@ -45,7 +45,7 @@ public func denormalized(to range: ClosedRange<AUValue>, taper: AUValue = 1) -> 
 Calculate frequency from a floating point MIDI Note Number
 
 ``` swift
-public func midiNoteToFrequency(_ aRef: AUValue = 440.0) -> AUValue 
+func midiNoteToFrequency(_ aRef: AUValue = 440.0) -> AUValue 
 ```
 
 #### Parameters
@@ -57,7 +57,7 @@ public func midiNoteToFrequency(_ aRef: AUValue = 440.0) -> AUValue
 Calculate MIDI Note Number from a frequency in Hz
 
 ``` swift
-public func frequencyToMIDINote(_ aRef: AUValue = 440.0) -> AUValue 
+func frequencyToMIDINote(_ aRef: AUValue = 440.0) -> AUValue 
 ```
 
 #### Parameters

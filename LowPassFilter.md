@@ -20,7 +20,8 @@ Initialize the low pass filter node
 public init(
         _ input: Node,
         cutoffFrequency: AUValue = cutoffFrequencyDef.defaultValue,
-        resonance: AUValue = resonanceDef.defaultValue) 
+        resonance: AUValue = resonanceDef.defaultValue
+    ) 
 ```
 
 #### Parameters

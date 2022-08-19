@@ -10,7 +10,7 @@ public func Log(_ items: Any?...,
                 type: OSLogType = .info,
                 file: String = #file,
                 function: String = #function,
-                line: Int = #line) 
+                line: Int = #line)
 ```
 
 Parameters:

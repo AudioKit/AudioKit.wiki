@@ -37,7 +37,7 @@ public init(_ input: Node,
 
 ### `amplitude`
 
-Detected amplitude (average of left and right channels)
+Detected amplitude (average of all channels)
 
 ``` swift
 public var amplitude: Float 
